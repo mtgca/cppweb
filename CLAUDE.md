@@ -86,7 +86,9 @@ A "lesson" is one topic page (use that term, not "chapter"). Every lesson has:
     concept is subtle.
   - 🔍 **Read the code** (`.exercise.predict`): "what exactly does this print?", including programs that read
     input (`data-stdin`). The answer comes with an explanation, often a trace table (`table.trace`).
-  - Both ask the student to try before revealing the answer; keep that behavior.
+  - Both ask the student to try before revealing the answer, and the reveal button is a toggle
+    ("Show solution/answer" ⇄ "Hide solution/answer") so the answer can be collapsed again. Keep both behaviors;
+    they live in the shared components (`solution.js`, `predict.js`), so every lesson gets them automatically.
 - **A final "Practice in your IDE" section** (before the summary) with bigger problems, **without answers**:
   `.ide-ex` cards to write programs (statement, example input/output, "Uses:" line, difficulty ★) and
   `.ide-ex.reading` cards with code-reading questions. Verify every example output privately with a

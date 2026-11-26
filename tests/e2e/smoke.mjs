@@ -76,6 +76,10 @@ try {
   check("predict: wrong answer gets feedback", await evaluate(`${pd}.querySelector(".pd-fb").classList.contains("no") && ${pd}.querySelector(".pd-solution").hidden`));
   await evaluate(`(() => { const e = ${pd}; e.querySelector(".pd-answer").value = "5 11"; e.querySelector(".pd-check").click(); })()`);
   check("predict: right answer reveals the explanation", await evaluate(`${pd}.classList.contains("done") && !${pd}.querySelector(".pd-solution").hidden`));
+  await evaluate(`${pd}.querySelector(".pd-reveal").click()`);
+  check("predict: the answer can be hidden again", await evaluate(`${pd}.querySelector(".pd-solution").hidden && /Show answer/.test(${pd}.querySelector(".pd-reveal").textContent)`));
+  await evaluate(`${pd}.querySelector(".pd-reveal").click()`);
+  check("predict: and shown again", await evaluate(`!${pd}.querySelector(".pd-solution").hidden`));
 
   // Write code: solution asks to try first, then shows code with a Copy button
   const sol = `document.querySelector('[data-activity="ex-square"] .solution')`;
@@ -83,6 +87,10 @@ try {
   check("solution: nudges before the first attempt", await evaluate(`!${sol}.querySelector(".sol-nudge").hidden && ${sol}.querySelector(".sol-body").hidden`));
   await evaluate(`${sol}.querySelector(".sol-anyway").click()`);
   check("solution: shows code and a Copy button", await evaluate(`!${sol}.querySelector(".sol-body").hidden && /side \\* side/.test(${sol}.querySelector("pre").textContent) && !!${sol}.querySelector(".sol-copy")`));
+  await evaluate(`${sol}.querySelector(".sol-show").click()`);
+  check("solution: can be hidden again", await evaluate(`${sol}.querySelector(".sol-body").hidden && /Show solution/.test(${sol}.querySelector(".sol-show").textContent)`));
+  await evaluate(`${sol}.querySelector(".sol-show").click()`);
+  check("solution: re-opens without nudging again", await evaluate(`!${sol}.querySelector(".sol-body").hidden && ${sol}.querySelector(".sol-nudge").hidden`));
   check("lesson: server banner hidden (server reachable)", !counts.banner);
   await evaluate(`document.querySelector('.runnable[data-id="hello"] .run').click()`);
   check("lesson: a cell compiles and runs", await waitFor(`document.querySelector('.runnable[data-id="hello"] .out').textContent.includes("2 + 3 = 5")`));

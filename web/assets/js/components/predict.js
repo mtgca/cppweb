@@ -42,9 +42,18 @@ function initPredict(el) {
   let attempts = 0;
 
   const say = (cls, html) => { fb.hidden = false; fb.className = "pd-fb " + cls; fb.innerHTML = html; };
+  // The reveal button toggles: "Show answer" ⇄ "Hide answer". The try-first nudge appears only once.
+  const revealBtn = $(".pd-reveal", ui);
+  let seen = false;
+  const setOpen = open => {
+    if (open) seen = true;
+    sol.hidden = !open;
+    revealBtn.textContent = open ? "🙈 Hide answer" : "👀 Show answer";
+    revealBtn.setAttribute("aria-expanded", String(open));
+  };
+  revealBtn.setAttribute("aria-expanded", "false");
   const reveal = () => {
-    sol.hidden = false;
-    $(".pd-reveal", ui).hidden = true;
+    setOpen(true);
     if (attempts > 0) Progress.done(el.dataset.activity);
   };
 
@@ -72,8 +81,9 @@ function initPredict(el) {
     say("no", `<b>Not quite.</b> ${msg}${attempts >= 2 ? " You can also reveal the answer." : ""}`);
   };
 
-  $(".pd-reveal", ui).onclick = () => {
-    if (attempts === 0) {
+  revealBtn.onclick = () => {
+    if (!sol.hidden) setOpen(false);
+    else if (attempts === 0 && !seen) {
       say("nudge", `🤔 <b>Make a prediction first</b>: even a wrong guess helps you learn. <button class="btn-ghost pd-anyway">Show it anyway</button>`);
       $(".pd-anyway", fb).onclick = () => { fb.hidden = true; reveal(); };
     } else reveal();

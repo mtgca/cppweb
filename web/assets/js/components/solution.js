@@ -24,12 +24,21 @@ function initSolution(el) {
     </div>`);
   el.append(btn, nudge, body);
 
-  const reveal = () => { btn.hidden = true; nudge.hidden = true; body.hidden = false; };
-  btn.onclick = () => {
-    if (ex && !ex.dataset.attempted) { nudge.hidden = false; btn.hidden = true; }
-    else reveal();
+  // The button toggles: "Show solution" ⇄ "Hide solution". The try-first nudge appears only once.
+  let seen = false;
+  const setOpen = open => {
+    if (open) seen = true;
+    body.hidden = !open; nudge.hidden = true; btn.hidden = false;
+    btn.textContent = open ? "🙈 Hide solution" : "👀 Show solution";
+    btn.setAttribute("aria-expanded", String(open));
   };
-  $(".sol-anyway", nudge).onclick = reveal;
+  btn.setAttribute("aria-expanded", "false");
+  btn.onclick = () => {
+    if (!body.hidden) setOpen(false);
+    else if (ex && !ex.dataset.attempted && !seen) { nudge.hidden = false; btn.hidden = true; }
+    else setOpen(true);
+  };
+  $(".sol-anyway", nudge).onclick = () => setOpen(true);
   const copy = $(".sol-copy", body);
   copy.onclick = async () => {
     const ok = await copyText(code);
