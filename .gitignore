@@ -9,6 +9,6 @@ venv/
 # macOS
 .DS_Store
 
-# Editores
+# Editors
 .vscode/
 .idea/

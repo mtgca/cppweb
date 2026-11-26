@@ -1,0 +1,132 @@
+# CLAUDE.md
+
+Interactive C++ course ("C++ from Scratch") for first-year university CS students with **no prior
+programming experience**, plus a free-form playground. Students run real C++ in the browser through a
+small local Python server that calls the installed compiler.
+
+## Purpose
+
+This is **not a replacement for an IDE**. It shows concepts interactively (visuals, step-by-step memory,
+tiny runnable programs, predict-the-output questions) so students understand them before writing bigger
+programs in a real IDE. Keep in-browser code small and focused on one idea; anything that needs several
+files, a debugger or a longer workflow belongs in the end-of-lesson IDE practice. Don't add IDE-like
+features (projects, file trees, build settings) to the site.
+
+## Language
+
+**Everything in this repo is in English**: code, identifiers, comments, UI text, lesson content,
+compiler-error explanations, commit messages and docs. C++ examples use English variable names
+(`age`, `price`, `birthYear`).
+
+## Layout
+
+```
+server/            Backend, Python standard library only (no pip packages)
+  __main__.py      CLI: python3 -m server [--port 8000] [--no-browser]
+  app.py           HTTP: serves web/ as static files + JSON API
+  runner.py        Finds g++/clang++, compiles and runs code with time/output limits
+web/               Everything the browser loads; served at "/"
+  index.html       Course home; the syllabus lives in assets/js/home.js (MODULES)
+  lessons/         One self-contained HTML file per lesson: NN-slug.html
+  playground/      Free-form editor (index.html, playground.css, playground.js)
+  assets/css/      course.css (design tokens + all components), home.css
+  assets/js/core/  Shared modules: dom, highlight, editor, api, diagnostics, progress, literals, memory, clipboard, confetti
+  assets/js/components/  One module per lesson component (see below)
+  assets/js/lesson.js    Entry point for lesson pages; registers components by CSS class
+tests/
+  test_server.py   unittest: routes, path safety, compile/run API
+  test_lessons.py  unittest: compiles every exercise and checks every published answer
+  e2e/smoke.mjs    Headless-Chrome check of home, lesson 1 and playground
+```
+
+## Commands
+
+```bash
+python3 -m server                       # run locally → http://localhost:8000/
+python3 -m unittest discover tests      # server + lesson content tests
+node tests/e2e/smoke.mjs                # browser smoke test (Node 22+, Google Chrome; CHROME=path to override)
+```
+
+Run both after changing the server, any JS module, or a lesson. `tests/test_lessons.py` compiles every
+exercise in `web/lessons/*.html`: solutions must pass their tests, starters must compile and not already pass
+(bug-hunt starters may fail to compile), and every "read the code" answer must equal the program's real output.
+Never publish an answer it hasn't verified.
+
+## API
+
+- `POST /api/run` `{code, stdin, std, opt}` → `{stage: "compile"|"run", ok, compile_output, stdout, stderr, exit_code, timeout}`.
+  Compiler messages always name the file `main.cpp`; `core/diagnostics.js` parses `main.cpp:LINE:COL: error: …`.
+- `GET /api/info` → `{compiler, version}`.
+- The server only binds to 127.0.0.1 and checks `Host`/`Origin`. It runs code **without a sandbox**: never expose it publicly.
+
+## Constraints
+
+- **Offline-first**: no CDNs, external fonts, analytics or third-party services. No build step; JS is plain
+  ES modules loaded with `<script type="module">`; Python uses only the standard library.
+- **Scope**: structured programming only (variables, operators, I/O, decisions, loops, functions, arrays,
+  strings, intro to pointers). No classes/OOP in lessons. `std::string` is used as a type, not taught as a class.
+- Student progress and edited code live in `localStorage` (`course.progress.<lesson>`, `course.code.<lesson>.<id>`).
+  Renaming a `data-lesson`, `data-activity` or `data-id` resets students' saved state.
+
+## Writing a lesson
+
+1. Copy `web/lessons/01-variables.html` as `web/lessons/NN-slug.html`; set `<body data-lesson="NN-slug">`.
+2. In `web/assets/js/home.js`, set `open: true` on the matching `MODULES` entry (the `id` must equal the file name).
+3. Each section is `<section><h2 id="…" data-toc="Short title"><span class="num">N</span>Title</h2>…`;
+   the sidebar table of contents is built automatically.
+
+### Lesson structure
+
+A "lesson" is one topic page (use that term, not "chapter"). Every lesson has:
+
+- **Exercises inside the sections**, right after the idea they practice (aim for 1–3 per section),
+  mixing both kinds below. They are small and conceptual, and **always include the answer**:
+  - ✍️ **Write code** (`.exercise`): a tiny program, auto-checked against tests, with a `.solution` that is a
+    **complete program** (it has a Copy button and replaces the cell's code when pasted). Explain *why* when the
+    concept is subtle.
+  - 🔍 **Read the code** (`.exercise.predict`): "what exactly does this print?", including programs that read
+    input (`data-stdin`). The answer comes with an explanation, often a trace table (`table.trace`).
+  - Both ask the student to try before revealing the answer; keep that behavior.
+- **A final "Practice in your IDE" section** (before the summary) with bigger problems, **without answers**:
+  `.ide-ex` cards to write programs (statement, example input/output, "Uses:" line, difficulty ★) and
+  `.ide-ex.reading` cards with code-reading questions. Verify every example output privately with a
+  reference solution before publishing, but never put solutions in the repo.
+- A summary grid and the "next lesson" card.
+
+Exercises are numbered automatically ("Exercise N · ✍️ Write code"); `data-kind="🐞 Fix the code"` overrides the label.
+
+### Components
+
+Activated by class; anything with `data-activity="unique-id"` counts toward progress.
+
+| Markup | Notes |
+|---|---|
+| `<div class="runnable" data-id="x" data-title="…" [data-stdin="…"]><script type="text/x-c++">…</script></div>` | Editable, runnable cell. `data-stdin` shows an input panel. |
+| `<div class="exercise" data-activity="ex-x">` + `<h3>`/`<p>` statement + `<script type="application/json" class="ex-tests">[{"stdin":"…","out":"…"}]</script>` + a `.runnable` (same id) + optional `<details class="hint">` + `<div class="solution"><script type="text/x-c++">full program</script><div class="explain">…</div></div>` | Write-code exercise. Output compared line by line, trailing whitespace ignored. The starter must compile (warnings are OK) and must not already pass. |
+| `<div class="exercise predict" data-activity="p-x" [data-stdin="…"]>` + statement + `<script type="text/x-c++">full program</script>` + `<script type="text/plain" class="expected">exact output</script>` + `<div class="explain">…</div>` | Read-the-code exercise: the student types the predicted output, checks it, reveals the answer, then can run the real program. |
+| `<div class="stepper" data-activity="…">` + `text/x-c++` script + `application/json` script `{title, steps:[…]}` | Step fields: `line` (1-based, the line that *just ran*), `new: [name, type, value\|null, isConst?]` (or a list of them), `set: {name: value}`, `out`, `in` (typed input), `msg` (HTML). `null` value = uninitialized garbage. |
+| `<div class="quiz" data-activity="…">` with `.q`, `button.opt[data-ok]` / `button.opt[data-fb="why it's wrong"]`, `.explain` | Explain every wrong option. |
+| `.namer` with `.nm[data-valid="1\|0"][data-why]` | Valid/invalid identifier sorter. |
+| `.anatomy[data-parts='[[token, label, color, html], …]']` | Use typographic ’ inside the single-quoted attribute. |
+| `.boxlab[data-name][data-init][data-presets]`, `.typex[data-start]` | Assignment lab and type explorer from lesson 1. |
+| `pre.code` | Static highlighted code; escape `<` as `&lt;`. |
+| `.callout.key\|warn\|bug\|idea`, `.figure`, `table.nice`, `table.trace`, `span.ty.int\|double\|char\|bool\|string` | Content blocks. |
+| `.ide-intro`, `.ide-group`, `.ide-ex[.reading]` with `header > .pid + h3 + .level`, `.io`, `.uses`, `ul.qs` | End-of-lesson IDE practice (static markup, no JS, not counted as progress). |
+
+New components: add `web/assets/js/components/<name>.js` exporting `init<Name>(el)` and register it in
+`COMPONENTS` in `lesson.js`; put styles in `course.css`. Friendly compiler-error explanations are the
+`RULES` list in `core/diagnostics.js` (match both g++ ‘ ’ and clang ' ' quoting).
+
+## Teaching conventions
+
+- Audience has never programmed: define every term the first time, one idea per section, short paragraphs.
+- Cycle per concept: explain with an analogy/visual → **predict** (quiz or read-the-code) → **run/step through**
+  → practice (write-code exercise). Then, at the end of the lesson, apply it all in the IDE.
+- Target the classic misconceptions on purpose (e.g. `=` as equality, variables as formulas that update
+  themselves, integer division, `'A'` vs `"A"`), and explain them in the answers.
+- Each type has a fixed color everywhere (`--t-int` blue, `--t-double` violet, `--t-char` amber,
+  `--t-bool` green, `--t-string` pink). Reuse it in SVGs and tags.
+- Memory visuals use small decimal addresses starting at 1000 and pack variables without padding
+  (a stated simplification; real addresses are hex). Keep this consistent through the pointers lesson.
+- Examples compile cleanly with `-std=c++17 -Wall -Wextra` unless the point is to show a warning or error.
+- Inline SVG for illustrations; no external images.

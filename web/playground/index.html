@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground — C++ from Scratch</title>
+<link rel="stylesheet" href="playground.css">
+</head>
+<body>
+<header>
+  <h1>C++ Playground</h1>
+  <a href="../" style="color:var(--accent);font-size:13px;text-decoration:none;margin-right:6px">📘 Course</a>
+  <select id="examples" title="Examples">
+    <option value="">— Examples —</option>
+  </select>
+  <select id="std" title="C++ standard">
+    <option value="c++11">C++11</option>
+    <option value="c++14">C++14</option>
+    <option value="c++17" selected>C++17</option>
+    <option value="c++20">C++20</option>
+    <option value="c++23">C++23</option>
+  </select>
+  <button id="open" title="Open a .cpp file">Open</button>
+  <button id="save" title="Download as .cpp">Download</button>
+  <button id="smaller" title="Smaller font">A−</button>
+  <button id="bigger" title="Larger font">A+</button>
+  <span class="spacer"></span>
+  <span class="hint" id="compiler"></span>
+  <span class="hint">Ctrl/⌘ + Enter</span>
+  <button class="run" id="run">▶ Run</button>
+  <input type="file" id="file" accept=".cpp,.cc,.cxx,.h,.hpp,.txt" hidden>
+</header>
+
+<main>
+  <div class="editor">
+    <div class="gutter" id="gutter">1</div>
+    <div class="code-wrap">
+      <pre id="highlight" aria-hidden="true"></pre>
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+    </div>
+  </div>
+
+  <div class="side">
+    <section class="stdin">
+      <h2>Input (stdin)</h2>
+      <textarea id="stdin" spellcheck="false" placeholder="Whatever you type here is sent to cin"></textarea>
+    </section>
+    <section class="out">
+      <h2>Output <span class="status" id="status"></span></h2>
+      <pre id="output"><span class="o-info">Press ▶ Run to compile and run your program.</span></pre>
+    </section>
+  </div>
+</main>
+
+<script type="module" src="playground.js"></script>
+</body>
+</html>

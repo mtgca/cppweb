@@ -1,0 +1,109 @@
+// End-to-end smoke test: starts the server, opens pages in headless Chrome and checks that
+// every component renders and that code really runs. Needs Node 22+ and Google Chrome.
+//
+//   node tests/e2e/smoke.mjs              (from the repo root)
+//   CHROME=/path/to/chrome node tests/e2e/smoke.mjs
+import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const PORT = 8790, BASE = `http://localhost:${PORT}`;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let failures = 0;
+const check = (name, ok, detail = "") => { console.log(`${ok ? "✔" : "✘"} ${name}${ok ? "" : "  → " + detail}`); if (!ok) failures++; };
+
+const server = spawn("python3", ["-m", "server", "--port", String(PORT), "--no-browser"], { stdio: "ignore" });
+const profile = mkdtempSync(join(tmpdir(), "cppweb-e2e-"));
+const debugPort = 9400 + Math.floor(Math.random() * 400);
+const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`,
+  "--no-first-run", "about:blank"], { stdio: "ignore" });
+
+async function connect() {
+  for (let i = 0; i < 50; i++) {
+    try {
+      const page = (await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()).find(t => t.type === "page");
+      if (page) return page.webSocketDebuggerUrl;
+    } catch {}
+    await sleep(200);
+  }
+  throw new Error("Chrome did not start (set CHROME to its path)");
+}
+
+try {
+  const ws = new WebSocket(await connect());
+  await new Promise(r => ws.addEventListener("open", r));
+  let id = 0; const pending = new Map(), errors = [];
+  ws.addEventListener("message", ev => {
+    const m = JSON.parse(ev.data);
+    if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
+    if (m.method === "Runtime.exceptionThrown") errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
+    if (m.method === "Log.entryAdded" && m.params.entry.level === "error" && !/favicon/.test(m.params.entry.url || "")) errors.push(m.params.entry.text);
+  });
+  const send = (method, params = {}) => new Promise(r => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+  const evaluate = async expr => (await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true })).result.result.value;
+  const open = async path => { errors.length = 0; await send("Page.navigate", { url: BASE + path }); await sleep(1500); };
+  const waitFor = async (expr, ms = 15000) => { for (let t = 0; t < ms; t += 250) { if (await evaluate(expr)) return true; await sleep(250); } return false; };
+  await send("Runtime.enable"); await send("Page.enable"); await send("Log.enable");
+  for (let i = 0; i < 20 && !(await fetch(BASE + "/api/info").then(r => r.ok, () => false)); i++) await sleep(250);
+
+  // Home
+  await open("/");
+  check("home: syllabus lists 10 lessons", await evaluate(`document.querySelectorAll(".mod").length`) === 10);
+  check("home: no JS errors", errors.length === 0, errors.join(" | "));
+
+  // Lesson 1
+  await open("/lessons/01-variables.html");
+  const counts = JSON.parse(await evaluate(`JSON.stringify({
+    runnable: document.querySelectorAll(".runnable .rn-head").length, stepper: document.querySelectorAll(".stepper .sp-body").length,
+    quiz: document.querySelectorAll(".quiz .fb").length, namer: document.querySelectorAll(".nm .b").length,
+    typex: document.querySelectorAll(".typex .tx-byte").length, boxlab: document.querySelectorAll(".boxlab .token").length,
+    toc: document.querySelectorAll(".toc li").length, banner: document.querySelector(".server-banner").classList.contains("show"),
+    exercises: document.querySelectorAll(".exercise").length, labelled: document.querySelectorAll(".exercise > .ex-tag").length,
+    predict: document.querySelectorAll(".exercise.predict .pd-answer").length,
+    solutions: document.querySelectorAll(".solution .sol-show").length,
+    codeExercises: document.querySelectorAll(".exercise:not(.predict)").length })`));
+  check("lesson: every component rendered", counts.runnable > 0 && counts.stepper === 3 && counts.quiz === 4 &&
+    counts.namer === 10 && counts.typex > 0 && counts.boxlab > 0 && counts.toc > 0, JSON.stringify(counts));
+  check("lesson: every exercise is numbered", counts.exercises > 0 && counts.labelled === counts.exercises, JSON.stringify(counts));
+  check("lesson: every write-code exercise has a solution", counts.solutions === counts.codeExercises, JSON.stringify(counts));
+  check("lesson: read-the-code exercises rendered", counts.predict > 0, JSON.stringify(counts));
+
+  // Read the code: wrong answer → feedback, right answer → solved
+  const pd = `document.querySelector('.exercise.predict[data-activity="p-assign"]')`;
+  await evaluate(`(() => { const e = ${pd}; e.querySelector(".pd-answer").value = "7 13"; e.querySelector(".pd-check").click(); })()`);
+  check("predict: wrong answer gets feedback", await evaluate(`${pd}.querySelector(".pd-fb").classList.contains("no") && ${pd}.querySelector(".pd-solution").hidden`));
+  await evaluate(`(() => { const e = ${pd}; e.querySelector(".pd-answer").value = "5 11"; e.querySelector(".pd-check").click(); })()`);
+  check("predict: right answer reveals the explanation", await evaluate(`${pd}.classList.contains("done") && !${pd}.querySelector(".pd-solution").hidden`));
+
+  // Write code: solution asks to try first, then shows code with a Copy button
+  const sol = `document.querySelector('[data-activity="ex-square"] .solution')`;
+  await evaluate(`${sol}.querySelector(".sol-show").click()`);
+  check("solution: nudges before the first attempt", await evaluate(`!${sol}.querySelector(".sol-nudge").hidden && ${sol}.querySelector(".sol-body").hidden`));
+  await evaluate(`${sol}.querySelector(".sol-anyway").click()`);
+  check("solution: shows code and a Copy button", await evaluate(`!${sol}.querySelector(".sol-body").hidden && /side \\* side/.test(${sol}.querySelector("pre").textContent) && !!${sol}.querySelector(".sol-copy")`));
+  check("lesson: server banner hidden (server reachable)", !counts.banner);
+  await evaluate(`document.querySelector('.runnable[data-id="hello"] .run').click()`);
+  check("lesson: a cell compiles and runs", await waitFor(`document.querySelector('.runnable[data-id="hello"] .out').textContent.includes("2 + 3 = 5")`));
+  await evaluate(`document.querySelector('[data-activity="ex-bugs"] .check').click()`);
+  check("lesson: compile errors are explained", await waitFor(`/semicolon/.test(document.querySelector('[data-activity="ex-bugs"] .rn-help').textContent)`));
+  await evaluate(`(() => { const st = document.querySelector(".stepper"); for (let i = 0; i < 10; i++) st.querySelector(".next").click(); })()`);
+  check("lesson: stepper reaches the end", await evaluate(`document.querySelector(".stepper .sp-console").textContent.includes("b = 5")`));
+  check("lesson: no JS errors", errors.length === 0, errors.join(" | "));
+
+  // Playground
+  await open("/playground/");
+  await evaluate(`document.getElementById("run").click()`);
+  check("playground: runs code", await waitFor(`document.getElementById("output").textContent.includes("Hello, world!")`));
+  check("playground: no JS errors", errors.length === 0, errors.join(" | "));
+  ws.close();
+} catch (e) {
+  check("smoke test ran", false, e.message);
+} finally {
+  chrome.kill(); server.kill();
+  await sleep(300);
+  rmSync(profile, { recursive: true, force: true });
+}
+console.log(failures ? `\n${failures} check(s) failed` : "\nAll checks passed");
+process.exit(failures ? 1 : 0);
