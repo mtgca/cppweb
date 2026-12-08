@@ -118,7 +118,7 @@
 <p>This page is for <b>understanding concepts</b>, not for building big programs. After each idea you’ll find short exercises:
 <b>✍️ Write code</b> (tiny programs, checked automatically) and <b>🔍 Read the code</b> (predict exactly what a program prints).
 Try each one <b>before</b> revealing the answer: a wrong attempt teaches you more than a solution you only read.
-At the end, <b>Practice in your IDE</b> has bigger problems to solve in a real development environment, without answers.</p></div></div>
+At the end, <b>Practice in your IDE</b> has bigger problems to solve in a real development environment, with test cases, hints and a backup solution.</p></div></div>
 
 <!-- ============================ 0. SKELETON ============================ -->
 <section>
@@ -1246,7 +1246,7 @@ int main() {
 <!-- ============================ 11. PRACTICE IN YOUR IDE ============================ -->
 <section>
 <h2 id="practice" data-toc="Practice in your IDE"><span class="num">11</span>Practice in your IDE</h2>
-<p>You now understand the concepts. Time to use them like a programmer: in a real <b>IDE</b> (integrated development environment) such as Visual Studio Code, CLion, Code::Blocks, Visual Studio or Xcode. These problems are bigger than the exercises above, and they have <b>no solutions here on purpose</b>: deciding whether your program is correct is part of the work.</p>
+<p>You now understand the concepts. Time to use them like a programmer: in a real <b>IDE</b> (integrated development environment) such as Visual Studio Code, CLion, Code::Blocks, Visual Studio or Xcode. These problems are bigger than the exercises above. Each one has test cases, hints and a solution, but the solution is only a <b>backup</b>: deciding whether your program is correct is part of the work, and you learn the most while you are stuck.</p>
 <div class="ide-intro">
   <div><b>🛠 How to work</b>
     <ol>
@@ -1256,6 +1256,9 @@ int main() {
     </ol></div>
   <div><b>🔎 Use the debugger</b>
     <p style="margin:0">Your IDE’s debugger works like this lesson’s step-by-step visualizer: set a <i>breakpoint</i>, run line by line and watch each variable’s value. It’s the best tool for finding out why a program does something unexpected.</p></div>
+  <div class="wide"><b>🧭 When you’re stuck, climb the ladder one step at a time</b>
+    <div class="ladder"><span>🧪 Test cases</span><i>→</i><span>💡 Hint 1</span><i>→</i><span>💡 Hint 2</span><i>→</i><span>🔑 Solution</span></div>
+    <p style="margin:0">Each step opens only after the previous one. If your program passes every test case, it is correct, and you don’t need the solution at all. If you do open it, close it again and write the program yourself, without looking.</p></div>
 </div>
 
 <div class="ide-group">✍️ Write the program</div>
@@ -1267,6 +1270,58 @@ int main() {
 Age this year: 19
 Height: 165 cm</pre></div></div>
   <p class="uses">Uses: <code>string</code> (add <code>#include &lt;string&gt;</code>), <code>int</code>, <code>double</code>, <code>cin</code>, a constant for the current year.</p>
+  <script type="application/json" class="ide-tests">[{"stdin":"Luis 2000 1.8","out":"Name: Luis\nAge this year: 26\nHeight: 180 cm"},{"stdin":"Zoe 1990 1.725","out":"Name: Zoe\nAge this year: 36\nHeight: 172.5 cm"},{"stdin":"Mia 2026 0.5","out":"Name: Mia\nAge this year: 0\nHeight: 50 cm"}]</script>
+  <div class="ide-help">
+    <div class="hint"><p>Plan before you type. Answer three questions:</p>
+      <ol><li><b>What does the program read, and of which type?</b> A one-word name is a <span class="ty string">string</span>, a year is an <span class="ty int">int</span>, a height with decimals is a <span class="ty double">double</span>.</li>
+      <li><b>What does it compute?</b> The age (current year minus birth year) and the height in centimeters (meters × 100).</li>
+      <li><b>What does it print, exactly?</b> Three lines. Copy the spaces and words of the expected output.</li></ol></div>
+    <div class="hint"><p>Fill in the blanks:</p>
+<pre class="code">
+const int CURRENT_YEAR = ____;
+
+string name;
+____ birthYear;
+____ heightMeters;
+cin &gt;&gt; ____ &gt;&gt; ____ &gt;&gt; ____;
+
+cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; endl;
+cout &lt;&lt; "Age this year: " &lt;&lt; ____ &lt;&lt; endl;
+cout &lt;&lt; "Height: " &lt;&lt; ____ &lt;&lt; " cm" &lt;&lt; endl;
+</pre></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    const int CURRENT_YEAR = 2026;
+
+    string name;
+    int birthYear;
+    double heightMeters;
+    cin >> name >> birthYear >> heightMeters;
+
+    int age = CURRENT_YEAR - birthYear;
+    double heightCm = heightMeters * 100;
+
+    cout << "Name: " << name << endl;
+    cout << "Age this year: " << age << endl;
+    cout << "Height: " << heightCm << " cm" << endl;
+    return 0;
+}
+</script>
+      <div class="explain">
+        <p><b>Why it works.</b> <code>cin &gt;&gt;</code> reads the three values in the order they are typed, separated by spaces. The constant gives the year a name, so the formula reads like a sentence: <code>CURRENT_YEAR - birthYear</code>.</p>
+        <p><b>Common mistakes</b></p>
+        <ul><li>Storing the height in an <code>int</code>: <code>cin</code> reads only the <code>1</code> of <code>1.65</code>, and the card says <code>100 cm</code>.</li>
+        <li>Forgetting <code>#include &lt;string&gt;</code>. Some compilers accept it anyway, others don’t: always include it.</li>
+        <li>Missing spaces: <code>"Height:"</code> instead of <code>"Height: "</code> prints <code>Height:165cm</code>.</li></ul>
+        <p><b>Follow-up.</b> Also print how old the person will be in 2030. Use a second constant instead of writing <code>2030</code> inside the formula.</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="ide-ex">
@@ -1281,6 +1336,69 @@ Subtotal: 9.2
 Tax (12%): 1.104
 Total: 10.304</pre></div></div>
   <p class="uses">Uses: <code>int</code> and <code>double</code> together, <code>const</code>, reading several values.</p>
+  <script type="application/json" class="ide-tests">[{"stdin":"1 10\n1 20\n1 30","out":"Product 1: 10\nProduct 2: 20\nProduct 3: 30\nSubtotal: 60\nTax (12%): 7.2\nTotal: 67.2"},{"stdin":"0 5\n3 2.5\n10 0.1","out":"Product 1: 0\nProduct 2: 7.5\nProduct 3: 1\nSubtotal: 8.5\nTax (12%): 1.02\nTotal: 9.52"}]</script>
+  <div class="ide-help">
+    <div class="hint"><p>Work like a cashier, in this order:</p>
+      <ol><li>Read each line: a quantity (whole number) and a price (with decimals).</li>
+      <li>Compute each product’s cost (quantity × price) and keep it in its <b>own variable</b>, because you need it twice: to print it and to add it up.</li>
+      <li>Add the three costs (subtotal), then compute the tax from the subtotal, then the total.</li></ol>
+      <p>12% as a number is <code>0.12</code>.</p></div>
+    <div class="hint"><p>Fill in the blanks:</p>
+<pre class="code">
+const double TAX_RATE = ____;
+
+int quantity1, quantity2, quantity3;
+double price1, price2, price3;
+cin &gt;&gt; quantity1 &gt;&gt; price1;
+// … the same for products 2 and 3
+
+double cost1 = ____ * ____;
+// … cost2, cost3
+double subtotal = ____;
+double tax = ____ * TAX_RATE;
+
+cout &lt;&lt; "Product 1: " &lt;&lt; cost1 &lt;&lt; endl;
+// … the other five lines
+</pre></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    const double TAX_RATE = 0.12;
+
+    int quantity1, quantity2, quantity3;
+    double price1, price2, price3;
+    cin >> quantity1 >> price1;
+    cin >> quantity2 >> price2;
+    cin >> quantity3 >> price3;
+
+    double cost1 = quantity1 * price1;
+    double cost2 = quantity2 * price2;
+    double cost3 = quantity3 * price3;
+    double subtotal = cost1 + cost2 + cost3;
+    double tax = subtotal * TAX_RATE;
+
+    cout << "Product 1: " << cost1 << endl;
+    cout << "Product 2: " << cost2 << endl;
+    cout << "Product 3: " << cost3 << endl;
+    cout << "Subtotal: " << subtotal << endl;
+    cout << "Tax (12%): " << tax << endl;
+    cout << "Total: " << subtotal + tax << endl;
+    return 0;
+}
+</script>
+      <div class="explain">
+        <p><b>Why it works.</b> <code>cin</code> doesn’t care about line breaks: it skips spaces and Enter keys alike, so reading two values per line works. When an <code>int</code> is multiplied by a <code>double</code>, the result is a <code>double</code>, so <code>quantity1 * price1</code> keeps its decimals.</p>
+        <p><b>Common mistakes</b></p>
+        <ul><li>Writing the tax as <code>subtotal * (12 / 100)</code>: <code>12 / 100</code> is <b>integer division</b>, which is <code>0</code>, so the tax is always 0. Use <code>0.12</code> (or <code>12 / 100.0</code>).</li>
+        <li>Storing prices in <code>int</code> variables: the decimals are lost and the next readings go wrong.</li>
+        <li>Writing <code>0.12</code> inside the formula instead of a constant: when the rate changes, you have to hunt for it.</li></ul>
+        <p><b>Follow-up.</b> Apply a 10% discount to the subtotal <i>before</i> the tax, with its own constant, and print it on its own line.</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="ide-ex">
@@ -1288,6 +1406,48 @@ Total: 10.304</pre></div></div>
   <p>Read three integers into <code>a</code>, <code>b</code> and <code>c</code>. Rotate them so that <code>a</code> gets <code>b</code>’s value, <code>b</code> gets <code>c</code>’s and <code>c</code> gets <code>a</code>’s original value, using <b>only one</b> helper variable. Then think: how many helper variables would you need to rotate four values?</p>
   <div class="io"><div><b>Example input</b><pre>1 2 3</pre></div><div><b>Expected output</b><pre>a = 2, b = 3, c = 1</pre></div></div>
   <p class="uses">Uses: assignment order, helper variables.</p>
+  <script type="application/json" class="ide-tests">[{"stdin":"10 20 30","out":"a = 20, b = 30, c = 10"},{"stdin":"-1 0 5","out":"a = 0, b = 5, c = -1"},{"stdin":"7 7 7","out":"a = 7, b = 7, c = 7"}]</script>
+  <div class="ide-help">
+    <div class="hint"><p>Draw three boxes, <code>a</code>, <code>b</code> and <code>c</code>, and one empty box, <code>temp</code>. Every assignment overwrites the box on the left. Ask yourself: <b>which value is lost first?</b> Save that one in <code>temp</code> before overwriting it.</p></div>
+    <div class="hint"><p>The order of the four assignments is everything. Fill in the blanks:</p>
+<pre class="code">
+int temp = ____;   // save the value that would be lost
+a = ____;
+b = ____;
+c = ____;
+</pre></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b, c;
+    cin >> a >> b >> c;
+
+    int temp = a;   // keep a's original value safe
+    a = b;
+    b = c;
+    c = temp;
+
+    cout << "a = " << a << ", b = " << b << ", c = " << c << endl;
+    return 0;
+}
+</script>
+      <div class="explain">
+        <p><b>Why it works.</b> <code>a</code> is overwritten first, so its value goes into <code>temp</code> before anything else. After that, each variable takes the value of the next one, and finally <code>c</code> gets the saved value.</p>
+        <table class="trace"><tr><th>after the line</th><th>a</th><th>b</th><th>c</th><th>temp</th></tr>
+          <tr><td>cin</td><td>1</td><td>2</td><td>3</td><td>?</td></tr>
+          <tr><td>temp = a</td><td>1</td><td>2</td><td>3</td><td>1</td></tr>
+          <tr><td>a = b</td><td>2</td><td>2</td><td>3</td><td>1</td></tr>
+          <tr><td>b = c</td><td>2</td><td>3</td><td>3</td><td>1</td></tr>
+          <tr><td>c = temp</td><td>2</td><td>3</td><td>1</td><td>1</td></tr></table>
+        <p><b>The question:</b> four values still need <b>only one</b> helper: <code>temp = a; a = b; b = c; c = d; d = temp;</code>. Only the first value is ever in danger.</p>
+        <p><b>Common mistake.</b> Writing <code>a = b; b = c; c = a;</code>. By the last line, <code>a</code> already holds <code>b</code>’s value, so the output is <code>a = 2, b = 3, c = 2</code>: the original <code>1</code> is gone forever.</p>
+        <p><b>Follow-up.</b> Rotate in the other direction: <code>a</code> gets <code>c</code>’s value, <code>b</code> gets <code>a</code>’s, <code>c</code> gets <code>b</code>’s. Which value must you save now?</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="ide-ex">
@@ -1295,6 +1455,42 @@ Total: 10.304</pre></div></div>
   <p>Read a lowercase letter and print it in upper case. You may <b>not</b> write the number 32 (or any other ASCII code) in your program: compute the difference between lowercase and uppercase letters from the characters themselves. Then try typing an uppercase letter or a digit as input. What happens, and why?</p>
   <div class="io"><div><b>Example input</b><pre>g</pre></div><div><b>Expected output</b><pre>G</pre></div></div>
   <p class="uses">Uses: <code>char</code> as a number, character arithmetic.</p>
+  <script type="application/json" class="ide-tests">[{"stdin":"a","out":"A"},{"stdin":"z","out":"Z"},{"stdin":"m","out":"M"}]</script>
+  <div class="ide-help">
+    <div class="hint"><p>Characters are stored as numbers, so you can subtract them. The letters are in order: <code>'b'</code> is <code>'a' + 1</code>, and <code>'B'</code> is <code>'A' + 1</code>. So the distance from <code>'g'</code> to <code>'G'</code> is the same as the distance from <code>'a'</code> to <code>'A'</code>. How can you write that distance using only characters?</p></div>
+    <div class="hint"><p>Store the result in a <code>char</code> so that <code>cout</code> prints a letter, not a number:</p>
+<pre class="code">
+char letter;
+cin &gt;&gt; letter;
+char upper = letter - (____ - ____);
+cout &lt;&lt; upper &lt;&lt; endl;
+</pre></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    char letter;
+    cin >> letter;
+
+    // 'a' - 'A' is the distance between the lowercase and uppercase alphabets
+    char upper = letter - ('a' - 'A');
+
+    cout << upper << endl;
+    return 0;
+}
+</script>
+      <div class="explain">
+        <p><b>Why it works.</b> <code>'a' - 'A'</code> is the distance between the two alphabets (it happens to be 32 in ASCII, but the compiler computes it for you). Subtracting it from any lowercase letter gives its uppercase partner. The result is stored in a <code>char</code>, so it is printed as a letter.</p>
+        <p><b>The question:</b> with <code>G</code> as input you get <code>'</code> (an apostrophe, code 71 − 32 = 39), and with <code>5</code> you get code 53 − 32 = 21, an invisible control character. The program blindly subtracts, because it assumes the input is lowercase. In Lesson 4 (Decisions) you’ll learn to check that first.</p>
+        <p><b>Common mistakes</b></p>
+        <ul><li><code>cout &lt;&lt; letter - ('a' - 'A');</code> prints <code>71</code>: arithmetic on characters produces an <code>int</code>. Store it in a <code>char</code> first.</li>
+        <li><code>"a"</code> with double quotes is a string, not a character: it doesn’t compile.</li></ul>
+        <p><b>Follow-up.</b> Write the opposite program: upper case to lower case.</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="ide-ex">
@@ -1304,6 +1500,41 @@ Total: 10.304</pre></div></div>
 Total cost: 36
 Each passenger pays: 12</pre></div></div>
   <p class="uses">Uses: choosing types, intermediate variables, division with decimals.</p>
+  <script type="application/json" class="ide-tests">[{"stdin":"100 20 1.5 2","out":"Fuel needed: 5 liters\nTotal cost: 7.5\nEach passenger pays: 3.75"},{"stdin":"300 12.5 1.1 4","out":"Fuel needed: 24 liters\nTotal cost: 26.4\nEach passenger pays: 6.6"}]</script>
+  <div class="ide-help">
+    <div class="hint"><p>Go through the four inputs one by one and ask: <b>can this value have decimals?</b> A distance, an efficiency and a price can. A number of people can’t. Then compute in steps, each in its own well-named variable: liters first, then the cost, then the share per passenger.</p></div>
+    <div class="hint"><p>The two formulas you need:</p>
+      <ul><li>liters = distance ÷ (km per liter)</li><li>cost = liters × (price per liter)</li></ul>
+      <p>Names such as <code>distanceKm</code>, <code>kmPerLiter</code> and <code>pricePerLiter</code> make it hard to mix them up.</p></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    double distanceKm, kmPerLiter, pricePerLiter;
+    int passengers;
+    cin >> distanceKm >> kmPerLiter >> pricePerLiter >> passengers;
+
+    double liters = distanceKm / kmPerLiter;
+    double totalCost = liters * pricePerLiter;
+    double costPerPassenger = totalCost / passengers;
+
+    cout << "Fuel needed: " << liters << " liters" << endl;
+    cout << "Total cost: " << totalCost << endl;
+    cout << "Each passenger pays: " << costPerPassenger << endl;
+    return 0;
+}
+</script>
+      <div class="explain">
+        <p><b>Why it works.</b> Everything that can have decimals is a <code>double</code>. <code>passengers</code> is an <code>int</code>, and <code>totalCost / passengers</code> is still a decimal division, because one side is a <code>double</code>. The intermediate variables make each step easy to check with the debugger.</p>
+        <p><b>Common mistakes</b></p>
+        <ul><li>Making the distance and the efficiency <code>int</code>: <code>100 / 30</code> gives <code>3</code> instead of <code>3.33…</code>. The example input hides this bug, because <code>450 / 15</code> is exact. Your own test inputs reveal it.</li>
+        <li>Names like <code>d</code>, <code>e</code>, <code>p</code>: the program works, but nobody (including you, next week) can read it.</li></ul>
+        <p><b>Follow-up.</b> The driver also shares the cost: divide it among the passengers <i>plus</i> the driver.</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="ide-group">🔍 Read the program (then check by running it in your IDE)</div>
@@ -1321,6 +1552,37 @@ cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;
     <li>Write a table with the values of <code>a</code> and <code>b</code> after each line. What does it print?</li>
     <li>What does this trick accomplish? Try it with other starting values. Does it work for any values?</li>
   </ul>
+  <div class="ide-help">
+    <div class="hint"><p>Make a table with three columns: <i>line</i>, <code>a</code>, <code>b</code>. Write one row per line of code. On each line, only the variable on the <b>left</b> of <code>=</code> changes, and the right side uses the values from the row above.</p></div>
+    <div class="hint"><p>The first two rows:</p>
+      <table class="trace"><tr><th>after the line</th><th>a</th><th>b</th></tr><tr><td>int a = 3, b = 4;</td><td>3</td><td>4</td></tr><tr><td>a = a + b;</td><td>7</td><td>4</td></tr></table>
+      <p>Continue: on the next line, <code>b</code> becomes <code>7 - 4</code>.</p></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 3, b = 4;
+    a = a + b;
+    b = a - b;
+    a = a - b;
+    cout << a << " " << b << endl;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">4 3</script>
+      <div class="explain">
+        <table class="trace"><tr><th>after the line</th><th>a</th><th>b</th></tr>
+          <tr><td>int a = 3, b = 4;</td><td>3</td><td>4</td></tr>
+          <tr><td>a = a + b;</td><td>7</td><td>4</td></tr>
+          <tr><td>b = a - b;</td><td>7</td><td>3</td></tr>
+          <tr><td>a = a - b;</td><td>4</td><td>3</td></tr></table>
+        <p><b>What it does:</b> it <b>swaps</b> <code>a</code> and <code>b</code> without a helper variable. <code>a</code> temporarily holds the sum, and each original value is recovered by subtracting the other one.</p>
+        <p><b>Does it always work?</b> For small integers, yes. But if <code>a + b</code> is too big to fit in an <code>int</code>, the sum overflows (Lesson 2) and the result is wrong. With <code>double</code> values, rounding can change the digits. The version with a helper variable always works, and it is easier to read: prefer it.</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="ide-ex reading">
@@ -1335,6 +1597,29 @@ cout &lt;&lt; n &lt;&lt; " " &lt;&lt; c &lt;&lt; " " &lt;&lt; c + 1 &lt;&lt; end
     <li>What does it print? Why is one of the three values printed as a letter and the others as numbers?</li>
     <li>Change only the last line so that all three values are printed as letters.</li>
   </ul>
+  <div class="ide-help">
+    <div class="hint"><p><code>'A'</code> is stored as the number 65. Follow the value through each line. <code>cout</code> decides how to print a value by looking at its <b>type</b>, not at the number itself.</p></div>
+    <div class="hint"><p>Find the type of each printed value: <code>n</code> is an <code>int</code>. <code>c</code> is a <code>char</code>. And <code>c + 1</code>? When you do arithmetic with a <code>char</code>, the result is an <code>int</code>.</p></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    char c = 'A';
+    int n = c + 2;
+    c = n;
+    cout << n << " " << c << " " << c + 1 << endl;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">67 C 68</script>
+      <div class="explain">
+        <p><code>n</code> is <code>65 + 2 = 67</code>, an <code>int</code>, so it is printed as a number. <code>c = n</code> stores 67 in a <code>char</code>, which is printed as the letter <code>C</code>. <code>c + 1</code> is arithmetic, so its result is an <code>int</code>: <code>68</code>.</p>
+        <p><b>All letters:</b> <code>cout &lt;&lt; char(n) &lt;&lt; " " &lt;&lt; c &lt;&lt; " " &lt;&lt; char(c + 1) &lt;&lt; endl;</code> prints <code>C C D</code>. <code>char(…)</code> converts a number into a character. You’ll study conversions like this one in Lesson 2.</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="ide-ex reading">
@@ -1350,6 +1635,34 @@ cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; " " &lt;&lt; z &lt;&lt; " " &lt
     <li>Predict the four values printed.</li>
     <li>Change the smallest number of characters so that <code>x</code> and <code>w</code> keep their decimals.</li>
   </ul>
+  <div class="ide-help">
+    <div class="hint"><p>The type of the variable on the left doesn’t matter until the very end. First, the right side is computed using only the types of its own values: <code>int / int</code> gives an <code>int</code>, and the decimals are dropped. Then the result is stored.</p></div>
+    <div class="hint"><p><code>10 / 4</code>: both are <code>int</code>. <code>10 / 4.0</code>: one is a <code>double</code>. And when a <code>double</code> is stored in an <code>int</code>, the decimals are cut off.</p></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    double x = 10 / 4;
+    double y = 10 / 4.0;
+    int z = y * 2;
+    double w = z / 4;
+    cout << x << " " << y << " " << z << " " << w << endl;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">2 2.5 5 1</script>
+      <div class="explain">
+        <table class="trace"><tr><th>line</th><th>right side</th><th>stored</th></tr>
+          <tr><td>double x = 10 / 4;</td><td>int ÷ int → 2</td><td>x = 2</td></tr>
+          <tr><td>double y = 10 / 4.0;</td><td>int ÷ double → 2.5</td><td>y = 2.5</td></tr>
+          <tr><td>int z = y * 2;</td><td>5.0</td><td>z = 5</td></tr>
+          <tr><td>double w = z / 4;</td><td>int ÷ int → 1</td><td>w = 1</td></tr></table>
+        <p><b>The fix:</b> add <code>.0</code> twice (4 characters): <code>double x = 10 / 4.0;</code> and <code>double w = z / 4.0;</code>. Now it prints <code>2.5 2.5 5 1.25</code>.</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="ide-ex reading">
@@ -1374,6 +1687,34 @@ int main() {
     <li>Which line would only produce a <i>warning</i> once the errors are fixed?</li>
     <li>Now compile it in your IDE. Did you find them all? Read the compiler’s messages and compare them with your explanations.</li>
   </ul>
+  <div class="ide-help">
+    <div class="hint"><p>Read it like the compiler does: one line at a time, very literally. For each line, check: does it end in <code>;</code>? Was every name declared before it is used, with <b>exactly</b> the same spelling? Is a constant being changed? Is any variable declared twice?</p></div>
+    <div class="hint"><p>There are <b>four</b> errors, on four different lines between line 6 and line 11. Upper and lower case count: <code>Average</code> and <code>average</code> are different names.</p></div>
+    <div class="answer" data-expect="compile-error">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    const int MAX = 10;
+    int count = 0
+    double Average;
+    count = count + 1;
+    MAX = 20;
+    cout << average << endl;
+    int count = 5;
+    return 0;
+}
+</script>
+      <div class="explain">
+        <ul><li><b>Line 6</b>: <code>int count = 0</code> is missing its <code>;</code>. Some compilers report it on line 7, where they notice the problem: g++ says <i>expected ‘,’ or ‘;’ before ‘double’</i>.</li>
+        <li><b>Line 9</b>: <code>MAX</code> is <code>const</code>, so it can’t be assigned a new value.</li>
+        <li><b>Line 10</b>: <code>average</code> was never declared. The variable is called <code>Average</code>, and C++ distinguishes upper and lower case.</li>
+        <li><b>Line 11</b>: <code>count</code> is declared a second time. To change its value, write <code>count = 5;</code> without the type.</li></ul>
+        <p><b>The warning:</b> line 7, <code>double Average;</code>, never gets a value, so printing it on line 10 shows garbage, and the compiler warns that it is <i>uninitialized</i>. If you fixed line 9 by deleting it, you may also get an <i>unused variable ‘MAX’</i> warning.</p>
+      </div>
+    </div>
+  </div>
 </div>
 </section>
 

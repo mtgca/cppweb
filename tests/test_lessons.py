@@ -3,6 +3,8 @@
 For each web/lessons/*.html:
   - "write code" exercises: the starter compiles and does NOT already pass; the solution passes every test.
   - "read the code" exercises: the expected output equals what the program really prints.
+  - "Practice in your IDE" cards: the backup solution reproduces the example output and every test case;
+    reading answers match the code shown and its real output (or it must fail to compile, if so marked).
   - data-activity and data-id values are unique (they key the students' saved progress).
 
 Run from the repo root:  python3 -m unittest discover tests
@@ -47,6 +49,20 @@ def exercises(page: str):
 
 def cpp_scripts(block: str):
     return re.findall(r'<script type="text/x-c\+\+">\n?(.*?)</script>', block, re.S)
+
+
+def ide_cards(page: str):
+    """Yields (problem id, is_reading, inner HTML) for each end-of-lesson IDE card."""
+    for m in re.finditer(r'<div class="ide-ex( reading)?">', page):
+        block = page[m.end():element_end(page, m.end())]
+        yield re.search(r'class="pid">([^<]+)<', block).group(1), bool(m.group(1)), block
+
+
+def run_ok(test, program, stdin=""):
+    r = runner.compile_and_run(program, stdin)
+    test.assertEqual(r["stage"], "run", r["compile_output"])
+    test.assertFalse(r["timeout"], "timed out")
+    return norm(r["stdout"])
 
 
 @unittest.skipIf(runner.COMPILER is None, "no C++ compiler installed")
@@ -94,6 +110,43 @@ class LessonContentTest(unittest.TestCase):
         first = runner.compile_and_run(starter, tests[0].get("stdin", ""))
         if first["stage"] == "run":  # bug-hunt starters are allowed not to compile
             self.assertNotEqual(norm(first["stdout"]), norm(tests[0]["out"]), "the starter already passes")
+
+    def test_ide_practice(self):
+        """IDE cards: the backup solution reproduces the example and every test case; reading answers are real."""
+        for lesson in LESSONS:
+            for pid, reading, block in ide_cards(lesson.read_text()):
+                with self.subTest(lesson=lesson.name, problem=pid):
+                    self.assertIn('class="ide-help"', block)
+                    self.assertGreaterEqual(block.count('class="hint"'), 1, "give at least one hint")
+                    self.assertIn('class="explain"', block, "the answer needs an explanation")
+                    (program,) = cpp_scripts(block)
+                    if reading:
+                        self.check_ide_reading(block, program)
+                    else:
+                        self.check_ide_write(block, program)
+
+    def check_ide_write(self, block, program):
+        ex = re.search(r'<div class="io"><div><b>Example input</b><pre>(.*?)</pre></div>'
+                       r'<div><b>Expected output</b><pre>(.*?)</pre>', block, re.S)
+        cases = [{"stdin": html.unescape(ex.group(1)), "out": html.unescape(ex.group(2))}]
+        cases += json.loads(re.search(r'class="ide-tests">(.*?)</script>', block, re.S).group(1))
+        self.assertGreaterEqual(len(cases), 3, "give at least two test cases besides the example")
+        for case in cases:
+            self.assertEqual(run_ok(self, program, case["stdin"]), norm(case["out"]),
+                             f"solution fails for input {case['stdin']!r}")
+
+    def check_ide_reading(self, block, program):
+        # the answer's program must contain the code shown to the student, line by line
+        shown = html.unescape(re.search(r'<pre class="code">\n?(.*?)</pre>', block, re.S).group(1))
+        for line in filter(None, (l.strip() for l in shown.split("\n"))):
+            self.assertIn(line, program, "the answer's program differs from the code shown")
+        if 'data-expect="compile-error"' in block:
+            r = runner.compile_and_run(program)
+            self.assertEqual(r["stage"], "compile", "this program is supposed not to compile")
+            self.assertFalse(r["ok"])
+            return
+        expected = re.search(r'<script type="text/plain" class="expected">\n?(.*?)</script>', block, re.S).group(1)
+        self.assertEqual(run_ok(self, program), norm(expected))
 
 
 if __name__ == "__main__":

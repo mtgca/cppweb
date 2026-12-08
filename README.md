@@ -52,8 +52,9 @@ Structured programming only; object-oriented programming is out of scope. Lesson
   - **Write code**: tiny programs checked automatically against several inputs; the solution can be copied
     and pasted into the cell
   - **Read the code**: predict exactly what a program prints, then see the explanation and run it
-- **Practice in your IDE** at the end of each lesson: bigger programs to write and programs to read, without
-  answers
+- **Practice in your IDE** at the end of each lesson: bigger programs to write and programs to read. Students
+  check themselves with extra test cases, then can open two hints, and only then, after a short
+  "before you look" checklist, a backup solution with common mistakes and a follow-up challenge
 - Quizzes and interactive labs; progress saved in the browser (no accounts)
 
 ## Development

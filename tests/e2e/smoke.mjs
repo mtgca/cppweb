@@ -91,6 +91,23 @@ try {
   check("solution: can be hidden again", await evaluate(`${sol}.querySelector(".sol-body").hidden && /Show solution/.test(${sol}.querySelector(".sol-show").textContent)`));
   await evaluate(`${sol}.querySelector(".sol-show").click()`);
   check("solution: re-opens without nudging again", await evaluate(`!${sol}.querySelector(".sol-body").hidden && ${sol}.querySelector(".sol-nudge").hidden`));
+  // Practice in your IDE: test cases → hints → checklist → solution, each step unlocking the next
+  const card = `[...document.querySelectorAll(".ide-ex")].find(c => c.querySelector(".pid").textContent === "P2")`;
+  const btns = `${card}.querySelectorAll(".ih-btn")`;
+  const ide = JSON.parse(await evaluate(`JSON.stringify({ cards: document.querySelectorAll(".ide-ex").length,
+    ladders: document.querySelectorAll(".ide-ex .ih-steps").length, tests: ${card}.querySelectorAll(".ih-tests tbody tr").length,
+    locked: [...${btns}].map(b => b.disabled), open: ${card}.querySelectorAll(".ih-btn.open, .ih-btn[aria-expanded=true]").length })`));
+  check("ide: every card has a help ladder", ide.cards > 0 && ide.ladders === ide.cards, JSON.stringify(ide));
+  check("ide: test cases shown, only Hint 1 unlocked, nothing open", ide.tests >= 2 && JSON.stringify(ide.locked) === "[false,true,true]" && ide.open === 0, JSON.stringify(ide));
+  await evaluate(`${btns}[0].click()`);
+  check("ide: Hint 1 opens and unlocks Hint 2 only", await evaluate(`!${card}.querySelector(".ih-hint").hidden && !${btns}[1].disabled && ${btns}[2].disabled`));
+  await evaluate(`${btns}[1].click(); ${btns}[2].click()`);
+  check("ide: the solution asks for the checklist first", await evaluate(`!${card}.querySelector(".ih-gate").hidden && ${card}.querySelector(".ih-unlock").disabled && ${card}.querySelector(".sol-body").hidden`));
+  await evaluate(`(() => { const bs = ${card}.querySelectorAll(".ih-gate input"); bs.forEach(b => { b.checked = true; b.dispatchEvent(new Event("change")); }); ${card}.querySelector(".ih-unlock").click(); })()`);
+  check("ide: the checklist reveals the solution (no Copy button)", await evaluate(`!${card}.querySelector(".sol-body").hidden && /TAX_RATE/.test(${card}.querySelector(".sol-body pre").textContent) && !${card}.querySelector(".sol-copy")`));
+  await evaluate(`${btns}[2].click()`);
+  check("ide: the solution can be hidden again", await evaluate(`${card}.querySelector(".sol-body").hidden && /Solution/.test(${btns}[2].textContent)`));
+
   check("lesson: server banner hidden (server reachable)", !counts.banner);
   await evaluate(`document.querySelector('.runnable[data-id="hello"] .run').click()`);
   check("lesson: a cell compiles and runs", await waitFor(`document.querySelector('.runnable[data-id="hello"] .out').textContent.includes("2 + 3 = 5")`));

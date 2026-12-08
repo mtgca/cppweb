@@ -49,7 +49,8 @@ node tests/e2e/smoke.mjs                # browser smoke test (Node 22+, Google C
 
 Run both after changing the server, any JS module, or a lesson. `tests/test_lessons.py` compiles every
 exercise in `web/lessons/*.html`: solutions must pass their tests, starters must compile and not already pass
-(bug-hunt starters may fail to compile), and every "read the code" answer must equal the program's real output.
+(bug-hunt starters may fail to compile), every "read the code" answer must equal the program's real output, and
+every IDE-practice solution must reproduce its example and test cases.
 Never publish an answer it hasn't verified.
 
 ## API
@@ -89,10 +90,18 @@ A "lesson" is one topic page (use that term, not "chapter"). Every lesson has:
   - Both ask the student to try before revealing the answer, and the reveal button is a toggle
     ("Show solution/answer" ⇄ "Hide solution/answer") so the answer can be collapsed again. Keep both behaviors;
     they live in the shared components (`solution.js`, `predict.js`), so every lesson gets them automatically.
-- **A final "Practice in your IDE" section** (before the summary) with bigger problems, **without answers**:
+- **A final "Practice in your IDE" section** (before the summary) with bigger problems:
   `.ide-ex` cards to write programs (statement, example input/output, "Uses:" line, difficulty ★) and
-  `.ide-ex.reading` cards with code-reading questions. Verify every example output privately with a
-  reference solution before publishing, but never put solutions in the repo.
+  `.ide-ex.reading` cards with code-reading questions. Solutions are a **backup**, behind a help ladder
+  (`.ide-help`, see Components):
+  - 🧪 extra test cases, so students can check their own program without seeing any code;
+  - 💡 Hint 1, a plan in words;
+  - 💡 Hint 2, a skeleton with blanks or a partial trace;
+  - 🔑 the solution, which unlocks only after both hints are opened and a "Before you look" checklist is ticked.
+
+  Each step is a Show/Hide toggle. The solution is "one possible solution" with *why it works*, *common mistakes*
+  and a *follow-up*. It has no Copy button: students type it themselves in the IDE. Reading answers give the output,
+  a trace table and an answer to every question.
 - A summary grid and the "next lesson" card.
 
 Exercises are numbered automatically ("Exercise N · ✍️ Write code"); `data-kind="🐞 Fix the code"` overrides the label.
@@ -113,7 +122,8 @@ Activated by class; anything with `data-activity="unique-id"` counts toward prog
 | `.boxlab[data-name][data-init][data-presets]`, `.typex[data-start]` | Assignment lab and type explorer from lesson 1. |
 | `pre.code` | Static highlighted code; escape `<` as `&lt;`. |
 | `.callout.key\|warn\|bug\|idea`, `.figure`, `table.nice`, `table.trace`, `span.ty.int\|double\|char\|bool\|string` | Content blocks. |
-| `.ide-intro`, `.ide-group`, `.ide-ex[.reading]` with `header > .pid + h3 + .level`, `.io`, `.uses`, `ul.qs` | End-of-lesson IDE practice (static markup, no JS, not counted as progress). |
+| `.ide-intro`, `.ide-group`, `.ide-ex[.reading]` with `header > .pid + h3 + .level`, `.io` (`<div class="io"><div><b>Example input</b><pre>…</pre></div><div><b>Expected output</b><pre>…</pre></div></div>`), `.uses`, `ul.qs` | End-of-lesson IDE practice card (static markup, not counted as progress). |
+| Inside an `.ide-ex`: `<script type="application/json" class="ide-tests">[{"stdin","out"}]</script>` (write cards, ≥ 2 cases) + `<div class="ide-help">` with `<div class="hint">…</div>` (×2) and `<div class="answer" [data-expect="compile-error"]>` holding a `text/x-c++` complete program, a `text/plain .expected` output (reading cards) and a `.explain` | Help ladder (`idehelp.js`). `test_lessons.py` checks that the solution reproduces the example and every test case, and that a reading answer's program contains the code shown and prints `expected`, or fails to compile if marked so. |
 
 New components: add `web/assets/js/components/<name>.js` exporting `init<Name>(el)` and register it in
 `COMPONENTS` in `lesson.js`; put styles in `course.css`. Friendly compiler-error explanations are the

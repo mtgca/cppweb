@@ -13,6 +13,7 @@ import { initBoxLab } from "./components/boxlab.js";
 import { initTypeX } from "./components/typex.js";
 import { initPredict } from "./components/predict.js";
 import { initSolution } from "./components/solution.js";
+import { initIdeHelp } from "./components/idehelp.js";
 
 const COMPONENTS = {
   ".runnable": initRunnable,
@@ -24,6 +25,7 @@ const COMPONENTS = {
   ".typex": initTypeX,
   ".exercise.predict": initPredict,
   ".solution": initSolution,
+  ".ide-help": initIdeHelp,
 };
 
 /** Numbers the exercises in order and labels their kind ("Write code", "Read the code", or data-kind). */
