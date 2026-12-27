@@ -19,9 +19,10 @@ The earlier slides have **not been reviewed yet**, so there are no D topics so f
 | 7 | Introduction to classes and objects | class, object, attributes, methods, constructor; `public`/`private` | S6 | planned |
 | 8 | Arrays | indices, traversal, searching, sorting, matrices | S7 | planned |
 | 9 | Pass by reference | `&` parameters, swap, several results, `const &`, arrays as parameters | S8 | planned |
-| 10 | Character strings | `char` arrays, `'\0'`, `string` operations | N | planned |
-| 11 | Introduction to pointers | addresses, `&x`, `*p`, `nullptr`, pointers and arrays | S9 | planned |
-| 12 | Introduction to dynamic memory | `new`, `delete`, `new[]`, `delete[]`, stack and heap, leaks | S9 | planned |
+| 10 | Vectors | `vector<int>`, `push_back`, `size()`, `[]` and `.at()`, range `for`, copying vs `&` and `const &`; mention `std::array` | N | planned |
+| 11 | Character strings | `char` arrays, `'\0'`, `string` operations | N | planned |
+| 12 | Introduction to pointers | addresses, `&x`, `*p`, `nullptr`, pointers and arrays | S9 | planned |
+| 13 | Introduction to dynamic memory | `new`, `delete`, `new[]`, `delete[]`, stack and heap, leaks, how `vector` does this for you | S9 | planned |
 
 ## Why this order
 
@@ -33,9 +34,24 @@ It follows the syllabus order (S1 to S9).
 - **Classes (7) come right after functions**: a method is a function that lives with the data it uses. Coming before
   arrays, the examples stay small, and lesson 8 can then include an array of objects.
 - **Pass by reference (9) comes after arrays**, so students can contrast ordinary parameters, which are copied, with
-  arrays, whose elements a function *can* change. Lesson 11 explains why.
-- **Pointers (11) and dynamic memory (12) are separate**: first the address of a variable that already exists, then
-  memory requested with `new`. Lesson 12 teaches `delete` together with `new`, although the syllabus only names `new`.
+  arrays, whose elements a function *can* change. Lesson 12 explains why.
+- **Vectors (10) come after classes and pass by reference**: `v.push_back(5)` is calling a method on an object, and a
+  vector passed by value is copied whole, unlike an array, so `&` and `const &` have a real use. Classic arrays stay
+  first (8): the syllabus requires them, and pointers and `new int[n]` build on them.
+- **Pointers (12) and dynamic memory (13) are separate**: first the address of a variable that already exists, then
+  memory requested with `new`. Lesson 13 teaches `delete` together with `new`, although the syllabus only names `new`.
+
+## Decisions about the earlier slides
+
+The slides (LaTeX, one file per topic) were adapted from a **C** course, so check every topic for C habits before using it.
+
+| Topic in the slides | Decision |
+|---|---|
+| Structs | `dropped`: replaced by the introduction to classes (7). Turn examples with structs into classes. |
+| Arrays of structs | Becomes arrays of objects (8). |
+| `std::vector`, `std::array` | `vector` gets its own short lesson (10); `std::array` is only mentioned, to avoid three ways of storing a list. |
+| Files | Optional: not in the syllabus, taught only if there is time. No lesson number yet. |
+| C idioms (`printf`/`scanf`, `#define` constants, `malloc`/`free`, passing pointers to imitate pass by reference) | Use the C++ form: `cout`/`cin`, `const`, `new`/`delete`, `&` parameters. |
 
 ## Left for the second course
 

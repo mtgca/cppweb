@@ -40,8 +40,8 @@ Options: `--port 9000`, `--no-browser`. Requirements: Python 3.9+ (no extra pack
 
 0. Your first program · 1. Variables and data types · 2. Operators and expressions ·
 3. Formatted input and output · 4. Decisions · 5. Loops · 6. Functions (by value) ·
-7. Introduction to classes and objects · 8. Arrays · 9. Pass by reference · 10. Character strings ·
-11. Introduction to pointers · 12. Introduction to dynamic memory
+7. Introduction to classes and objects · 8. Arrays · 9. Pass by reference · 10. Vectors ·
+11. Character strings · 12. Introduction to pointers · 13. Introduction to dynamic memory
 
 Mostly structured programming, with short introductions to classes and dynamic memory that a second course
 develops further. Lesson 1 is available. See [course/coverage.md](course/coverage.md) for the full topic map.

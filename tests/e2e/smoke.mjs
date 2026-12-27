@@ -54,7 +54,7 @@ try {
 
   // Home
   await open("/");
-  check("home: syllabus lists 13 lessons", await evaluate(`document.querySelectorAll(".mod").length`) === 13);
+  check("home: syllabus lists 14 lessons", await evaluate(`document.querySelectorAll(".mod").length`) === 14);
   check("home: no JS errors", errors.length === 0, errors.join(" | "));
 
   // Lesson 1

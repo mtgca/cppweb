@@ -15,9 +15,10 @@ const MODULES = [
   { n: 7, id: "07-classes", t: "Introduction to classes and objects", d: "Keeping data and the functions that use it together: attributes, methods and constructors.", c: ["class", "object", "public", "constructor"] },
   { n: 8, id: "08-arrays", t: "Arrays", d: "Storing many values of the same type: traversal, searching, sorting and matrices.", c: ["int a[10]", "indices", "for", "a[i][j]"] },
   { n: 9, id: "09-references", t: "Pass by reference", d: "Functions that change the caller's variables, and what happens when you pass an array.", c: ["int& x", "const &", "swap", "int a[]"] },
-  { n: 10, id: "10-strings", t: "Character strings", d: "Working with text: char arrays and the string type.", c: ["char[]", "'\\0'", "string", "length"] },
-  { n: 11, id: "11-pointers", t: "Introduction to pointers", d: "Memory addresses, the & operator, dereferencing with *, and pointers with arrays.", c: ["&x", "*p", "int*", "nullptr"] },
-  { n: 12, id: "12-dynamic-memory", t: "Introduction to dynamic memory", d: "Asking for memory while the program runs, and giving it back.", c: ["new", "delete", "new int[n]", "delete[]"] },
+  { n: 10, id: "10-vectors", t: "Vectors", d: "Lists that grow when you need them, and how to pass them to functions without copying.", c: ["vector<int>", "push_back", "size()", "for (int x : v)"] },
+  { n: 11, id: "11-strings", t: "Character strings", d: "Working with text: char arrays and the string type.", c: ["char[]", "'\\0'", "string", "length"] },
+  { n: 12, id: "12-pointers", t: "Introduction to pointers", d: "Memory addresses, the & operator, dereferencing with *, and pointers with arrays.", c: ["&x", "*p", "int*", "nullptr"] },
+  { n: 13, id: "13-dynamic-memory", t: "Introduction to dynamic memory", d: "Asking for memory while the program runs, and giving it back.", c: ["new", "delete", "new int[n]", "delete[]"] },
 ];
 const road = document.getElementById("road");
 for (const m of MODULES) {

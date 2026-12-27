@@ -88,9 +88,9 @@ and test cases with the native compiler. Never publish an answer it hasn't verif
   site itself (`web/vendor/`). No build step; JS is plain ES modules loaded with `<script type="module">`; Python uses
   only the standard library.
 - **Scope**: the master syllabus. Structured programming (variables, operators, I/O, decisions, loops, functions,
-  arrays, strings, pointers) plus two **introductions** that a second course develops: classes (class, object,
+  arrays, `std::vector`, strings, pointers) plus two **introductions** that a second course develops: classes (class, object,
   attributes, methods, constructor) and dynamic memory (`new`/`delete`). No inheritance, polymorphism, operator
-  overloading, templates or smart pointers. Don't use classes before lesson 7; until then `std::string` is just a type.
+  overloading, writing templates or smart pointers (`vector<int>` is just read as “vector of int”). Don't use classes before lesson 7; until then `std::string` is just a type.
 - **Public repo**: never commit anything from `course/reference/`, or copy its images or exam questions into lessons.
 - Student progress and edited code live in `localStorage` (`course.progress.<lesson>`, `course.code.<lesson>.<id>`;
   present mode adds `course.present.<lesson>` and `course.present.zoom`).
