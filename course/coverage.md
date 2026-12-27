@@ -6,8 +6,8 @@ The plan for the whole course: agree on it here first, then build it lesson by l
 - **References:** earlier slides (`reference/slides/`, local only) and the
   [codes_cplusplus](https://github.com/mtgca/codes_cplusplus) snippets. Both come from a course adapted from C, so
   they are a source of ideas and exercises, not a structure to follow.
-- **The site is behind this file.** `home.js`, `README.md` and `CLAUDE.md` still describe the previous 14-lesson plan.
-  This map wins; update them when implementation starts.
+- **This file leads.** If the plan changes, change it here first, then update the lesson list in `home.js`, `README.md` and
+  `CLAUDE.md`.
 
 ## 1. Course map
 

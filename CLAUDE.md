@@ -39,7 +39,7 @@ web/               Everything the browser loads; served at "/" (GitHub Pages pub
   assets/js/lesson.js    Entry point for lesson pages; registers components by CSS class
 course/            Planning, not served to students (see course/README.md)
   syllabus/        Official master syllabus (CMP-1011, Spanish); don't edit it
-  coverage.md      Topic → lesson map, status, and why the lessons are in this order
+  coverage.md      Course map: order and why, schedule, one brief per lesson, status
   reference/       Instructor's old slides and notes; ignored by git, may be missing
 tests/
   test_server.py   unittest: routes, path safety, no code execution, compiler files served
@@ -87,10 +87,12 @@ and test cases with the native compiler. Never publish an answer it hasn't verif
 - **Offline-first**: no CDNs, external fonts, analytics or third-party services: the compiler is served from the
   site itself (`web/vendor/`). No build step; JS is plain ES modules loaded with `<script type="module">`; Python uses
   only the standard library.
-- **Scope**: the master syllabus. Structured programming (variables, operators, I/O, decisions, loops, functions,
-  arrays, `std::vector`, strings, pointers) plus two **introductions** that a second course develops: classes (class, object,
-  attributes, methods, constructor) and dynamic memory (`new`/`delete`). No inheritance, polymorphism, operator
-  overloading, writing templates or smart pointers (`vector<int>` is just read as “vector of int”). Don't use classes before lesson 7; until then `std::string` is just a type.
+- **Scope**: the master syllabus, organized as the 15 lessons (0–14) of `course/coverage.md`. Structured programming plus
+  two **introductions** that a second course develops: classes (lesson 10) and dynamic memory (14). No structs,
+  inheritance, polymorphism, operator overloading, writing templates or smart pointers.
+- **Order matters**: a lesson may only use what earlier lessons taught. Students *use* objects early (`string` from lesson 1,
+  its operations from 3; `vector` from 8, read as “vector of int”) but don't write classes before 10. `vector` comes
+  before classic arrays (12).
 - **Public repo**: never commit anything from `course/reference/`, or copy its images or exam questions into lessons.
 - Student progress and edited code live in `localStorage` (`course.progress.<lesson>`, `course.code.<lesson>.<id>`;
   present mode adds `course.present.<lesson>` and `course.present.zoom`).
@@ -98,7 +100,7 @@ and test cases with the native compiler. Never publish an answer it hasn't verif
 
 ## Writing a lesson
 
-Before writing, read the lesson's row in `course/coverage.md` and, if present, the related material in
+Before writing, read the lesson's card in `course/coverage.md` (needs, minimum, core, misconceptions) and, if present, the related material in
 `course/reference/`. The syllabus sets what is required; the slides are only a reference to spot missing topics, not a
 structure to copy. After publishing, update the lesson's status in `coverage.md`.
 
