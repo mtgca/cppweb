@@ -28,6 +28,7 @@ const Progress = {
     const bar = $(".topbar .progress .bar span"), lbl = $(".topbar .progress .lbl");
     if (bar) bar.style.width = 100 * n / ids.length + "%";
     if (lbl) lbl.textContent = `${n} / ${ids.length} activities`;
+    document.dispatchEvent(new Event("course:progress"));
   },
 };
 

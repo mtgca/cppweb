@@ -117,6 +117,38 @@ try {
   check("lesson: stepper reaches the end", await evaluate(`document.querySelector(".stepper .sp-console").textContent.includes("b = 5")`));
   check("lesson: no JS errors", errors.length === 0, errors.join(" | "));
 
+  // Present mode: the same lesson as slides, one group of blocks at a time
+  const visible = `[...document.querySelectorAll("article > *, article > section > *")].filter(e => e.checkVisibility()).map(e => e.tagName + "." + e.className)`;
+  const slide = `document.querySelector(".pv-count").textContent`;
+  await evaluate(`scrollTo(0, 0); document.querySelector(".pv-toggle").click()`);
+  const pv = JSON.parse(await evaluate(`JSON.stringify({ present: document.body.classList.contains("present"), count: ${slide},
+    visible: ${visible}, toc: document.querySelector(".toc").checkVisibility() })`));
+  check("present: starts at the cover, page content hidden", pv.present && /^1 \/ \d+$/.test(pv.count) && !pv.toc &&
+    pv.visible.some(v => v.includes("hero")) && !pv.visible.some(v => v.startsWith("SECTION")), JSON.stringify(pv));
+  await evaluate(`document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }))`);
+  check("present: → goes to the next slide", (await evaluate(slide)).startsWith("2 /"));
+  await evaluate(`(() => { const s = document.querySelector(".pv-sec"); s.selectedIndex = 3; s.dispatchEvent(new Event("change")); })()`);
+  check("present: the section menu jumps to a section", await evaluate(`document.querySelector(".pv-crumb").hidden &&
+    ${visible}.filter(v => v.startsWith("H2")).length === 1 && document.querySelector("#memory").checkVisibility()`));
+  check("present: interactive blocks get a slide of their own", await evaluate(`(() => {
+    for (let i = 0; i < 80; i++) { document.querySelector(".pv-next").click(); if (document.querySelector('[data-activity="step-copy"]').checkVisibility()) break; }
+    return document.querySelectorAll(".stepper, .exercise, .quiz, .runnable:not(.exercise .runnable)").length > 0 &&
+      [...document.querySelectorAll("article .stepper, article .exercise, article .quiz")].filter(e => e.checkVisibility()).length === 1; })()`));
+  // A callout that comments on a code cell shares its slide, veiled until → reveals it
+  const notice = `document.querySelector("#skeleton ~ .callout.idea")`;
+  await evaluate(`(() => { const s = document.querySelector(".pv-sec"); s.selectedIndex = 1; s.dispatchEvent(new Event("change"));
+    for (let i = 0; i < 5 && !document.querySelector('.runnable[data-id="hello"]').checkVisibility(); i++) document.querySelector(".pv-next").click(); })()`);
+  const at = await evaluate(slide);
+  check("present: a follow-up callout shares the code cell's slide, veiled", await evaluate(`${notice}.checkVisibility() && ${notice}.classList.contains("pv-veil")`));
+  await evaluate(`document.querySelector(".pv-next").click()`);
+  check("present: → reveals it before moving on", await evaluate(`!${notice}.classList.contains("pv-veil")`) && (await evaluate(slide)) === at);
+  await evaluate(`document.querySelector(".pv-next").click(); document.querySelector(".pv-prev").click()`);
+  check("present: coming back shows the slide fully revealed", (await evaluate(slide)) === at && await evaluate(`!${notice}.classList.contains("pv-veil")`));
+  await evaluate(`document.querySelector(".pv-toggle").click()`);
+  check("present: read mode shows the whole page again", await evaluate(`!document.body.classList.contains("present") &&
+    document.querySelectorAll("article > section").length === [...document.querySelectorAll("article > section")].filter(e => e.checkVisibility()).length`));
+  check("present: no JS errors", errors.length === 0, errors.join(" | "));
+
   // Playground
   await open("/playground/");
   await evaluate(`document.getElementById("run").click()`);

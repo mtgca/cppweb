@@ -30,7 +30,8 @@ web/               Everything the browser loads; served at "/"
   lessons/         One self-contained HTML file per lesson: NN-slug.html
   playground/      Free-form editor (index.html, playground.css, playground.js)
   assets/css/      course.css (design tokens + all components), home.css
-  assets/js/core/  Shared modules: dom, highlight, editor, api, diagnostics, progress, literals, memory, clipboard, confetti
+  assets/js/core/  Shared modules: dom, highlight, editor, api, diagnostics, progress, literals, memory, clipboard, confetti,
+                   present (slides mode)
   assets/js/components/  One module per lesson component (see below)
   assets/js/lesson.js    Entry point for lesson pages; registers components by CSS class
 tests/
@@ -66,7 +67,8 @@ Never publish an answer it hasn't verified.
   ES modules loaded with `<script type="module">`; Python uses only the standard library.
 - **Scope**: structured programming only (variables, operators, I/O, decisions, loops, functions, arrays,
   strings, intro to pointers). No classes/OOP in lessons. `std::string` is used as a type, not taught as a class.
-- Student progress and edited code live in `localStorage` (`course.progress.<lesson>`, `course.code.<lesson>.<id>`).
+- Student progress and edited code live in `localStorage` (`course.progress.<lesson>`, `course.code.<lesson>.<id>`;
+  present mode adds `course.present.<lesson>` and `course.present.zoom`).
   Renaming a `data-lesson`, `data-activity` or `data-id` resets students' saved state.
 
 ## Writing a lesson
@@ -103,6 +105,26 @@ A "lesson" is one topic page (use that term, not "chapter"). Every lesson has:
   and a *follow-up*. It has no Copy button: students type it themselves in the IDE. Reading answers give the output,
   a trace table and an answer to every question.
 - A summary grid and the "next lesson" card.
+
+### Present mode (slides for class)
+
+Every lesson can be shown as slides for projecting in class: the "📽 Present" button in the top bar
+(`core/present.js`) hides the table of contents and shows one slide at a time, with ←/→ (and PageUp/PageDown
+for clickers), a section menu, A−/A+ zoom and full screen. Read mode (the scrolling page) stays the default.
+Slides are built **automatically** from the direct children of each `<section>`, so lessons need no extra markup:
+
+- `h2`, `h3` and `.ide-group` start a new slide and never end one;
+- each interactive block (`.exercise`, `.quiz`, `.stepper`, `.namer`, `.runnable`, `.ide-ex`, or a block that contains
+  `.boxlab`/`.typex`/`.anatomy`) gets a slide of its own, together with
+  - its **intro**: the heading and the short `<p>` (≤ 300 characters) right before it, or the callout right before
+    a `.runnable` (e.g. a 🐞 mistake followed by the cell that shows it);
+  - its **follow-up**: the short `<p>`s right after it that **don't end in ":"** and the callouts right after it,
+    except `.callout.bug` (a new mistake = a new topic). Follow-up callouts start **veiled** (icon and title only);
+    a click or → reveals them one by one before moving on, so the class can guess first;
+- the rest of the text is packed into as few slides as fit on the screen.
+
+So keep each section's blocks as its direct children. A paragraph that introduces the next block ends with ":"
+("Try it:", "Run it:"); one that comments on the block before it doesn't. A slide taller than the screen scrolls.
 
 Exercises are numbered automatically ("Exercise N · ✍️ Write code"); `data-kind="🐞 Fix the code"` overrides the label.
 
