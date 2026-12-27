@@ -1,8 +1,9 @@
 # CLAUDE.md
 
 Interactive C++ course ("C++ from Scratch") for first-year university CS students with **no prior
-programming experience**, plus a free-form playground. Students run real C++ in the browser through a
-small local Python server that calls the installed compiler.
+programming experience**, plus a free-form playground. Students run real C++ **entirely in their browser**:
+clang compiled to WebAssembly turns each program into WebAssembly and runs it in the page. The site is static
+and is published on GitHub Pages; a small Python server is only for working on it locally.
 
 ## Purpose
 
@@ -21,50 +22,66 @@ compiler-error explanations, commit messages and docs. C++ examples use English 
 ## Layout
 
 ```
-server/            Backend, Python standard library only (no pip packages)
-  __main__.py      CLI: python3 -m server [--port 8000] [--no-browser]
-  app.py           HTTP: serves web/ as static files + JSON API
-  runner.py        Finds g++/clang++, compiles and runs code with time/output limits
-web/               Everything the browser loads; served at "/"
+server/            Local development only, Python standard library only (no pip packages)
+  __main__.py      CLI: python3 -m server [--port 8000] [--no-browser]; downloads the toolchain the first time
+  app.py           HTTP: serves web/ as static files (it never runs code)
+  vendor.py        Downloads the pinned in-browser C++ toolchain into web/vendor/ (python3 -m server.vendor)
+web/               Everything the browser loads; served at "/" (GitHub Pages publishes this folder)
+  vendor/          clang for WebAssembly + WASI shim (~100 MB); downloaded, ignored by git
   index.html       Course home; the syllabus lives in assets/js/home.js (MODULES)
   lessons/         One self-contained HTML file per lesson: NN-slug.html
   playground/      Free-form editor (index.html, playground.css, playground.js)
   assets/css/      course.css (design tokens + all components), home.css
   assets/js/core/  Shared modules: dom, highlight, editor, api, diagnostics, progress, literals, memory, clipboard, confetti,
-                   present (slides mode)
+                   present (slides mode), cpp + cpp-compile-worker + cpp-run-worker (the in-browser compiler)
   assets/js/components/  One module per lesson component (see below)
   assets/js/lesson.js    Entry point for lesson pages; registers components by CSS class
 tests/
-  test_server.py   unittest: routes, path safety, compile/run API
+  test_server.py   unittest: routes, path safety, no code execution, compiler files served
   test_lessons.py  unittest: compiles every exercise and checks every published answer
+  wasm.py, wasm_runner.mjs  Runs C++ with the browser's own toolchain (cpp.js) under Node, for the tests
+  native.py        Runs C++ with g++/clang++, for the IDE practice (students use a native compiler there)
   e2e/smoke.mjs    Headless-Chrome check of home, lesson 1 and playground
+.github/workflows/pages.yml  On push to main: download toolchain, run all tests, publish web/ to GitHub Pages
 ```
 
 ## Commands
 
 ```bash
-python3 -m server                       # run locally → http://localhost:8000/
-python3 -m unittest discover tests      # server + lesson content tests
+python3 -m server                       # run locally → http://localhost:8000/ (downloads web/vendor/ once)
+python3 -m unittest discover tests      # server + lesson content tests (Node 22+ and g++/clang++ needed)
 node tests/e2e/smoke.mjs                # browser smoke test (Node 22+, Google Chrome; CHROME=path to override)
 ```
 
-Run both after changing the server, any JS module, or a lesson. `tests/test_lessons.py` compiles every
-exercise in `web/lessons/*.html`: solutions must pass their tests, starters must compile and not already pass
-(bug-hunt starters may fail to compile), every "read the code" answer must equal the program's real output, and
-every IDE-practice solution must reproduce its example and test cases.
-Never publish an answer it hasn't verified.
+Run both after changing the server, any JS module, or a lesson. Pushing to `main` publishes the site with
+GitHub Actions, which runs the same tests first (with `REQUIRE_WASM=1`, so they can't be skipped).
+`tests/test_lessons.py` compiles every exercise in `web/lessons/*.html` **with the browser's compiler**:
+solutions must pass their tests, starters must compile and not already pass (bug-hunt starters may fail to
+compile), and every "read the code" answer must equal the program's real output. Every other cell must compile
+(or fail) and print the same in the browser as with g++/clang++ (`data-varies` on a `.runnable` skips the output
+comparison, for cells that show garbage values on purpose). Every IDE-practice solution must reproduce its example
+and test cases with the native compiler. Never publish an answer it hasn't verified.
 
-## API
+## Running C++ in the browser
 
-- `POST /api/run` `{code, stdin, std, opt}` → `{stage: "compile"|"run", ok, compile_output, stdout, stderr, exit_code, timeout}`.
-  Compiler messages always name the file `main.cpp`; `core/diagnostics.js` parses `main.cpp:LINE:COL: error: …`.
-- `GET /api/info` → `{compiler, version}`.
-- The server only binds to 127.0.0.1 and checks `Host`/`Origin`. It runs code **without a sandbox**: never expose it publicly.
+- `core/api.js` → `runCode(code, stdin, {std, onStatus})` resolves
+  `{stage: "compile"|"run", ok, compile_output, stdout, stderr, exit_code, timeout}`; it rejects with `CompilerError`
+  only if the compiler can't be loaded. Compiler messages name the file `main.cpp`; `core/diagnostics.js` parses
+  `main.cpp:LINE:COL: error: …` (clang wording).
+- The compiler (YoWASP clang, LLVM 22, `-std=c++17 -O0 -Wall -Wextra -fno-exceptions`) runs in a long-lived worker;
+  each program runs in its own worker, stopped after 5 s or 64 KB of output. Crashes (division by zero, bad memory
+  access, `abort`) print "💥 Runtime error: …" and return exit code −1.
+- Differences from g++ on a PC, keep them in mind when writing lessons: it is a **32-bit** target (`sizeof(int*)`
+  and `sizeof(long)` are 4), **exceptions are off** (`throw` doesn't compile; a failing `stoi` aborts), there is no
+  segmentation fault (reading outside an array just reads other memory), and input is typed before the program runs.
+- The first visit downloads ~27 MB (gzip); `lesson.js` and the playground start loading it while the student reads.
+  Version pins and integrity hashes are in `server/vendor.py`; upgrading means changing them there.
 
 ## Constraints
 
-- **Offline-first**: no CDNs, external fonts, analytics or third-party services. No build step; JS is plain
-  ES modules loaded with `<script type="module">`; Python uses only the standard library.
+- **Offline-first**: no CDNs, external fonts, analytics or third-party services: the compiler is served from the
+  site itself (`web/vendor/`). No build step; JS is plain ES modules loaded with `<script type="module">`; Python uses
+  only the standard library.
 - **Scope**: structured programming only (variables, operators, I/O, decisions, loops, functions, arrays,
   strings, intro to pointers). No classes/OOP in lessons. `std::string` is used as a type, not taught as a class.
 - Student progress and edited code live in `localStorage` (`course.progress.<lesson>`, `course.code.<lesson>.<id>`;
@@ -135,7 +152,7 @@ Activated by class; anything with `data-activity="unique-id"` counts toward prog
 
 | Markup | Notes |
 |---|---|
-| `<div class="runnable" data-id="x" data-title="…" [data-stdin="…"]><script type="text/x-c++">…</script></div>` | Editable, runnable cell. `data-stdin` shows an input panel. |
+| `<div class="runnable" data-id="x" data-title="…" [data-stdin="…"] [data-varies]><script type="text/x-c++">…</script></div>` | Editable, runnable cell. `data-stdin` shows an input panel; `data-varies` marks output that differs between compilers on purpose. |
 | `<div class="exercise" data-activity="ex-x">` + `<h3>`/`<p>` statement + `<script type="application/json" class="ex-tests">[{"stdin":"…","out":"…"}]</script>` + a `.runnable` (same id) + optional `<details class="hint">` + `<div class="solution"><script type="text/x-c++">full program</script><div class="explain">…</div></div>` | Write-code exercise. Output compared line by line, trailing whitespace ignored. The starter must compile (warnings are OK) and must not already pass. |
 | `<div class="exercise predict" data-activity="p-x" [data-stdin="…"]>` + statement + `<script type="text/x-c++">full program</script>` + `<script type="text/plain" class="expected">exact output</script>` + `<div class="explain">…</div>` | Read-the-code exercise: the student types the predicted output, checks it, reveals the answer, then can run the real program. |
 | `<div class="stepper" data-activity="…">` + `text/x-c++` script + `application/json` script `{title, steps:[…]}` | Step fields: `line` (1-based, the line that *just ran*), `new: [name, type, value\|null, isConst?]` (or a list of them), `set: {name: value}`, `out`, `in` (typed input), `msg` (HTML). `null` value = uninitialized garbage. |

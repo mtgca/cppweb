@@ -1,4 +1,8 @@
-"""Compile and run a C++ program with the locally installed compiler."""
+"""Compile and run a C++ program with the locally installed compiler (g++ or clang++).
+
+Tests use it for the end-of-lesson IDE practice, which students do in a real IDE with a native compiler.
+Everything that runs in the browser is checked with tests/wasm.py instead.
+"""
 
 import os
 import shutil

@@ -3,7 +3,7 @@
 import { $, $$, esc, h, dedent } from "./core/dom.js";
 import { highlight } from "./core/highlight.js";
 import { Progress } from "./core/progress.js";
-import { serverAvailable } from "./core/api.js";
+import { canRunCode, prepareCompiler } from "./core/api.js";
 import { initPresent } from "./core/present.js";
 import { initRunnable } from "./components/runnable.js";
 import { initStepper } from "./components/stepper.js";
@@ -60,4 +60,6 @@ for (const [selector, init] of Object.entries(COMPONENTS)) $$(selector).forEach(
 initToc();
 Progress.render();
 initPresent();
-serverAvailable().then(ok => { if (!ok) $(".server-banner")?.classList.add("show"); });
+if (!canRunCode()) $(".server-banner")?.classList.add("show");
+// Get the compiler ready while the student reads, so the first ▶ Run doesn't wait for the download.
+if ($(".runnable, .exercise.predict")) (window.requestIdleCallback || setTimeout)(prepareCompiler);

@@ -1,7 +1,7 @@
 /* Course home page: renders the syllabus with each lesson's progress. */
 import { $ } from "./core/dom.js";
 import { highlight } from "./core/highlight.js";
-import { serverAvailable } from "./core/api.js";
+import { canRunCode } from "./core/api.js";
 
 // To publish a lesson: create web/lessons/<id>.html and set `open: true` here.
 const MODULES = [
@@ -32,4 +32,4 @@ for (const m of MODULES) {
 }
 
 $(".demo pre").innerHTML = highlight($(".demo pre").textContent);
-serverAvailable().then(ok => { if (!ok) $(".server-banner")?.classList.add("show"); });
+if (!canRunCode()) $(".server-banner")?.classList.add("show");

@@ -1,9 +1,12 @@
 """Lesson content tests: every exercise answer shown to students must be correct.
 
 For each web/lessons/*.html:
+  - in-browser code is checked with the compiler students really use there, clang for WebAssembly (tests/wasm.py):
   - "write code" exercises: the starter compiles and does NOT already pass; the solution passes every test.
   - "read the code" exercises: the expected output equals what the program really prints.
-  - "Practice in your IDE" cards: the backup solution reproduces the example output and every test case;
+  - every other code cell compiles (or fails to compile) in the browser just as with a native compiler;
+  - "Practice in your IDE" cards, checked with the native compiler students use in their IDE (tests/native.py):
+    the backup solution reproduces the example output and every test case;
     reading answers match the code shown and its real output (or it must fail to compile, if so marked).
   - data-activity and data-id values are unique (they key the students' saved progress).
 
@@ -16,7 +19,8 @@ import re
 import unittest
 from pathlib import Path
 
-from server import runner
+import native
+import wasm
 
 LESSONS = sorted((Path(__file__).resolve().parent.parent / "web" / "lessons").glob("*.html"))
 
@@ -59,13 +63,20 @@ def ide_cards(page: str):
 
 
 def run_ok(test, program, stdin=""):
-    r = runner.compile_and_run(program, stdin)
+    r = native.compile_and_run(program, stdin)
     test.assertEqual(r["stage"], "run", r["compile_output"])
     test.assertFalse(r["timeout"], "timed out")
     return norm(r["stdout"])
 
 
-@unittest.skipIf(runner.COMPILER is None, "no C++ compiler installed")
+def cells(page: str):
+    """Yields (data-id, program, stdin, varies) for each runnable code cell, exercises' starters included.
+    varies: the cell has data-varies, because its output is meant to differ between compilers (e.g. garbage values)."""
+    for m in re.finditer(r'<div class="runnable"[^>]*data-id="([^"]+)"[^>]*>', page):
+        stdin = re.search(r'data-stdin="([^"]*)"', m.group(0))
+        yield m.group(1), cpp_scripts(page[m.end():element_end(page, m.end())])[0], html.unescape(stdin.group(1)) if stdin else "", "data-varies" in m.group(0)
+
+
 class LessonContentTest(unittest.TestCase):
     def test_lessons_exist(self):
         self.assertTrue(LESSONS)
@@ -79,6 +90,7 @@ class LessonContentTest(unittest.TestCase):
                 # a coding exercise reuses its activity id as the cell's data-id; that's one of each
                 self.assertFalse(dupes, f"{lesson.name}: duplicate {attr}: {dupes}")
 
+    @unittest.skipUnless(wasm.AVAILABLE, "needs Node and the in-browser toolchain (python3 -m server.vendor)")
     def test_exercises(self):
         for lesson in LESSONS:
             for activity, kind, tag, block in exercises(lesson.read_text()):
@@ -92,7 +104,7 @@ class LessonContentTest(unittest.TestCase):
         (program,) = cpp_scripts(block)
         expected = re.search(r'<script type="text/plain" class="expected">\n?(.*?)</script>', block, re.S).group(1)
         stdin = re.search(r'data-stdin="([^"]*)"', tag)
-        r = runner.compile_and_run(program, html.unescape(stdin.group(1)) if stdin else "")
+        r = wasm.compile_and_run(program, html.unescape(stdin.group(1)) if stdin else "")
         self.assertEqual(r["stage"], "run", r["compile_output"])
         self.assertEqual(norm(r["stdout"]), norm(expected))
         self.assertIn('class="explain"', block, "every read-the-code exercise needs an explanation")
@@ -104,13 +116,25 @@ class LessonContentTest(unittest.TestCase):
         starter, solution = scripts
         self.assertIn('class="solution"', block)
         for t in tests:
-            r = runner.compile_and_run(solution, t.get("stdin", ""))
+            r = wasm.compile_and_run(solution, t.get("stdin", ""))
             self.assertEqual(r["stage"], "run", r["compile_output"])
             self.assertEqual(norm(r["stdout"]), norm(t["out"]), f"solution fails for input {t.get('stdin')!r}")
-        first = runner.compile_and_run(starter, tests[0].get("stdin", ""))
+        first = wasm.compile_and_run(starter, tests[0].get("stdin", ""))
         if first["stage"] == "run":  # bug-hunt starters are allowed not to compile
             self.assertNotEqual(norm(first["stdout"]), norm(tests[0]["out"]), "the starter already passes")
 
+    @unittest.skipUnless(wasm.AVAILABLE and native.COMPILER, "needs the in-browser toolchain and a native compiler")
+    def test_cells_behave_like_native(self):
+        """A cell that compiles with g++/clang++ compiles in the browser too, and prints the same; one that doesn't, doesn't."""
+        for lesson in LESSONS:
+            for cell_id, program, stdin, varies in cells(lesson.read_text()):
+                with self.subTest(lesson=lesson.name, cell=cell_id):
+                    browser, real = wasm.compile_and_run(program, stdin), native.compile_and_run(program, stdin)
+                    self.assertEqual(browser["stage"], real["stage"], browser["compile_output"] or real["compile_output"])
+                    if real["stage"] == "run" and not real["timeout"] and not varies:
+                        self.assertEqual(norm(browser["stdout"]), norm(real["stdout"]))
+
+    @unittest.skipIf(native.COMPILER is None, "no C++ compiler installed")
     def test_ide_practice(self):
         """IDE cards: the backup solution reproduces the example and every test case; reading answers are real."""
         for lesson in LESSONS:
@@ -141,7 +165,7 @@ class LessonContentTest(unittest.TestCase):
         for line in filter(None, (l.strip() for l in shown.split("\n"))):
             self.assertIn(line, program, "the answer's program differs from the code shown")
         if 'data-expect="compile-error"' in block:
-            r = runner.compile_and_run(program)
+            r = native.compile_and_run(program)
             self.assertEqual(r["stage"], "compile", "this program is supposed not to compile")
             self.assertFalse(r["ok"])
             return

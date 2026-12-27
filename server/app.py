@@ -1,18 +1,17 @@
-"""HTTP layer: serves the web/ folder as static files and exposes a small JSON API.
+"""HTTP layer: serves the web/ folder as static files, for working on the course locally.
 
 Routes
-    GET  /api/info   -> {"compiler", "version"}
-    POST /api/run    -> {code, stdin, std, opt} -> result of runner.compile_and_run
     GET  /<path>     -> file under web/ ("/" and folders map to index.html)
+
+C++ is compiled and run in the browser (web/assets/js/core/cpp.js), so the server never runs code.
+GitHub Pages serves the same files in production.
 """
 
-import json
 import sys
 import urllib.parse
+from email.utils import formatdate, parsedate_to_datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-
-from . import runner
 
 WEB_ROOT = (Path(__file__).resolve().parent.parent / "web").resolve()
 
@@ -26,6 +25,8 @@ CONTENT_TYPES = {
     ".jpg": "image/jpeg",
     ".webp": "image/webp",
     ".ico": "image/x-icon",
+    ".wasm": "application/wasm",
+    ".tar": "application/x-tar",
 }
 
 
@@ -52,59 +53,47 @@ class Handler(BaseHTTPRequestHandler):
         if not self.quiet:
             sys.stderr.write("[%s] %s\n" % (self.log_date_time_string(), fmt % args))
 
-    # Protection: only accept requests addressed to this server, so another web page
-    # open in the same browser cannot use it to run code (DNS rebinding / CSRF).
+    # Only answer requests addressed to this server (protects against DNS rebinding).
     def _host_ok(self) -> bool:
         return self.headers.get("Host", "") in self.allowed_hosts
-
-    def _origin_ok(self) -> bool:
-        origin = self.headers.get("Origin")
-        return origin is None or origin in {f"http://{h}" for h in self.allowed_hosts}
 
     def _send(self, status: int, body: bytes, ctype: str, extra=None):
         self.send_response(status)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
+        if "Cache-Control" not in (extra or {}):
+            self.send_header("Cache-Control", "no-store")
         for k, v in (extra or {}).items():
             self.send_header(k, v)
         self.end_headers()
         self.wfile.write(body)
 
-    def _json(self, status: int, obj: dict):
-        self._send(status, json.dumps(obj).encode("utf-8"), "application/json; charset=utf-8")
-
     def do_GET(self):
         if not self._host_ok():
             return self._send(403, b"Forbidden", "text/plain")
         path = urllib.parse.unquote(urllib.parse.urlsplit(self.path).path)
-        if path == "/api/info":
-            return self._json(200, {"compiler": runner.COMPILER, "version": runner.compiler_version()})
         target = resolve_static(path)
         if target is None:
             return self._send(404, b"Not found", "text/plain")
         # Folders need a trailing slash so relative links inside them resolve correctly.
         if (WEB_ROOT / path.lstrip("/")).is_dir() and not path.endswith("/"):
             return self._send(301, b"", "text/plain", {"Location": path + "/"})
-        self._send(200, target.read_bytes(), CONTENT_TYPES[target.suffix.lower()])
+        ctype = CONTENT_TYPES[target.suffix.lower()]
+        if target.is_relative_to(WEB_ROOT / "vendor"):
+            return self._send_cached(target, ctype)
+        self._send(200, target.read_bytes(), ctype)
 
-    def do_POST(self):
-        if not (self._host_ok() and self._origin_ok()):
-            return self._json(403, {"error": "Origin not allowed"})
-        if self.path != "/api/run":
-            return self._json(404, {"error": "Not found"})
-        if not self.headers.get("Content-Type", "").startswith("application/json"):
-            return self._json(415, {"error": "JSON expected"})
-        length = int(self.headers.get("Content-Length", 0))
-        if length > runner.MAX_CODE * 2:
-            return self._json(413, {"error": "Code too large"})
+    def _send_cached(self, target: Path, ctype: str):
+        """The compiler files (~100 MB) are large and rarely change: let the browser keep them, and revalidate."""
+        mtime = int(target.stat().st_mtime)
+        headers = {"Cache-Control": "no-cache", "Last-Modified": formatdate(mtime, usegmt=True)}
+        since = self.headers.get("If-Modified-Since")
         try:
-            data = json.loads(self.rfile.read(length))
-        except json.JSONDecodeError:
-            return self._json(400, {"error": "Invalid JSON"})
-        self._json(200, runner.compile_and_run(
-            str(data.get("code", "")), str(data.get("stdin", "")),
-            data.get("std", "c++17"), data.get("opt", "-O0")))
+            if since and int(parsedate_to_datetime(since).timestamp()) >= mtime:
+                return self._send(304, b"", ctype, headers)
+        except (TypeError, ValueError):
+            pass
+        self._send(200, target.read_bytes(), ctype, headers)
 
 
 def make_server(port: int, host: str = "127.0.0.1") -> ThreadingHTTPServer:

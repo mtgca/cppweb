@@ -3,7 +3,7 @@
 import argparse
 import webbrowser
 
-from . import runner
+from . import vendor
 from .app import make_server
 
 
@@ -13,10 +13,10 @@ def main():
     ap.add_argument("--no-browser", action="store_true", help="Do not open the browser")
     args = ap.parse_args()
 
-    if runner.COMPILER is None:
-        print("WARNING: neither g++ nor clang++ was found. Install a compiler.")
-    else:
-        print(f"Compiler:    {runner.compiler_version()}")
+    try:
+        vendor.ensure()   # the in-browser C++ compiler: downloaded once into web/vendor/
+    except OSError as e:
+        print(f"WARNING: could not download the in-browser C++ compiler ({e}). Code cells won't run.")
 
     server = make_server(args.port)
     url = f"http://localhost:{args.port}"

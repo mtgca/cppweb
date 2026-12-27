@@ -100,7 +100,7 @@
   </svg>
 </div>
 
-<div class="server-banner">⚠️ <b>To run the code</b> you need the local server. In a terminal, inside the project folder, run <code>python3 -m server</code> and open <a href="http://localhost:8000/lessons/01-variables.html">http://localhost:8000/lessons/01-variables.html</a>. You can read the lesson without it, but the ▶ buttons won’t work.</div>
+<div class="server-banner">⚠️ <b>This page was opened as a file</b>, so the ▶ buttons won’t work. Open the course from its website, or locally with <code>python3 -m server</code> and <a href="http://localhost:8000/lessons/01-variables.html">http://localhost:8000/lessons/01-variables.html</a>. You can still read the lesson.</div>
 
 <div class="goals">
   <h4>By the end you will be able to…</h4>
@@ -1169,7 +1169,7 @@ int main() {
 
 <div class="callout bug"><div class="ico">🐞</div><div><strong class="t">1. Using a variable without an initial value</strong>
 <p>An uninitialized variable contains <b>garbage</b>: whatever was left in that memory. The program compiles, but the result is unpredictable. Run it and read the warning:</p></div></div>
-<div class="runnable" data-id="garbage" data-title="Garbage in memory">
+<div class="runnable" data-varies data-id="garbage" data-title="Garbage in memory">
 <script type="text/x-c++">
 #include <iostream>
 using namespace std;

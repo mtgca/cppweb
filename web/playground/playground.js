@@ -1,6 +1,7 @@
 /* Playground: a free-form C++ editor with stdin and compiler output. */
 import { esc } from "../assets/js/core/dom.js";
 import { highlight } from "../assets/js/core/highlight.js";
+import { runCode, prepareCompiler, COMPILER_HELP } from "../assets/js/core/api.js";
 
 const EXAMPLES = {
   "Hello world": `#include <iostream>
@@ -252,14 +253,11 @@ async function run() {
   output.innerHTML = '<span class="o-info">Compiling…</span>';
   const t0 = performance.now();
   try {
-    const res = await fetch("/api/run", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code: code.value, stdin: $("stdin").value, std: $("std").value }),
+    const r = await runCode(code.value, $("stdin").value, {
+      std: $("std").value,
+      onStatus: s => { statusEl.textContent = s; output.innerHTML = `<span class="o-info">${esc(s)}</span>`; },
     });
-    const r = await res.json();
     const ms = Math.round(performance.now() - t0);
-    if (r.error) throw new Error(r.error);
 
     let html = "";
     if (r.stage === "compile") {
@@ -277,13 +275,13 @@ async function run() {
         const ok = r.exit_code === 0;
         html += `\n<span class="o-info">— The program exited with code ${r.exit_code} (${ms} ms) —</span>`;
         statusEl.className = "status " + (ok ? "ok" : "bad");
-        statusEl.textContent = ok ? "✔ OK" : (r.exit_code < 0 ? `Signal ${-r.exit_code} (segfault?)` : `Code ${r.exit_code}`);
+        statusEl.textContent = ok ? "✔ OK" : (r.exit_code < 0 ? "Crashed" : `Code ${r.exit_code}`);
       }
     }
     output.innerHTML = html;
   } catch (err) {
-    output.innerHTML = `<span class="o-err">Could not reach the local server.\nIs "python3 -m server" running?\n\n${esc(String(err))}</span>`;
-    statusEl.className = "status bad"; statusEl.textContent = "No connection";
+    output.innerHTML = `<div class="o-err">${COMPILER_HELP}</div><span class="o-info">${esc(String(err.message || err))}</span>`;
+    statusEl.className = "status bad"; statusEl.textContent = "No compiler";
   } finally {
     runBtn.disabled = false;
   }
@@ -327,7 +325,9 @@ setFs(fs);
 $("std").value = localStorage.getItem("cppweb.std") || "c++17";
 $("std").addEventListener("change", () => localStorage.setItem("cppweb.std", $("std").value));
 
-fetch("/api/info").then(r => r.json()).then(i => { $("compiler").textContent = i.version; }).catch(() => {});
+fetch("../vendor/versions.json").then(r => r.json())
+  .then(v => { $("compiler").textContent = `clang ${v.clang.split("@").pop().split("-")[0]} · runs in your browser`; }).catch(() => {});
+(window.requestIdleCallback || setTimeout)(prepareCompiler);
 
 code.value = localStorage.getItem("cppweb.code") || EXAMPLES["Hello world"];
 refresh();

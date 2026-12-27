@@ -12,3 +12,6 @@ venv/
 # Editors
 .vscode/
 .idea/
+
+# In-browser C++ toolchain (downloaded by python3 -m server.vendor)
+web/vendor/

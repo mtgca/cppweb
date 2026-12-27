@@ -1,35 +1,34 @@
 # C++ from Scratch
 
 An interactive C++ course for first-year students with no programming experience, plus a free-form
-playground. Students edit and run real C++ in the browser: a small local server compiles the code with
-the compiler installed on their machine. No internet connection or external services are needed.
+playground. Students edit and run real C++ **entirely in their browser**: clang, compiled to WebAssembly,
+compiles each program in the page and runs it there. The site is static, so it is hosted on GitHub Pages:
+no server, nothing to install, and no third-party services.
 
 It is **not a replacement for an IDE**. The course shows concepts interactively, with tiny programs that
 illustrate one idea at a time, so that students can then build bigger programs and harder exercises in a
 real IDE. Each lesson ends with exactly that: problems to solve in the IDE.
 
-## Quick start
+## Use it
+
+**https://mtgca.github.io/cppweb/** — nothing to install. The first visit downloads the C++ compiler
+(about 27 MB); after that the browser keeps it.
+
+## Run it locally
 
 ```bash
 python3 -m server
 ```
 
-This opens the course at http://localhost:8000/. The playground is at http://localhost:8000/playground/.
-Options: `--port 9000`, `--no-browser`.
-
-### Requirements
-
-- Python 3.9+ (no extra packages)
-- A C++ compiler:
-  - macOS: `xcode-select --install`
-  - Linux: `sudo apt install g++`
-  - Windows: MinGW-w64 / MSYS2 (with `g++` on the PATH)
+This opens the course at http://localhost:8000/ (the playground is at http://localhost:8000/playground/).
+The first time it downloads the in-browser compiler into `web/vendor/`; after that it works offline.
+Options: `--port 9000`, `--no-browser`. Requirements: Python 3.9+ (no extra packages).
 
 ## What's inside
 
 | Path | Contents |
 |---|---|
-| `server/` | Python backend: serves `web/` and the `/api/run` compile-and-run endpoint |
+| `server/` | Local development server (serves `web/`) and the download of the in-browser compiler |
 | `web/index.html` | Course home and syllabus |
 | `web/lessons/` | One HTML file per lesson |
 | `web/playground/` | Free-form editor with stdin, examples and file open/download |
@@ -60,13 +59,19 @@ Structured programming only; object-oriented programming is out of scope. Lesson
 ## Development
 
 ```bash
-python3 -m unittest discover tests     # server tests + checks every exercise answer
+python3 -m unittest discover tests     # server tests + checks every exercise answer (needs Node 22+ and g++)
 node tests/e2e/smoke.mjs               # browser smoke test (needs Node 22+ and Google Chrome)
 ```
 
 See [CLAUDE.md](CLAUDE.md) for the project layout, conventions and how to write a new lesson.
 
+## Publishing
+
+Every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml): it downloads the pinned
+compiler, runs all the tests (every published answer is checked with the same compiler students use) and
+publishes `web/` to GitHub Pages.
+
 ## Security
 
-The server listens only on `127.0.0.1` and rejects requests from other web pages, but it runs code
-**without a sandbox**. Use it on your own machine for your own code; never expose it on a network.
+Student code never leaves the student's browser: it is compiled and run inside the page, in WebAssembly, which
+has no access to their files. The local server only serves static files and never runs code.

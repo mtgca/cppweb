@@ -1,15 +1,19 @@
 // End-to-end smoke test: starts the server, opens pages in headless Chrome and checks that
-// every component renders and that code really runs. Needs Node 22+ and Google Chrome.
+// every component renders and that code really compiles and runs in the browser.
+// Needs Node 22+, Google Chrome and the in-browser toolchain (python3 -m server.vendor).
 //
 //   node tests/e2e/smoke.mjs              (from the repo root)
 //   CHROME=/path/to/chrome node tests/e2e/smoke.mjs
 import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
+import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const PORT = 8790, BASE = `http://localhost:${PORT}`;
+// A free port, so a server left running from an earlier run can't answer in place of this one.
+const PORT = await new Promise(r => { const s = createServer().listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => r(p)); }); });
+const BASE = `http://localhost:${PORT}`;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let failures = 0;
 const check = (name, ok, detail = "") => { console.log(`${ok ? "✔" : "✘"} ${name}${ok ? "" : "  → " + detail}`); if (!ok) failures++; };
@@ -18,7 +22,7 @@ const server = spawn("python3", ["-m", "server", "--port", String(PORT), "--no-b
 const profile = mkdtempSync(join(tmpdir(), "cppweb-e2e-"));
 const debugPort = 9400 + Math.floor(Math.random() * 400);
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`,
-  "--no-first-run", "about:blank"], { stdio: "ignore" });
+  "--no-first-run", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: "ignore" });
 
 async function connect() {
   for (let i = 0; i < 50; i++) {
@@ -46,7 +50,7 @@ try {
   const open = async path => { errors.length = 0; await send("Page.navigate", { url: BASE + path }); await sleep(1500); };
   const waitFor = async (expr, ms = 15000) => { for (let t = 0; t < ms; t += 250) { if (await evaluate(expr)) return true; await sleep(250); } return false; };
   await send("Runtime.enable"); await send("Page.enable"); await send("Log.enable");
-  for (let i = 0; i < 20 && !(await fetch(BASE + "/api/info").then(r => r.ok, () => false)); i++) await sleep(250);
+  for (let i = 0; i < 40 && !(await fetch(BASE + "/").then(r => r.ok, () => false)); i++) await sleep(250);
 
   // Home
   await open("/");
@@ -108,11 +112,16 @@ try {
   await evaluate(`${btns}[2].click()`);
   check("ide: the solution can be hidden again", await evaluate(`${card}.querySelector(".sol-body").hidden && /Solution/.test(${btns}[2].textContent)`));
 
-  check("lesson: server banner hidden (server reachable)", !counts.banner);
+  check("lesson: file banner hidden (page served over http)", !counts.banner);
   await evaluate(`document.querySelector('.runnable[data-id="hello"] .run').click()`);
-  check("lesson: a cell compiles and runs", await waitFor(`document.querySelector('.runnable[data-id="hello"] .out').textContent.includes("2 + 3 = 5")`));
+  check("lesson: a cell compiles and runs in the browser", await waitFor(`document.querySelector('.runnable[data-id="hello"] .out').textContent.includes("2 + 3 = 5")`, 90000),
+    await evaluate(`document.querySelector('.runnable[data-id="hello"]').textContent.slice(-300)`));
+  await evaluate(`(() => { const c = document.querySelector('.runnable[data-id="hello"]'); const ta = c.querySelector("textarea");
+    ta.value = "#include <iostream>\\nint main() { int n = 0; while (true) n++; }"; ta.dispatchEvent(new Event("input")); c.querySelector(".run").click(); })()`);
+  check("lesson: an endless loop is stopped", await waitFor(`/timed out/.test(document.querySelector('.runnable[data-id="hello"] .st').textContent)`, 20000),
+    await evaluate(`document.querySelector('.runnable[data-id="hello"] .st').textContent`));
   await evaluate(`document.querySelector('[data-activity="ex-bugs"] .check').click()`);
-  check("lesson: compile errors are explained", await waitFor(`/semicolon/.test(document.querySelector('[data-activity="ex-bugs"] .rn-help').textContent)`));
+  check("lesson: compile errors are explained", await waitFor(`/semicolon/.test(document.querySelector('[data-activity="ex-bugs"] .rn-help').textContent)`, 30000));
   await evaluate(`(() => { const st = document.querySelector(".stepper"); for (let i = 0; i < 10; i++) st.querySelector(".next").click(); })()`);
   check("lesson: stepper reaches the end", await evaluate(`document.querySelector(".stepper .sp-console").textContent.includes("b = 5")`));
   check("lesson: no JS errors", errors.length === 0, errors.join(" | "));
@@ -147,7 +156,7 @@ try {
   // Playground
   await open("/playground/");
   await evaluate(`document.getElementById("run").click()`);
-  check("playground: runs code", await waitFor(`document.getElementById("output").textContent.includes("Hello, world!")`));
+  check("playground: runs code", await waitFor(`document.getElementById("output").textContent.includes("Hello, world!")`, 90000));
   check("playground: no JS errors", errors.length === 0, errors.join(" | "));
   ws.close();
 } catch (e) {

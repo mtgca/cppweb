@@ -1,14 +1,13 @@
-"""Server tests: static routes, path safety and the compile/run API.
+"""Server tests: static routes, path safety, and that the server no longer runs code.
 
 Run from the repo root:  python3 -m unittest discover tests
 """
 
 import http.client
-import json
 import threading
 import unittest
 
-from server import runner
+from server import vendor
 from server.app import Handler, make_server
 
 PORT = 8799
@@ -36,12 +35,6 @@ class ServerTest(unittest.TestCase):
         conn.close()
         return res, data
 
-    def run_code(self, code, stdin=""):
-        res, data = self.request("POST", "/api/run", json.dumps({"code": code, "stdin": stdin}),
-                                 {"Content-Type": "application/json"})
-        self.assertEqual(res.status, 200)
-        return json.loads(data)
-
     # --- static files -------------------------------------------------------
     def test_pages(self):
         for path in ("/", "/lessons/01-variables.html", "/playground/", "/assets/js/lesson.js", "/assets/css/course.css"):
@@ -60,34 +53,23 @@ class ServerTest(unittest.TestCase):
                 res, _ = self.request("GET", path)
                 self.assertEqual(res.status, 404)
 
-    def test_rejects_foreign_host_and_origin(self):
+    def test_rejects_foreign_host(self):
         res, _ = self.request("GET", "/", headers={"Host": "evil.example"})
         self.assertEqual(res.status, 403)
-        res, _ = self.request("POST", "/api/run", "{}", {"Content-Type": "application/json", "Origin": "http://evil.example"})
-        self.assertEqual(res.status, 403)
 
-    def test_info(self):
-        res, data = self.request("GET", "/api/info")
-        self.assertEqual(res.status, 200)
-        self.assertIn("version", json.loads(data))
+    def test_does_not_run_code(self):
+        """C++ runs in the browser; the old compile-and-run API must be gone."""
+        res, _ = self.request("POST", "/api/run", "{}", {"Content-Type": "application/json"})
+        self.assertNotEqual(res.status, 200)
+        res, _ = self.request("GET", "/api/info")
+        self.assertEqual(res.status, 404)
 
-    # --- compile & run ------------------------------------------------------
-    @unittest.skipIf(runner.COMPILER is None, "no C++ compiler installed")
-    def test_run_with_stdin(self):
-        r = self.run_code('#include <iostream>\nint main(){int a,b; std::cin>>a>>b; std::cout<<a+b;}', "3 4")
-        self.assertEqual((r["stage"], r["stdout"], r["exit_code"]), ("run", "7", 0))
-
-    @unittest.skipIf(runner.COMPILER is None, "no C++ compiler installed")
-    def test_compile_error_mentions_main_cpp(self):
-        r = self.run_code("int main() { int x = 1 }")
-        self.assertEqual(r["stage"], "compile")
-        self.assertRegex(r["compile_output"], r"main\.cpp:1:\d+: error")
-
-    @unittest.skipIf(runner.COMPILER is None, "no C++ compiler installed")
-    def test_infinite_loop_times_out(self):
-        r = self.run_code("int main() { while (true) {} }")
-        self.assertTrue(r["timeout"])
-
+    @unittest.skipUnless(vendor.is_current(), "in-browser toolchain not downloaded (python3 -m server.vendor)")
+    def test_compiler_files_are_served_and_cached(self):
+        res, _ = self.request("GET", "/vendor/clang/llvm.core4.wasm")
+        self.assertEqual((res.status, res.getheader("Content-Type")), (200, "application/wasm"))
+        res, _ = self.request("GET", "/vendor/clang/llvm.core4.wasm", headers={"If-Modified-Since": res.getheader("Last-Modified")})
+        self.assertEqual(res.status, 304)
 
 if __name__ == "__main__":
     unittest.main()

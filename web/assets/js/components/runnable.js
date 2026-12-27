@@ -2,7 +2,7 @@
 import { $, esc, h, dedent } from "../core/dom.js";
 import { LESSON, Progress } from "../core/progress.js";
 import { confetti } from "../core/confetti.js";
-import { ServerError, runCode, SERVER_HELP } from "../core/api.js";
+import { CompilerError, runCode, COMPILER_HELP, RUN_SECONDS } from "../core/api.js";
 import { parseDiagnostics, diagHTML } from "../core/diagnostics.js";
 import { makeEditor } from "../core/editor.js";
 
@@ -55,10 +55,11 @@ function initRunnable(el) {
     btnRun.disabled = b; if (btnCheck) btnCheck.disabled = b;
     if (b) { st.className = "st busy"; st.textContent = "compiling…"; }
   }
-  function serverFail() {
-    out.innerHTML = `<span class="o-err">No connection to the local server.</span>`;
-    st.className = "st bad"; st.textContent = "no server";
-    setHelp("err", "🔌", SERVER_HELP);
+  const status = text => { st.className = "st busy"; st.textContent = text; };
+  function compilerFail(e) {
+    out.innerHTML = `<span class="o-err">The C++ compiler is not available.</span>`;
+    st.className = "st bad"; st.textContent = "no compiler";
+    setHelp("err", "🔌", COMPILER_HELP + `<p class="detail">Details: ${esc(e.message)}</p>`);
   }
 
   /** Shows a result; returns true if it compiled. */
@@ -74,7 +75,7 @@ function initRunnable(el) {
     let html = r.stdout ? esc(r.stdout) : `<span class="o-info">(the program printed nothing)</span>`;
     if (r.stderr) html += `<span class="o-err">${esc(r.stderr)}</span>`;
     if (r.timeout) {
-      html += `\n<span class="o-err">⏱ The program took more than 5 seconds and was stopped.</span>`;
+      html += `\n<span class="o-err">⏱ The program took more than ${RUN_SECONDS} seconds and was stopped.</span>`;
       st.className = "st bad"; st.textContent = "timed out";
       setHelp("err", "⏱", `<p>Your program didn't finish in time. Is it waiting for <code>cin</code> data you didn't type in <b>Input</b>? Or does it have a loop that never ends?</p>`);
       out.innerHTML = html;
@@ -94,8 +95,8 @@ function initRunnable(el) {
   async function run() {
     attempted();
     busy(true);
-    try { show(await runCode(ed.get(), stdin ? stdin.value : "")); }
-    catch (e) { if (e instanceof ServerError) serverFail(); else throw e; }
+    try { show(await runCode(ed.get(), stdin ? stdin.value : "", { onStatus: status })); }
+    catch (e) { if (e instanceof CompilerError) compilerFail(e); else throw e; }
     finally { busy(false); }
   }
 
@@ -106,7 +107,7 @@ function initRunnable(el) {
       const rows = [];
       let allOk = true;
       for (const t of tests) {
-        const r = await runCode(ed.get(), t.stdin || "");
+        const r = await runCode(ed.get(), t.stdin || "", { onStatus: status });
         if (r.stage === "compile") { show(r); return; }
         const ok = !r.timeout && norm(r.stdout) === norm(t.out);
         allOk = allOk && ok;
@@ -124,7 +125,7 @@ function initRunnable(el) {
       } else {
         setHelp("err", "🔍", `<p><b>Almost.</b> Some tests don't match. Compare character by character: spaces, capital letters and line breaks all count.</p><div class="tests">${body}</div>`);
       }
-    } catch (e) { if (e instanceof ServerError) serverFail(); else throw e; }
+    } catch (e) { if (e instanceof CompilerError) compilerFail(e); else throw e; }
     finally { busy(false); }
   }
 

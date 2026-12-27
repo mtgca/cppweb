@@ -11,7 +11,7 @@
 import { $, esc, h, dedent } from "../core/dom.js";
 import { highlight } from "../core/highlight.js";
 import { Progress } from "../core/progress.js";
-import { ServerError, runCode, SERVER_HELP } from "../core/api.js";
+import { CompilerError, runCode, COMPILER_HELP } from "../core/api.js";
 
 const norm = s => (s || "").replace(/\r/g, "").split("\n").map(l => l.trimEnd()).join("\n").replace(/^\n+|\n+$/g, "");
 
@@ -93,12 +93,12 @@ function initPredict(el) {
     const real = $(".pd-real", ui);
     real.hidden = false; real.textContent = "compiling…";
     try {
-      const r = await runCode(code, stdin || "");
+      const r = await runCode(code, stdin || "", { onStatus: s => { real.textContent = s; } });
       real.textContent = r.stage === "compile" ? "It did not compile:\n" + r.compile_output : (r.stdout || "(nothing printed)");
     } catch (e) {
-      if (!(e instanceof ServerError)) throw e;
+      if (!(e instanceof CompilerError)) throw e;
       real.hidden = true;
-      say("no", SERVER_HELP);
+      say("no", COMPILER_HELP);
     }
   };
 }

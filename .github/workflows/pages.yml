@@ -1,0 +1,54 @@
+# Publishes web/ to GitHub Pages on every push to main, after checking every lesson.
+# The in-browser C++ compiler (~100 MB) is not in git: server/vendor.py downloads the pinned,
+# integrity-checked version into web/vendor/ here, and it is published together with the site.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Download the in-browser C++ compiler
+        run: python3 -m server.vendor
+      - name: Check the server and every lesson (answers verified with the browser's compiler and g++)
+        run: python3 -m unittest discover tests -v
+        env:
+          REQUIRE_WASM: "1"
+      - name: Browser smoke test
+        run: node tests/e2e/smoke.mjs
+        env:
+          CHROME: /usr/bin/google-chrome
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
