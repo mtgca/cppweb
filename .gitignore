@@ -15,3 +15,6 @@ venv/
 
 # In-browser C++ toolchain (downloaded by python3 -m server.vendor)
 web/vendor/
+
+# Instructor reference material (old slides, notes): this repo is public, keep it local
+course/reference/

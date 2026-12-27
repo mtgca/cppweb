@@ -33,15 +33,18 @@ Options: `--port 9000`, `--no-browser`. Requirements: Python 3.9+ (no extra pack
 | `web/lessons/` | One HTML file per lesson |
 | `web/playground/` | Free-form editor with stdin, examples and file open/download |
 | `web/assets/` | Shared CSS and JavaScript modules (editor, step-by-step visualizer, quizzes, …) |
+| `course/` | Official syllabus and topic coverage (planning; not served to students) |
 | `tests/` | Server tests and a headless-browser smoke test |
 
 ### Course syllabus
 
 0. Your first program · 1. Variables and data types · 2. Operators and expressions ·
-3. Formatted input and output · 4. Decisions · 5. Loops · 6. Functions · 7. Arrays ·
-8. Character strings · 9. Introduction to pointers
+3. Formatted input and output · 4. Decisions · 5. Loops · 6. Functions (by value) ·
+7. Introduction to classes and objects · 8. Arrays · 9. Pass by reference · 10. Character strings ·
+11. Introduction to pointers · 12. Introduction to dynamic memory
 
-Structured programming only; object-oriented programming is out of scope. Lesson 1 is available.
+Mostly structured programming, with short introductions to classes and dynamic memory that a second course
+develops further. Lesson 1 is available. See [course/coverage.md](course/coverage.md) for the full topic map.
 
 ### Learning features
 

@@ -16,8 +16,9 @@ features (projects, file trees, build settings) to the site.
 ## Language
 
 **Everything in this repo is in English**: code, identifiers, comments, UI text, lesson content,
-compiler-error explanations, commit messages and docs. C++ examples use English variable names
-(`age`, `price`, `birthYear`).
+compiler-error explanations, commit messages and docs. The only exceptions are the official syllabus in
+`course/syllabus/` and the instructor's material in `course/reference/`, which stay in their original language.
+C++ examples use English variable names (`age`, `price`, `birthYear`).
 
 ## Layout
 
@@ -36,6 +37,10 @@ web/               Everything the browser loads; served at "/" (GitHub Pages pub
                    present (slides mode), cpp + cpp-compile-worker + cpp-run-worker (the in-browser compiler)
   assets/js/components/  One module per lesson component (see below)
   assets/js/lesson.js    Entry point for lesson pages; registers components by CSS class
+course/            Planning, not served to students (see course/README.md)
+  syllabus/        Official master syllabus (CMP-1011, Spanish); don't edit it
+  coverage.md      Topic → lesson map, status, and why the lessons are in this order
+  reference/       Instructor's old slides and notes; ignored by git, may be missing
 tests/
   test_server.py   unittest: routes, path safety, no code execution, compiler files served
   test_lessons.py  unittest: compiles every exercise and checks every published answer
@@ -82,13 +87,20 @@ and test cases with the native compiler. Never publish an answer it hasn't verif
 - **Offline-first**: no CDNs, external fonts, analytics or third-party services: the compiler is served from the
   site itself (`web/vendor/`). No build step; JS is plain ES modules loaded with `<script type="module">`; Python uses
   only the standard library.
-- **Scope**: structured programming only (variables, operators, I/O, decisions, loops, functions, arrays,
-  strings, intro to pointers). No classes/OOP in lessons. `std::string` is used as a type, not taught as a class.
+- **Scope**: the master syllabus. Structured programming (variables, operators, I/O, decisions, loops, functions,
+  arrays, strings, pointers) plus two **introductions** that a second course develops: classes (class, object,
+  attributes, methods, constructor) and dynamic memory (`new`/`delete`). No inheritance, polymorphism, operator
+  overloading, templates or smart pointers. Don't use classes before lesson 7; until then `std::string` is just a type.
+- **Public repo**: never commit anything from `course/reference/`, or copy its images or exam questions into lessons.
 - Student progress and edited code live in `localStorage` (`course.progress.<lesson>`, `course.code.<lesson>.<id>`;
   present mode adds `course.present.<lesson>` and `course.present.zoom`).
   Renaming a `data-lesson`, `data-activity` or `data-id` resets students' saved state.
 
 ## Writing a lesson
+
+Before writing, read the lesson's row in `course/coverage.md` and, if present, the related material in
+`course/reference/`. The syllabus sets what is required; the slides are only a reference to spot missing topics, not a
+structure to copy. After publishing, update the lesson's status in `coverage.md`.
 
 1. Copy `web/lessons/01-variables.html` as `web/lessons/NN-slug.html`; set `<body data-lesson="NN-slug">`.
 2. In `web/assets/js/home.js`, set `open: true` on the matching `MODULES` entry (the `id` must equal the file name).
