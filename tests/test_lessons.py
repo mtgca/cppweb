@@ -66,6 +66,7 @@ def run_ok(test, program, stdin=""):
     r = native.compile_and_run(program, stdin)
     test.assertEqual(r["stage"], "run", r["compile_output"])
     test.assertFalse(r["timeout"], "timed out")
+    test.assertTrue(r["ok"], f"the program ended with exit code {r['exit_code']}")
     return norm(r["stdout"])
 
 
@@ -150,6 +151,15 @@ class LessonContentTest(unittest.TestCase):
                         self.check_ide_write(block, program)
 
     def check_ide_write(self, block, program):
+        io = re.search(r'<div class="io">(.*?)</pre></div></div>', block, re.S)
+        self.assertIsNotNone(io, "a write card needs an .io block with its expected output")
+        io = io.group(1)
+        if "Example input" not in io:   # a program that reads nothing has a single correct output
+            self.assertNotRegex(re.sub(r"//.*", "", program), r"\b(cin|getline)\b", "this program reads input: give an example input and test cases")
+            self.assertNotIn('class="ide-tests"', block)
+            out = re.search(r'<div class="io"><div><b>Expected output</b><pre>(.*?)</pre>', block, re.S).group(1)
+            self.assertEqual(run_ok(self, program), norm(html.unescape(out)))
+            return
         ex = re.search(r'<div class="io"><div><b>Example input</b><pre>(.*?)</pre></div>'
                        r'<div><b>Expected output</b><pre>(.*?)</pre>', block, re.S)
         cases = [{"stdin": html.unescape(ex.group(1)), "out": html.unescape(ex.group(2))}]
@@ -158,6 +168,16 @@ class LessonContentTest(unittest.TestCase):
         for case in cases:
             self.assertEqual(run_ok(self, program, case["stdin"]), norm(case["out"]),
                              f"solution fails for input {case['stdin']!r}")
+
+    def check_repairs(self, block, program, fixed):
+        """The repaired program prints `expected`, and each repair is needed: undoing any one breaks it again."""
+        expected = re.search(r'class="expected">\n?(.*?)</script>', block, re.S).group(1)
+        self.assertEqual(run_ok(self, fixed), norm(expected))
+        bad, good = program.split("\n"), fixed.split("\n")
+        self.assertEqual(len(bad), len(good), "repair lines in place")
+        for i in (i for i in range(len(good)) if bad[i] != good[i]):
+            r = native.compile_and_run("\n".join(good[:i] + [bad[i]] + good[i + 1:]))
+            self.assertEqual(r["stage"], "compile", f"line {i + 1} is not an error on its own")
 
     def check_ide_reading(self, block, program):
         # the answer's program must contain the code shown to the student, line by line
@@ -168,6 +188,9 @@ class LessonContentTest(unittest.TestCase):
             r = native.compile_and_run(program)
             self.assertEqual(r["stage"], "compile", "this program is supposed not to compile")
             self.assertFalse(r["ok"])
+            fixed = re.search(r'<script type="text/x-c\+\+" class="fixed">\n?(.*?)</script>', block, re.S)
+            if fixed:
+                self.check_repairs(block, program, fixed.group(1))
             return
         expected = re.search(r'<script type="text/plain" class="expected">\n?(.*?)</script>', block, re.S).group(1)
         self.assertEqual(run_ok(self, program), norm(expected))

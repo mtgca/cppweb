@@ -96,6 +96,10 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, target.read_bytes(), ctype, headers)
 
 
+class Server(ThreadingHTTPServer):
+    request_queue_size = 128   # a lesson asks for 20+ files at once; the default queue (5) resets some connections
+
+
 def make_server(port: int, host: str = "127.0.0.1") -> ThreadingHTTPServer:
     Handler.allowed_hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
-    return ThreadingHTTPServer((host, port), Handler)
+    return Server((host, port), Handler)

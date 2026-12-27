@@ -5,7 +5,7 @@ import { canRunCode } from "./core/api.js";
 
 // To publish a lesson: create web/lessons/<id>.html and set `open: true` here.
 const MODULES = [
-  { n: 0, id: "00-first-program", t: "Your first program", d: "What programming is, what a compiler does, and how to write, compile and run a program.", c: ["main", "cout", "#include", "compile"] },
+  { n: 0, id: "00-first-program", t: "Your first program", d: "What programming is, what a compiler does, and how to write, compile and run a program.", c: ["main", "cout", "#include", "compile"], open: true },
   { n: 1, id: "01-variables", t: "Variables and data types", d: "How the computer stores data: memory, declaration, assignment and reading input with cin.", c: ["int", "double", "char", "bool", "const", "cin"], open: true },
   { n: 2, id: "02-operators", t: "Operators and expressions", d: "Arithmetic, integer division, remainder, precedence, type conversions and math functions.", c: ["+ - * /", "%", "static_cast", "sqrt"] },
   { n: 3, id: "03-text", t: "Text, input and output", d: "Joining and reading text, characters as numbers, and presenting results neatly.", c: ["string", "getline", "'\\n'", "setprecision"] },

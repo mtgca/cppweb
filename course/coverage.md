@@ -14,7 +14,7 @@ The plan for the whole course: agree on it here first, then build it lesson by l
 | # | Lesson | Big idea | Syllabus | Class hours | Status |
 |---|---|---|---|---|---|
 | | **A. Think and compute** | | | | |
-| 0 | Your first program | A program is a precise list of steps | base | 2 | planned |
+| 0 | Your first program | A program is a precise list of steps | base | 2 | published |
 | 1 | Variables and data types | Memory keeps values that have a name and a type | S1 | 2 | published, to revise |
 | 2 | Operators and expressions | The types decide the result | S1, S2 | 3 | planned |
 | 3 | Text, input and output | Programs talk to people | S1 | 2 | planned |
@@ -167,6 +167,11 @@ Each card is the brief for building that lesson.
 - **Misconceptions:** the computer guesses what I meant; if it compiles, it is correct.
 - **Reuse:** drawing a square step by step; pass/fail algorithm.
 - **Later:** `using namespace std` is a fixed line for now.
+- **Class route (110 min of 120, an estimate):** run and edit the greeting (5) → square, pass/fail plan and the limit 7 (20) → compiler,
+  skeleton and stepper (15) → three lines, *Countdown* and *With and without quotes* (20) → missing `;` and the wrong area (15) → P1 guided
+  in the IDE (25) → P1 again, alone, from an empty file (10). **Protect the last 35 minutes:** they are the Minimum. If time runs short,
+  point at the flowchart shapes without reading them. At home: the water and change quizzes, "One mistake, many messages",
+  *Three mistakes*, P2–P4, R1 and R2.
 
 ### 1. Variables and data types
 - **Needs:** 0. **Minimum:** declare, read and print variables of the right type, and trace an assignment.

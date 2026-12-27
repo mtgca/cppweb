@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0 · Your First Program — C++ from Scratch</title>
+<link rel="stylesheet" href="../assets/css/course.css">
+<script type="module" src="../assets/js/lesson.js"></script>
+</head>
+<body data-lesson="00-first-program">
+
+<header class="topbar">
+  <a class="brand" href="../"><span class="logo">C++</span><span>C++ from Scratch</span></a>
+  <span class="crumb">/ Lesson 0 · Your first program</span>
+  <span class="spacer"></span>
+  <div class="progress" title="Your progress is saved in this browser"><span class="lbl"></span><div class="bar"><span></span></div></div>
+  <a class="tool" href="../playground/" target="_blank" title="Free editor for practice">🧪 Playground</a>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="Lesson contents"><h4>In this lesson</h4><ol></ol></nav>
+
+<article>
+
+<!-- ============================ COVER ============================ -->
+<div class="hero">
+  <div>
+    <div class="kicker">Lesson 0 · Start here</div>
+    <h1>Your first program</h1>
+    <p class="lead">A program is a <b>precise list of steps</b> that a computer follows. Today you’ll plan one, write it in C++, run it, and fix it when it breaks. You don’t need to know anything yet.</p>
+    <div class="meta"><span>⏱ 2 hours in class</span><span>🧩 Interactive activities</span><span>▶ Code you can run</span></div>
+  </div>
+  <svg viewBox="0 0 520 320" role="img" aria-label="A list of three steps becomes C++ code, and the code prints three lines on a screen">
+    <defs>
+      <style>
+        .m { font-family: ui-monospace, Menlo, monospace; }
+        .s { font-family: -apple-system, Segoe UI, sans-serif; }
+      </style>
+      <marker id="arr0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3355e0"/></marker>
+    </defs>
+    <rect width="520" height="320" rx="22" fill="#eef1fb"/>
+    <rect x="14" y="70" width="128" height="150" rx="12" fill="#fff" stroke="#d6d2c8" stroke-width="2"/>
+    <g class="s" font-size="15" fill="#1b2130">
+      <text x="26" y="102" font-weight="700">The plan</text>
+      <text x="26" y="134">1. Say hello</text><text x="26" y="162">2. Say my name</text><text x="26" y="190">3. Say goodbye</text>
+    </g>
+    <path d="M146 145H160" stroke="#3355e0" stroke-width="3" marker-end="url(#arr0)"/>
+    <rect x="168" y="70" width="206" height="150" rx="12" fill="#1e2027"/>
+    <g class="m" font-size="13" fill="#e4e6eb">
+      <text x="178" y="102" fill="#7d8494">// the code</text>
+      <text x="178" y="134">cout &lt;&lt; <tspan fill="#c3e88d">"Hello"</tspan> &lt;&lt; endl;</text>
+      <text x="178" y="162">cout &lt;&lt; <tspan fill="#c3e88d">"Ana"</tspan> &lt;&lt; endl;</text>
+      <text x="178" y="190">cout &lt;&lt; <tspan fill="#c3e88d">"Bye"</tspan> &lt;&lt; endl;</text>
+    </g>
+    <path d="M378 145H392" stroke="#3355e0" stroke-width="3" marker-end="url(#arr0)"/>
+    <rect x="400" y="70" width="108" height="120" rx="12" fill="#1b2130"/>
+    <rect x="409" y="79" width="90" height="102" rx="6" fill="#0f1420"/>
+    <path d="M442 190h24l6 24h-36z" fill="#3d4557"/>
+    <g class="m" font-size="15" fill="#c3e88d"><text x="419" y="108">Hello</text><text x="419" y="134">Ana</text><text x="419" y="160">Bye</text></g>
+    <g class="s" font-size="14" fill="#6b7385" text-anchor="middle"><text x="78" y="252">think</text><text x="271" y="252">write</text><text x="454" y="252">run</text></g>
+  </svg>
+</div>
+
+<div class="server-banner">⚠️ <b>This page was opened as a file</b>, so the ▶ buttons won’t work. Open the course from its website, or locally with <code>python3 -m server</code> and <a href="http://localhost:8000/lessons/00-first-program.html">http://localhost:8000/lessons/00-first-program.html</a>. You can still read the lesson.</div>
+
+<div class="goals">
+  <h4>By the end you will be able to…</h4>
+  <ul>
+    <li>Describe a solution as ordered, precise steps</li>
+    <li>Follow those steps by hand to check them</li>
+    <li>Explain what a compiler does</li>
+    <li>Write, compile and run a program that prints three lines</li>
+    <li>Read a compiler message and fix a missing <code>;</code></li>
+    <li>Tell a compile error from a logic error</li>
+  </ul>
+</div>
+
+<div class="callout idea" style="max-width:780px"><div class="ico">🧭</div><div><strong class="t">How every lesson works</strong>
+<p>After each idea there are short exercises: <b>✍️ Write code</b> (tiny programs, checked automatically) and <b>🔍 Read the code</b> (predict exactly what a program prints).
+Try each one <b>before</b> revealing the answer: a wrong attempt teaches you more than a solution you only read. At the end, <b>Practice in your IDE</b> has bigger problems for a real programming tool.</p></div></div>
+
+<div class="callout warn" style="max-width:780px"><div class="ico">🛠</div><div><strong class="t">Before class: install an IDE</strong>
+<p>In class you’ll also use a real programming tool on your computer. Choose one in <a href="#practice">Practice in your IDE</a>, install it, and check that it runs the program of section 1. If something fails, bring the error message to class.</p></div></div>
+
+<!-- ============================ 1. RUN ============================ -->
+<section>
+<h2 id="run" data-toc="Run your first program"><span class="num">1</span>Run your first program</h2>
+<p>This is a complete C++ program. Don’t worry about what each symbol means yet. Press <b>▶ Run</b>, then put your own name in it and run it again:</p>
+<div class="runnable" data-id="hello" data-title="Your first program">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Hello! My name is Ana." << endl;
+    return 0;
+}
+</script>
+</div>
+<div class="callout key"><div class="ico">🔑</div><div><strong class="t">Key idea</strong><p>A <b>program</b> is a list of instructions that a computer follows, one after another. <b>Programming</b> is deciding which ones, and in which order.</p></div></div>
+</section>
+
+<!-- ============================ 2. ALGORITHMS ============================ -->
+<section>
+<h2 id="algorithms" data-toc="Algorithms: precise steps"><span class="num">2</span>Algorithms: precise steps</h2>
+<p>Before the code comes the plan. An <b>algorithm</b> is an ordered list of steps that solves a problem. A cooking recipe is almost one, but a computer needs more care than a cook: “add some salt” means nothing to it.</p>
+<p>A good algorithm is:</p>
+<ul>
+  <li><b>Precise</b>: it says exactly what to do and in which order.</li>
+  <li><b>Unambiguous</b>: each step has only one possible meaning.</li>
+  <li><b>Finite</b>: it ends at some point.</li>
+</ul>
+
+<h3>A robot that draws</h3>
+<p>Imagine a robot with a pen that understands only two instructions: <code>FORWARD</code> (move and draw a line) and <code>RIGHT</code> (turn right, without moving). This algorithm makes it draw a square:</p>
+<div class="figure wide">
+  <svg viewBox="0 0 700 250" width="100%" role="img" aria-label="The eight steps that draw a square, and the drawing after each side">
+    <defs><marker id="pen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker></defs>
+    <rect x="10" y="12" width="190" height="222" rx="12" fill="#1e2027"/>
+    <g font-family="ui-monospace,Menlo,monospace" font-size="16" fill="#e4e6eb">
+      <text x="28" y="42">1. FORWARD 100</text><text x="28" y="67">2. RIGHT 90</text>
+      <text x="28" y="92">3. FORWARD 100</text><text x="28" y="117">4. RIGHT 90</text>
+      <text x="28" y="142">5. FORWARD 100</text><text x="28" y="167">6. RIGHT 90</text>
+      <text x="28" y="192">7. FORWARD 100</text><text x="28" y="217">8. RIGHT 90</text>
+    </g>
+    <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#d6d2c8" stroke-width="1.5" stroke-dasharray="4 5"><rect x="240" y="80" width="80" height="80"/><rect x="358" y="80" width="80" height="80"/><rect x="476" y="80" width="80" height="80"/></g>
+      <path d="M240 80H316" stroke="#ea580c" marker-end="url(#pen)"/>
+      <path d="M358 80H438" stroke="#3355e0"/><path d="M438 80V156" stroke="#ea580c" marker-end="url(#pen)"/>
+      <path d="M476 80H556V160" stroke="#3355e0"/><path d="M556 160H480" stroke="#ea580c" marker-end="url(#pen)"/>
+      <path d="M594 80H674V160H594" stroke="#3355e0"/><path d="M594 160V84" stroke="#ea580c" marker-end="url(#pen)"/>
+    </g>
+    <g fill="#1b2130"><circle cx="240" cy="80" r="5"/><circle cx="358" cy="80" r="5"/><circle cx="476" cy="80" r="5"/><circle cx="594" cy="80" r="5"/></g>
+    <g font-family="-apple-system,Segoe UI,sans-serif" font-size="14" fill="#6b7385" text-anchor="middle"><text x="280" y="196">after step 1</text><text x="398" y="196">after step 3</text><text x="516" y="196">after step 5</text><text x="634" y="196">after step 7</text></g>
+  </svg>
+  <div class="cap">The dot marks the start. FORWARD is measured in points and RIGHT in degrees. Step 8 leaves the robot facing the way it began.</div>
+</div>
+
+<div class="quiz" data-activity="q-precise">
+  <div class="q-tag">🤔 Think like a computer</div>
+  <div class="q">Which instruction could a machine follow without guessing?</div>
+  <div class="opts">
+    <button class="opt" data-fb="How long is “a while”? Two people would do different things: it is ambiguous.">Heat the water for a while</button>
+    <button class="opt" data-ok>Heat the water until it reaches 90 °C, then stop</button>
+    <button class="opt" data-fb="“Hot enough” for whom? The machine would have to guess.">Heat the water until it is hot enough</button>
+    <button class="opt" data-fb="It never says when to stop, so it is not finite.">Keep heating the water</button>
+  </div>
+  <div class="explain"><p>It says what to do, gives an exact condition and says when to stop. Nothing is left to interpretation.</p></div>
+</div>
+
+<div class="quiz" data-activity="q-missing-turn">
+  <div class="q-tag">🤔 Trace it by hand</div>
+  <div class="q">This is the algorithm for the square, but we left out the turn before the fourth side. Take a pencil and be the robot: what does it draw?</div>
+  <pre class="code">
+1. FORWARD 100
+2. RIGHT 90
+3. FORWARD 100
+4. RIGHT 90
+5. FORWARD 100
+6. FORWARD 100
+7. RIGHT 90
+</pre>
+  <div class="opts">
+    <button class="opt" data-fb="That is what we <i>meant</i>. The robot does what we <i>wrote</i>: it can’t know that we wanted a square.">A square: the robot notices the missing turn</button>
+    <button class="opt" data-ok>An open shape, with a bottom line twice as long</button>
+    <button class="opt" data-fb="Every step is a valid instruction, so the robot follows them all without complaining.">Nothing: the robot refuses to start</button>
+  </div>
+  <div class="explain">
+    <svg viewBox="0 0 230 110" width="230" role="img" aria-label="A top side, a right side, and a bottom line that goes left twice as far"><path d="M115 15H195V90H35" fill="none" stroke="#3355e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="115" cy="15" r="5" fill="#1b2130"/></svg>
+    <p>Without that turn, the last two FORWARD instructions go in the same direction.</p>
+    <p>🔑 The computer does what you <b>wrote</b>, not what you <b>meant</b>. If the result is wrong, look for the step that says something different from what you had in mind.</p></div>
+</div>
+</section>
+
+<!-- ============================ 3. PLAN ============================ -->
+<section>
+<h2 id="plan" data-toc="Plan before you code"><span class="num">3</span>Plan before you code</h2>
+<p>Most programs have the same three parts. Finding them is the first step of any plan:</p>
+<div class="figure">
+  <svg viewBox="0 0 640 130" width="100%" role="img" aria-label="Input, process and output, with the example of a grade">
+    <defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7385"/></marker></defs>
+    <g stroke-width="2"><rect x="10" y="20" width="170" height="90" rx="12" fill="#e8edff" stroke="#3355e0"/><rect x="235" y="20" width="170" height="90" rx="12" fill="#fdf3dc" stroke="#b7791f"/><rect x="460" y="20" width="170" height="90" rx="12" fill="#e3f6ea" stroke="#1f9d55"/></g>
+    <g stroke="#6b7385" stroke-width="3"><path d="M186 65H226" marker-end="url(#arr3)"/><path d="M411 65H451" marker-end="url(#arr3)"/></g>
+    <g font-family="-apple-system,Segoe UI,sans-serif" text-anchor="middle" fill="#1b2130"><g font-size="18" font-weight="700"><text x="95" y="58">Input</text><text x="320" y="58">Process</text><text x="545" y="58">Output</text></g>
+    <g font-size="15"><text x="95" y="86">a grade</text><text x="320" y="86">is it at least 7?</text><text x="545" y="86">Pass or Fail</text></g></g>
+  </svg>
+  <div class="cap">Input: what the program receives. Process: what it does with it. Output: what it shows.</div>
+</div>
+
+<h3>The plan in words</h3>
+<p><b>Pseudocode</b> is the plan in plain words, one step per line. It has no strict rules: it’s for people, and you test it on paper, not in the computer. Here <code>grade</code> is just a label for the number we receive:</p>
+<pre class="code">
+READ grade
+IF grade is at least 7
+    PRINT "Pass"
+OTHERWISE
+    PRINT "Fail"
+</pre>
+<h3>The plan as a drawing</h3>
+<p>A <b>flowchart</b> is the same plan as a drawing. Each shape has a meaning:</p>
+<div class="figure">
+  <svg viewBox="0 0 660 384" width="100%" style="display:block;max-width:600px;margin:0 auto" role="img" aria-label="Flowchart: start, read grade, is grade at least 7, print Pass or print Fail, end; with a legend of the shapes">
+    <defs><marker id="arrf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d4557"/></marker></defs>
+    <g fill="none" stroke="#3d4557" stroke-width="2">
+      <g marker-end="url(#arrf)"><path d="M200 46V70"/><path d="M200 116V140"/><path d="M126 184H75V244"/><path d="M274 184H325V244"/><path d="M75 290V356H150"/><path d="M325 290V356H250"/></g>
+    </g>
+    <g stroke-width="2">
+      <rect x="150" y="10" width="100" height="36" rx="18" fill="#f1efe9" stroke="#6b7385"/>
+      <path d="M140 72H280L260 116H120z" fill="#e8edff" stroke="#3355e0"/>
+      <path d="M200 142L274 184L200 226L126 184z" fill="#fdf3dc" stroke="#b7791f"/>
+      <path d="M25 246H145L125 290H5z" fill="#e8edff" stroke="#3355e0"/><path d="M275 246H395L375 290H255z" fill="#e8edff" stroke="#3355e0"/>
+      <rect x="152" y="338" width="96" height="36" rx="18" fill="#f1efe9" stroke="#6b7385"/>
+      <rect x="450" y="58" width="46" height="24" rx="12" fill="#f1efe9" stroke="#6b7385"/><path d="M458 108H500L490 132H448z" fill="#e8edff" stroke="#3355e0"/><rect x="450" y="158" width="46" height="24" fill="#fff" stroke="#6b7385"/><path d="M473 204L498 220L473 236L448 220z" fill="#fdf3dc" stroke="#b7791f"/><path d="M450 270H492" stroke="#3d4557" marker-end="url(#arrf)"/>
+    </g>
+    <g font-family="-apple-system,Segoe UI,sans-serif" font-size="15" fill="#1b2130">
+      <g text-anchor="middle"><text x="200" y="33">Start</text><text x="200" y="99">Read grade</text><text x="200" y="181">at least</text><text x="200" y="198">7?</text><text x="75" y="273">Print Pass</text><text x="325" y="273">Print Fail</text><text x="200" y="361">End</text></g>
+      <g font-weight="700"><text x="90" y="176">yes</text><text x="286" y="176">no</text><text x="450" y="34">The shapes</text></g>
+      <text x="514" y="75">start / end</text><text x="514" y="125">input or output</text><text x="514" y="175">process: a calculation</text><text x="514" y="225">decision</text><text x="514" y="275">what comes next</text>
+    </g>
+  </svg>
+</div>
+
+<h3>Check the plan: the desk check</h3>
+<p>A <b>desk check</b> means being the computer: choose an input, follow each step on paper and write down what happens. The notes form a <b>trace table</b>. This one tries two grades:</p>
+<table class="nice">
+  <tr><th>Step</th><th>With 8</th><th>With 5</th></tr>
+  <tr><td>READ grade</td><td>grade is 8</td><td>grade is 5</td></tr>
+  <tr><td>IF grade is at least 7</td><td>yes</td><td>no</td></tr>
+  <tr><td>PRINT</td><td><b>Pass</b></td><td><b>Fail</b></td></tr>
+</table>
+
+<div class="quiz" data-activity="q-limit">
+  <div class="q-tag">🤔 Find the mistake</div>
+  <div class="q">The pass mark is 7, but someone wrote “IF grade is <b>more than</b> 7”. Which grade reveals the mistake in a desk check?</div>
+  <div class="opts grid2">
+    <button class="opt" data-fb="5 is not more than 7, so it prints Fail, which is right. This test hides the mistake.">5</button>
+    <button class="opt" data-ok>7</button>
+    <button class="opt" data-fb="8 is more than 7, so it prints Pass, which is right. This test hides the mistake.">8</button>
+    <button class="opt" data-fb="10 is more than 7, so it prints Pass, which is right. This test hides the mistake.">10</button>
+  </div>
+  <div class="explain"><p>7 should pass, but 7 is not <i>more than</i> 7, so the algorithm prints Fail. Always test the <b>limit</b>: that’s where mistakes hide.</p></div>
+</div>
+
+<div class="quiz" data-activity="q-change">
+  <div class="q-tag">🤔 Trace it by hand</div>
+  <div class="q">The user types 7 and then 10. What does this algorithm print?</div>
+  <pre class="code">
+READ price
+READ paid
+CALCULATE change: paid minus price
+PRINT change
+</pre>
+  <div class="opts grid2">
+    <button class="opt" data-ok>3</button>
+    <button class="opt" data-fb="That is 7 minus 10. The first number typed is the price, so price is 7 and paid is 10.">-3</button>
+    <button class="opt" data-fb="The third step subtracts, it doesn’t add.">17</button>
+    <button class="opt" data-fb="PRINT shows the result that has the label <code>change</code>, not the word.">change</button>
+  </div>
+  <div class="explain"><table class="trace"><tr><th>step</th><th>price</th><th>paid</th><th>change</th><th>output</th></tr><tr><td>READ price</td><td>7</td><td></td><td></td><td></td></tr><tr><td>READ paid</td><td>7</td><td>10</td><td></td><td></td></tr><tr><td>CALCULATE change</td><td>7</td><td>10</td><td>3</td><td></td></tr><tr><td>PRINT change</td><td>7</td><td>10</td><td>3</td><td>3</td></tr></table><p>The order matters: the first number typed goes to the first READ.</p></div>
+</div>
+<p>In C++ you’ll learn to read input in lesson 1 and to make decisions in lesson 4. Today you’ll print text and the results of simple calculations.</p>
+</section>
+
+<!-- ============================ 4. COMPILER ============================ -->
+<section>
+<h2 id="compiler" data-toc="From source code to program"><span class="num">4</span>From source code to a running program</h2>
+<p>The processor of a computer only understands <b>machine code</b>: long sequences of numbers. We write C++, which people can read, and another program translates it: the <b>compiler</b>.</p>
+<div class="figure wide">
+  <svg viewBox="0 0 700 230" width="100%" role="img" aria-label="Source code goes into the compiler, which produces either an executable that prints on the screen, or error messages that send you back to the code">
+    <defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7385"/></marker><marker id="arr4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d64545"/></marker></defs>
+    <g stroke-width="2"><rect x="8" y="24" width="150" height="90" rx="12" fill="#1e2027"/><rect x="198" y="24" width="140" height="90" rx="12" fill="#e8edff" stroke="#3355e0"/><rect x="378" y="24" width="140" height="90" rx="12" fill="#f1efe9" stroke="#6b7385"/><rect x="558" y="24" width="134" height="90" rx="12" fill="#0f1420"/></g>
+    <g stroke="#6b7385" stroke-width="3"><path d="M162 69H190" marker-end="url(#arr4)"/><path d="M342 69H370" marker-end="url(#arr4)"/><path d="M522 69H550" marker-end="url(#arr4)"/></g>
+    <path d="M268 118V180H83V122" fill="none" stroke="#d64545" stroke-width="3" marker-end="url(#arr4b)"/>
+    <g font-family="ui-monospace,Menlo,monospace" font-size="13"><text x="22" y="62" fill="#e4e6eb">cout &lt;&lt; <tspan fill="#c3e88d">"Hi"</tspan>;</text><text x="394" y="62" fill="#6b7385">01001000</text><text x="394" y="82" fill="#6b7385">10110101</text><text x="578" y="74" fill="#c3e88d" font-size="18">Hi</text></g>
+    <g font-family="-apple-system,Segoe UI,sans-serif" text-anchor="middle" font-size="15" fill="#1b2130"><text x="268" y="66" font-weight="700" font-size="17">Compiler</text><text x="268" y="88">checks, translates</text>
+    <text x="448" y="140" font-weight="700">executable</text><text x="625" y="140" font-weight="700">screen</text><text x="176" y="206" fill="#b33a3a" font-weight="700">errors: fix the code and compile again</text></g>
+    <text x="20" y="98" font-family="-apple-system,Segoe UI,sans-serif" font-size="13" fill="#aab0bf">main.cpp</text>
+  </svg>
+</div>
+<ul>
+  <li><b>Source code</b>: the text you write, saved in a file such as <code>main.cpp</code>.</li>
+  <li><b>Compile</b>: check the code against the rules of C++ and translate it. If something breaks a rule, you get error messages and <b>no program</b>.</li>
+  <li><b>Executable</b>: the translated program, ready to <b>run</b>.</li>
+</ul>
+<p>On this page, <b>▶ Run</b> does both things: it compiles your code and, if there are no errors, runs it.</p>
+<div class="quiz" data-activity="q-compiler">
+  <div class="q-tag">🤔 Predict</div>
+  <div class="q">A program has three correct lines, and a fourth line that breaks a rule of C++. What happens when you press Run?</div>
+  <div class="opts">
+    <button class="opt" data-fb="The program can’t start: compiling comes first, and it failed.">The first three lines run, and then it stops</button>
+    <button class="opt" data-fb="The compiler may suggest a fix, but it never changes your code.">The compiler corrects the line and everything runs</button>
+    <button class="opt" data-ok>Nothing runs: you only get an error message</button>
+  </div>
+  <div class="explain"><p>The compiler translates the <b>whole</b> file before anything runs. One error is enough to have no executable.</p></div>
+</div>
+<div class="callout idea"><div class="ico">🖥</div><div><strong class="t">Optional: what’s inside the computer?</strong><p>The <b>CPU</b> follows the instructions, one by one and very fast. The <b>memory</b> holds the program and its data while it runs. <b>Input</b> devices (keyboard, mouse) bring data in, and <b>output</b> devices (screen, speakers) show results.</p></div></div>
+</section>
+
+<!-- ============================ 5. SKELETON ============================ -->
+<section>
+<h2 id="skeleton" data-toc="The skeleton of a program"><span class="num">5</span>The skeleton of a program</h2>
+<p>Every program in this course has the same structure. Use it as a <b>template</b>: your instructions go between the braces <code>{ }</code> of <code>main</code>.</p>
+<pre class="code">
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // your instructions go here
+    return 0;
+}
+</pre>
+<table class="nice">
+  <tr><th>Part</th><th>What it does</th></tr>
+  <tr><td><code>#include &lt;iostream&gt;</code></td><td>Brings in the tools for input and output, such as <code>cout</code>.</td></tr>
+  <tr><td><code>using namespace std;</code></td><td>Lets us use those tools by their short names. For now, a fixed line.</td></tr>
+  <tr><td><code>int main() { … }</code></td><td>The program <b>starts</b> here. The braces mark where its instructions begin and end.</td></tr>
+  <tr><td><code>return 0;</code></td><td>The program <b>ends</b> here. The 0 means “all went well”.</td></tr>
+</table>
+
+<h3>The instruction that prints</h3>
+<p>An instruction in C++ is called a <b>statement</b>. This one shows text on the screen:</p>
+<div class="figure">
+  <div class="anatomy" data-parts='[
+    ["cout", "the screen", "#3355e0", "<b>cout</b> sends output to the screen (the <i>console</i>). It is read “see-out”, from <i>character output</i>."],
+    ["<<", "send to", "#7c3aed", "<b>The arrows</b> point to where the data goes: towards <code>cout</code>, the screen."],
+    ["\"Hello\"", "text", "#db2777", "<b>The text</b> goes between double quotes. It’s printed exactly as you write it, without the quotes."],
+    ["<<", "send to", "#7c3aed", "<b>More arrows</b>: with them you can send several things, one after another."],
+    ["endl", "end the line", "#ea580c", "<b>endl</b> means <i>end line</i>: whatever is printed next starts on a new line. The last letter is an L, not the number 1."],
+    [";", "end", "#64748b", "<b>The semicolon</b> ends the statement, like the period at the end of a sentence. Forgetting it is the most common mistake of all."]
+  ]'></div>
+</div>
+
+<h3>Comments: notes for people</h3>
+<p>Outside quotes, <code>//</code> starts a <b>comment</b>, which ends at the end of the line. The compiler ignores it. Use comments to explain your code to other people, and to yourself next month.</p>
+<p>Now follow a program step by step. Watch the order, and what happens with the comment:</p>
+<div class="stepper" data-activity="step-order">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "First" << endl;
+    // cout << "Am I printed?" << endl;
+    cout << "Second" << endl;
+    return 0;
+}
+</script>
+<script type="application/json">
+{ "title": "From top to bottom", "ram": false, "vars": false,
+  "steps": [
+  { "line": 4, "msg": "<p>The program starts at <code>main</code>. The screen is empty.</p>" },
+  { "line": 5, "out": "First\n", "msg": "<p><code>First</code> appears on the screen, and <code>endl</code> moves to the next line.</p>" },
+  { "line": 7, "out": "Second\n", "msg": "<p>Line 6 is a comment, so it was <b>skipped</b>. The next statement is on line 7.</p>" },
+  { "line": 8, "msg": "<p><code>return 0;</code> ends the program.</p>" }
+]}
+</script>
+</div>
+</section>
+
+<!-- ============================ 6. PRINTING ============================ -->
+<section>
+<h2 id="printing" data-toc="Printing lines"><span class="num">6</span>Printing lines</h2>
+<p>To print several lines, write several statements. They run in order, from top to bottom. Your turn:</p>
+<div class="exercise" data-activity="ex-three-lines">
+  <h3>Three lines</h3>
+  <p>Make the program print <b>exactly</b> these three lines (capital letters, punctuation and spaces count):</p>
+  <pre class="code">
+My name is Ana.
+I study engineering.
+This is my first program!
+</pre>
+  <script type="application/json" class="ex-tests">[{"stdin": "", "out": "My name is Ana.\nI study engineering.\nThis is my first program!"}]</script>
+  <div class="runnable" data-id="ex-three-lines" data-title="Your turn">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    // Write your three cout statements here
+
+    return 0;
+}
+</script>
+  </div>
+  <details class="hint"><summary>💡 Hint</summary><p>In this exercise, use one statement for each line: <code>cout &lt;&lt; "…" &lt;&lt; endl;</code></p></details>
+  <div class="solution">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "My name is Ana." << endl;
+    cout << "I study engineering." << endl;
+    cout << "This is my first program!" << endl;
+    return 0;
+}
+</script>
+    <div class="explain"><p>One statement per line of output, each with its quotes, its <code>endl</code> and its <code>;</code>.</p></div>
+  </div>
+</div>
+
+<h3>Where does a new line start?</h3>
+<p>Only where you ask for it. A new line in your <b>code</b> doesn’t create a new line on the <b>screen</b>: <code>endl</code> does.</p>
+<div class="exercise predict" data-activity="p-lines">
+  <h3>Countdown</h3>
+  <p>Read this program <b>without running it</b>. Look carefully at where <code>endl</code> appears.</p>
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Ready?" << endl;
+    cout << "3 ";
+    cout << "2 ";
+    cout << "1" << endl;
+    cout << "Go" << "!" << endl;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">
+Ready?
+3 2 1
+Go!
+</script>
+  <div class="explain"><p>Three statements print on the second line, because the first two have no <code>endl</code>. The spaces between the numbers are inside the quotes. <code>"Go"</code> and <code>"!"</code> have nothing between them, so they come out together.</p></div>
+</div>
+
+<h3>Text or calculation?</h3>
+<p>What’s inside quotes is <b>copied</b> as it is. A calculation without quotes is <b>computed</b>, and the result is printed. You can add <code>+</code>, subtract <code>-</code> and multiply <code>*</code>.</p>
+<div class="exercise predict" data-activity="p-quotes">
+  <h3>With and without quotes</h3>
+  <p>The three lines look alike. What does each one print?</p>
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "4 * 5" << endl;
+    cout << 4 * 5 << endl;
+    cout << "4 * 5 = " << 4 * 5 << endl;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">
+4 * 5
+20
+4 * 5 = 20
+</script>
+  <div class="explain"><ul><li>First line: quotes, so it is only text. The computer doesn’t read what it says.</li><li>Second line: no quotes, so it multiplies and prints the result.</li><li>Third line: first a text, then a result.</li></ul></div>
+</div>
+</section>
+
+<!-- ============================ 7. ERRORS ============================ -->
+<section>
+<h2 id="errors" data-toc="When things go wrong"><span class="num">7</span>When things go wrong</h2>
+<p>Every programmer makes mistakes, every day. The skill to learn is finding them. There are two main kinds:</p>
+<table class="nice">
+  <tr><th></th><th>Compile error</th><th>Logic error</th></tr>
+  <tr><td><b>What is wrong</b></td><td>The code breaks a rule of C++</td><td>The code is valid, but the steps are wrong</td></tr>
+  <tr><td><b>What you see</b></td><td>A message, and no program</td><td>The program runs and gives a wrong result</td></tr>
+  <tr><td><b>Who finds it</b></td><td>The compiler</td><td><b>You</b>, by checking the result</td></tr>
+</table>
+
+<h3>Reading a compiler message</h3>
+<p>If line 5 of a program is missing its semicolon, the compiler says something like this:</p>
+<pre class="code">
+main.cpp:5:28: error: expected ';' after expression
+</pre>
+<ul>
+  <li><code>main.cpp</code> is the file, <code>5</code> is the <b>line</b> and <code>28</code> is the position in that line.</li>
+  <li>After <code>error:</code> comes the reason: it <b>expected</b> a <code>;</code> and didn’t find it.</li>
+  <li>The words change from one compiler to another, and some point to the <b>next</b> line. If a line looks fine, check the one before it.</li>
+</ul>
+<div class="exercise" data-activity="ex-semicolon" data-kind="🐞 Fix the code">
+  <h3>The missing piece</h3>
+  <p>This program doesn’t compile. Press <b>▶ Run</b>, read the message, and fix it so that it prints:</p>
+  <pre class="code">
+Monday
+Tuesday
+Wednesday
+</pre>
+  <script type="application/json" class="ex-tests">[{"stdin": "", "out": "Monday\nTuesday\nWednesday"}]</script>
+  <div class="runnable" data-id="ex-semicolon" data-title="Your turn">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Monday" << endl;
+    cout << "Tuesday" << endl
+    cout << "Wednesday" << endl;
+    return 0;
+}
+</script>
+  </div>
+  <details class="hint"><summary>💡 Hint</summary><p>How does every statement end? Compare line 6 with lines 5 and 7.</p></details>
+  <div class="solution">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Monday" << endl;
+    cout << "Tuesday" << endl;      // the ; was missing here
+    cout << "Wednesday" << endl;
+    return 0;
+}
+</script>
+    <div class="explain"><p>Without the <code>;</code>, the compiler thinks that the statement continues on line 7. That’s why some compilers complain about line 7 instead of line 6.</p></div>
+  </div>
+</div>
+
+<div class="callout bug"><div class="ico">🐞</div><div><strong class="t">One mistake, many messages</strong><p>Here only <b>one</b> thing is wrong: the first line is missing. How many errors does the compiler report?</p></div></div>
+<div class="runnable" data-id="many-errors" data-title="Only one mistake">
+<script type="text/x-c++">
+using namespace std;
+
+int main() {
+    cout << "One" << endl;
+    cout << "Two" << endl;
+    cout << "Three" << endl;
+    return 0;
+}
+</script>
+</div>
+<p>Always fix the <b>first</b> error and compile again. Add <code>#include &lt;iostream&gt;</code> at the top: all of them disappear.</p>
+
+<div class="exercise" data-activity="ex-three-bugs" data-kind="🐞 Fix the code">
+  <h3>Three mistakes</h3>
+  <p>This program has <b>3 mistakes</b>, on three different lines. Fix them one at a time, starting with the first message, until it prints:</p>
+  <pre class="code">
+Water: 1 dollar
+Coffee: 2 dollars
+Total: 3 dollars
+</pre>
+  <script type="application/json" class="ex-tests">[{"stdin": "", "out": "Water: 1 dollar\nCoffee: 2 dollars\nTotal: 3 dollars"}]</script>
+  <div class="runnable" data-id="ex-three-bugs" data-title="Your turn">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Water: 1 dollar << endl;
+    cuot << "Coffee: 2 dollars" << endl;
+    cout << "Total: " << 1 + 2 << " dollars" << endl
+    return 0;
+}
+</script>
+  </div>
+  <details class="hint"><summary>💡 Hint</summary><p>Look for quotes that never close, a misspelled word and a missing semicolon.</p></details>
+  <div class="solution">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Water: 1 dollar" << endl;                  // 1. the closing quote
+    cout << "Coffee: 2 dollars" << endl;                // 2. cout, not cuot
+    cout << "Total: " << 1 + 2 << " dollars" << endl;   // 3. the semicolon
+    return 0;
+}
+</script>
+    <div class="explain"><p>You may not see all the mistakes in the first message: some only show up once the earlier ones are fixed. That’s why it’s best to compile after every fix.</p></div>
+  </div>
+</div>
+
+<h3>It compiles, so it’s correct?</h3>
+<p>No. The compiler checks the <b>rules of the language</b>, not your <b>idea</b>. This program follows every rule:</p>
+<div class="exercise" data-activity="ex-logic" data-kind="🐞 Fix the code">
+  <h3>The wrong area</h3>
+  <p>A room is 4 meters long and 3 meters wide. The program compiles and runs, but the area is wrong. Find the mistake and fix it, letting the program do the calculation.</p>
+  <pre class="code">
+Room: 4 x 3 meters
+Area: 12 square meters
+</pre>
+  <script type="application/json" class="ex-tests">[{"stdin": "", "out": "Room: 4 x 3 meters\nArea: 12 square meters"}]</script>
+  <div class="runnable" data-id="ex-logic" data-title="Your turn">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Room: 4 x 3 meters" << endl;
+    cout << "Area: " << 4 + 3 << " square meters" << endl;
+    return 0;
+}
+</script>
+  </div>
+  <details class="hint"><summary>💡 Hint</summary><p>Work out the area by hand first. Which operation did you use? Which one does the program use?</p></details>
+  <div class="solution">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Room: 4 x 3 meters" << endl;
+    cout << "Area: " << 4 * 3 << " square meters" << endl;
+    return 0;
+}
+</script>
+    <div class="explain"><p>An area is length <b>times</b> width. The compiler can’t warn you: <code>4 + 3</code> is perfectly valid C++. You find this kind of mistake by comparing the output with a result that you worked out yourself.</p><p>Did you type <code>12</code>? The output matches, but the program isn’t calculating anything. Leave the calculation to the program: that will matter when the numbers change.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================ 8. PRACTICE IN YOUR IDE ============================ -->
+<section>
+<h2 id="practice" data-toc="Practice in your IDE"><span class="num">8</span>Practice in your IDE</h2>
+<p>This page is for understanding ideas. Real programs are written in an <b>IDE</b> (integrated development environment): one application with an editor, a button to compile and run, and tools to find mistakes. All of these are free for students. <b>Install one before class:</b></p>
+<table class="nice">
+  <tr><th>Your computer</th><th>IDE</th><th>Good to know</th></tr>
+  <tr><td>Windows</td><td><a href="https://www.codeblocks.org/downloads/binaries/" target="_blank" rel="noopener">Code::Blocks</a> <b>(recommended)</b></td><td>Simple. Download the file whose name ends in <code>mingw-setup.exe</code>: it already includes the compiler.</td></tr>
+  <tr><td>Mac</td><td><a href="https://developer.apple.com/xcode/" target="_blank" rel="noopener">Xcode</a> <b>(recommended)</b></td><td>Made by Apple, and includes the compiler. It’s a big download: start early.</td></tr>
+  <tr><td>Windows, Mac or Linux</td><td><a href="https://www.jetbrains.com/clion/" target="_blank" rel="noopener">CLion</a></td><td>Modern and very helpful, but heavier. Choose the non-commercial license. On a Mac it also needs Apple’s command line tools.</td></tr>
+  <tr><td>Windows, Mac or Linux</td><td><a href="https://code.visualstudio.com/docs/languages/cpp" target="_blank" rel="noopener">Visual Studio Code</a></td><td>Very popular, but it’s an editor: you install the compiler and the C/C++ extension separately. Best if you have installed programming tools before.</td></tr>
+</table>
+<p>If someone suggests <b>Dev-C++</b>: it’s enough for this course, but it’s an old tool. If the installation fails, don’t stop: use the <a href="../playground/" target="_blank">playground</a> today and ask for help.</p>
+
+<h3>From an empty project to the output</h3>
+<p>Find your IDE. The steps are always the same: create, compile, read the messages, run.</p>
+<table class="nice">
+  <tr><th>IDE</th><th>Create</th><th>Compile and run</th><th>Where to look</th></tr>
+  <tr><td><b>Code::Blocks</b></td><td><i>File → New → Project → Console application</i>, and choose C++</td><td><i>Build → Build</i>, then <i>Build → Run</i></td><td>Errors: <i>Build messages</i>, at the bottom. Output: a new window.</td></tr>
+  <tr><td><b>Xcode</b></td><td><i>File → New → Project → macOS → Command Line Tool</i>, and choose the language <b>C++</b></td><td><i>Product → Build</i>, then <i>Product → Run</i></td><td>Errors: next to the line. Output: the console, at the bottom.</td></tr>
+  <tr><td><b>CLion</b></td><td><i>New Project → C++ Executable</i></td><td>The hammer 🔨 builds, and ▶ runs</td><td>Errors and output: the panels at the bottom.</td></tr>
+  <tr><td><b>VS Code</b></td><td><i>File → Open Folder</i>, and create a file <code>main.cpp</code></td><td><i>Terminal → Run Build Task</i> compiles. ▶ <i>Run C/C++ File</i> does both.</td><td>Errors: <i>Problems</i>. Output: <i>Terminal</i>.</td></tr>
+</table>
+<p>If compiling fails, some IDEs offer to run the <b>previous</b> version of your program. Say no: fix the error first.</p>
+
+<div class="ide-intro">
+  <div><b>🛠 How to work</b>
+    <ol>
+      <li>Create one project per problem.</li>
+      <li>Write one or two lines, then compile and run.</li>
+      <li>Compare your output with the expected one, character by character.</li>
+    </ol></div>
+  <div><b>🧭 When you’re stuck</b>
+    <div class="ladder"><span>💡 Hint 1</span><i>→</i><span>💡 Hint 2</span><i>→</i><span>🔑 Solution</span></div>
+    <p style="margin:0">Each step opens after the previous one. The solution is only a <b>backup</b>: if you open it, close it again and write the program yourself.</p></div>
+</div>
+
+<div class="ide-group">✍️ Write the program</div>
+
+<div class="ide-ex">
+  <header><span class="pid">P1</span><h3>From an empty file</h3><span class="level"><i>★☆☆</i> warm-up</span></header>
+  <p>This is the most important exercise of the lesson: everyone should be able to do it <b>alone</b>.</p>
+  <ol>
+    <li>Delete everything in <code>main.cpp</code>. Type the whole program, skeleton included, so that it prints the three lines below.</li>
+    <li>Compile and run. Compare the output character by character.</li>
+    <li>Remove one <code>;</code> and compile. Which line does the message point to? Put it back and run again.</li>
+    <li>Now without looking at this page: start again from an empty file, with three lines about <b>you</b>.</li>
+  </ol>
+  <div class="io"><div><b>Expected output</b><pre>Name: Ana Torres
+Studies: Engineering
+City: Quito</pre></div></div>
+  <p class="uses">Uses: the skeleton, <code>cout</code>, <code>endl</code>.</p>
+  <div class="ide-help">
+    <div class="hint"><p>Plan: the output has three lines, so you need three statements inside <code>main</code>, in the same order. Write the first one, compile and run. Then add the others.</p></div>
+    <div class="hint"><p>Fill in the blanks:</p>
+<pre class="code">
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Name: Ana Torres" &lt;&lt; endl;
+    cout &lt;&lt; ____ &lt;&lt; endl;
+    ____
+    return 0;
+}
+</pre></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Name: Ana Torres" << endl;
+    cout << "Studies: Engineering" << endl;
+    cout << "City: Quito" << endl;
+    return 0;
+}
+</script>
+      <div class="explain">
+        <p><b>Why it works.</b> The statements run from top to bottom, and each <code>endl</code> ends a line.</p>
+        <p><b>Common mistakes</b></p>
+        <ul><li>Writing the statements after <code>return 0;</code>: the program has already ended, so they never run.</li>
+        <li>Writing <code>end1</code>, with the number one, instead of <code>endl</code>.</li>
+        <li>Looking only at the line in the message. If the <code>;</code> is missing on one line, your compiler may point to the next one.</li></ul>
+        <p><b>Follow-up.</b> Print an empty line between the name and the studies, with the statement <code>cout &lt;&lt; endl;</code>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ide-ex">
+  <header><span class="pid">P2</span><h3>Draw with characters</h3><span class="level"><i>★★☆</i> practice</span></header>
+  <p>Print this little house. Draw it on squared paper first, one character per square, and count the spaces.</p>
+  <div class="io"><div><b>Expected output</b><pre>   *
+  ***
+ *****
+*******
+ |   |
+ |___|</pre></div></div>
+  <p class="uses">Uses: <code>cout</code>, <code>endl</code>, spaces inside the quotes.</p>
+  <div class="ide-help">
+    <div class="hint"><p>The screen is printed from top to bottom and from left to right, so each row of the drawing is one statement. The spaces on the left are part of the text: they go <b>inside</b> the quotes.</p></div>
+    <div class="hint"><p>The top has 3 spaces and 1 star. The next row has 2 spaces and 3 stars:</p>
+<pre class="code">
+cout &lt;&lt; "   *" &lt;&lt; endl;
+cout &lt;&lt; "  ***" &lt;&lt; endl;
+cout &lt;&lt; "…" &lt;&lt; endl;   // replace the …: 1 space and how many stars?
+</pre></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    // The roof
+    cout << "   *" << endl;
+    cout << "  ***" << endl;
+    cout << " *****" << endl;
+    cout << "*******" << endl;
+    // The walls and the floor
+    cout << " |   |" << endl;
+    cout << " |___|" << endl;
+    return 0;
+}
+</script>
+      <div class="explain">
+        <p><b>Why it works.</b> Spaces inside quotes are characters like any other. In each row of the roof there is one space fewer and two stars more.</p>
+        <p><b>Common mistakes</b></p>
+        <ul><li>Putting the spaces outside the quotes: the compiler ignores them there, and everything moves to the left.</li>
+        <li>Forgetting one <code>endl</code>: two rows come out glued together.</li></ul>
+        <p><b>Follow-up.</b> Design your own drawing. Avoid the characters <code>\</code> and <code>"</code> for now: they are special inside a text, and you’ll learn to print them in lesson 3.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ide-ex">
+  <header><span class="pid">P3</span><h3>School supplies</h3><span class="level"><i>★★☆</i> practice</span></header>
+  <p>You buy 3 notebooks at $2 each and 4 pens at $1 each. Print the receipt. The program must <b>calculate</b> the 6, the 4 and the 10: don’t write those results yourself.</p>
+  <div class="io"><div><b>Expected output</b><pre>3 notebooks x $2 = $6
+4 pens x $1 = $4
+Total: $10</pre></div></div>
+  <p class="uses">Uses: text and calculations in the same <code>cout</code>, <code>*</code>, <code>+</code>.</p>
+  <div class="ide-help">
+    <div class="hint"><p>Separate each line into two parts: what is always the same (text, in quotes) and what is a result (a calculation, without quotes). In the first line, only the last 6 is a result. The <code>$</code> before it is text.</p></div>
+    <div class="hint"><p>Fill in the blanks. The total adds the two multiplications:</p>
+<pre class="code">
+cout &lt;&lt; "3 notebooks x $2 = $" &lt;&lt; ____ &lt;&lt; endl;
+cout &lt;&lt; "4 pens x $1 = $" &lt;&lt; ____ &lt;&lt; endl;
+cout &lt;&lt; "Total: $" &lt;&lt; 3 * 2 + ____ &lt;&lt; endl;
+</pre></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "3 notebooks x $2 = $" << 3 * 2 << endl;
+    cout << "4 pens x $1 = $" << 4 * 1 << endl;
+    cout << "Total: $" << 3 * 2 + 4 * 1 << endl;
+    return 0;
+}
+</script>
+      <div class="explain">
+        <p><b>Why it works.</b> Each result is computed at the moment it is printed. As in math, multiplications are done before additions.</p>
+        <p><b>Common mistakes</b></p>
+        <ul><li>Writing the calculation inside the quotes: it prints <code>$3 * 2</code>.</li>
+        <li>Adding the numbers of items instead of their costs. It compiles, but the total is wrong: a logic error.</li></ul>
+        <p><b>Follow-up.</b> Now buy 5 notebooks. How many places did you have to change? In lesson 1, <b>variables</b> will solve that problem.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ide-ex">
+  <header><span class="pid">P4</span><h3>Instructions for a robot</h3><span class="level"><i>★★★</i> challenge</span></header>
+  <p>The robot from section 2 must draw a <b>rectangle</b>, 60 points long and 30 points high, and finish facing the way it began. Cover the expected output, write the algorithm on paper and trace it with a pencil. Then write a program that prints it, and let it calculate the total distance.</p>
+  <div class="io"><div><b>Expected output</b><pre>1. FORWARD 60
+2. RIGHT 90
+3. FORWARD 30
+4. RIGHT 90
+5. FORWARD 60
+6. RIGHT 90
+7. FORWARD 30
+8. RIGHT 90
+Distance: 180 points</pre></div></div>
+  <p class="uses">Uses: an algorithm, a desk check, <code>cout</code>, a calculation.</p>
+  <div class="ide-help">
+    <div class="hint"><p>Start from the algorithm for the square. How many sides does a rectangle have, and which ones are equal? Turning doesn’t add any distance: only the <code>FORWARD</code> steps do.</p></div>
+    <div class="hint"><p>There are two sides of 60 and two of 30:</p>
+<pre class="code">
+cout &lt;&lt; "1. FORWARD 60" &lt;&lt; endl;
+cout &lt;&lt; "2. RIGHT 90" &lt;&lt; endl;
+// … steps 3 to 8 …
+cout &lt;&lt; "Distance: " &lt;&lt; 2 * 60 + ____ &lt;&lt; " points" &lt;&lt; endl;
+</pre></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "1. FORWARD 60" << endl;
+    cout << "2. RIGHT 90" << endl;
+    cout << "3. FORWARD 30" << endl;
+    cout << "4. RIGHT 90" << endl;
+    cout << "5. FORWARD 60" << endl;
+    cout << "6. RIGHT 90" << endl;
+    cout << "7. FORWARD 30" << endl;
+    cout << "8. RIGHT 90" << endl;
+    cout << "Distance: " << 2 * 60 + 2 * 30 << " points" << endl;
+    return 0;
+}
+</script>
+      <div class="explain">
+        <p><b>Why it works.</b> The algorithm was solved on paper. Writing the program was only translating it, and that’s how it should feel.</p>
+        <p><b>Common mistakes</b></p>
+        <ul><li>Forgetting step 8: the rectangle is closed, but the robot isn’t facing the way it began.</li>
+        <li>Alternating the sides wrongly (60, 60, 30, 30): the shape doesn’t close. A desk check shows it at once.</li></ul>
+        <p><b>Follow-up.</b> Write the algorithm for a triangle with three equal sides. How many degrees must the robot turn at each corner? Careful: it’s not 60.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ide-group">🔍 Read the program</div>
+
+<div class="ide-ex reading">
+  <header><span class="pid">R1</span><h3>What survives?</h3><span class="level"><i>★★☆</i> practice</span></header>
+  <pre class="code">
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "1";   // cout &lt;&lt; "2" &lt;&lt; endl;
+    cout &lt;&lt; "3" &lt;&lt; endl;
+    cout &lt;&lt; "4 + 1 = " &lt;&lt; 4 + 1;
+    cout &lt;&lt; endl;
+    // cout &lt;&lt; "The end" &lt;&lt; endl;
+    cout &lt;&lt; "endl" &lt;&lt; endl;
+    return 0;
+}
+</pre>
+  <ul class="qs">
+    <li>What exactly does it print? Write it line by line.</li>
+    <li>Which statements never run, and why?</li>
+    <li>In the last <code>cout</code>, what is the difference between the two <code>endl</code>?</li>
+  </ul>
+  <div class="ide-help">
+    <div class="hint"><p>First cross out everything that comes after <code>//</code>. Then go through what is left, and move to a new line only when you find an <code>endl</code> <b>without quotes</b>.</p></div>
+    <div class="hint"><p>The first line of the output has two characters. The program prints three lines in total.</p></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "1";   // cout << "2" << endl;
+    cout << "3" << endl;
+    cout << "4 + 1 = " << 4 + 1;
+    cout << endl;
+    // cout << "The end" << endl;
+    cout << "endl" << endl;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">
+13
+4 + 1 = 5
+endl
+</script>
+      <div class="explain">
+        <table class="trace"><tr><th>line</th><th>prints</th><th>new line?</th></tr><tr><td>5</td><td>1</td><td>no</td></tr><tr><td>6</td><td>3</td><td>yes</td></tr><tr><td>7</td><td>4 + 1 = 5</td><td>no</td></tr><tr><td>8</td><td></td><td>yes</td></tr><tr><td>10</td><td>endl</td><td>yes</td></tr></table>
+        <ul><li>The statements that print 2 and “The end” are inside comments, so the compiler ignores them. The <code>endl</code> on line 5 is in the comment too: that’s why 1 and 3 are together.</li>
+        <li><code>"endl"</code> in quotes is a text of four letters. <code>endl</code> without quotes ends the line.</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ide-ex reading">
+  <header><span class="pid">R2</span><h3>Be the compiler</h3><span class="level"><i>★★★</i> challenge</span></header>
+  <pre class="code">
+#include &lt;iostream&gt;
+using namespace std
+
+int main() {
+    cout &lt;&lt; "Welcome &lt;&lt; endl;
+    cuot &lt;&lt; "to C++" &lt;&lt; endl;
+    cout &lt;&lt; "Level: " &lt;&lt; 1 endl;
+    cout &lt;&lt; "2 + 2 = " &lt;&lt; 2 + 3 &lt;&lt; endl;
+    return 0;
+}
+</pre>
+  <ul class="qs">
+    <li>Without compiling, find the four lines that break a rule of C++ and explain each one.</li>
+    <li>One more line is wrong, but the compiler will never tell you. Which one?</li>
+    <li>Now type it in your IDE and fix one error at a time. Which line does your compiler point to each time?</li>
+  </ul>
+  <div class="ide-help">
+    <div class="hint"><p>Read it like the compiler: one line at a time, very literally. Does the statement end in <code>;</code>? Is every quote closed? Is every word spelled correctly? Is there a <code>&lt;&lt;</code> before each thing that is printed?</p></div>
+    <div class="hint"><p>The compile errors are on lines 2, 5, 6 and 7. For the other mistake, forget about the rules and check the math.</p></div>
+    <div class="answer" data-expect="compile-error">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std
+
+int main() {
+    cout << "Welcome << endl;
+    cuot << "to C++" << endl;
+    cout << "Level: " << 1 endl;
+    cout << "2 + 2 = " << 2 + 3 << endl;
+    return 0;
+}
+</script>
+<script type="text/x-c++" class="fixed">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Welcome" << endl;
+    cout << "to C++" << endl;
+    cout << "Level: " << 1 << endl;
+    cout << "2 + 2 = " << 2 + 3 << endl;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">
+Welcome
+to C++
+Level: 1
+2 + 2 = 5
+</script>
+      <div class="explain">
+        <ul><li><b>Line 2</b>: the <code>;</code> is missing after <code>std</code>. Some compilers point to line 4, where they notice the problem.</li>
+        <li><b>Line 5</b>: the text <code>"Welcome</code> is never closed.</li>
+        <li><b>Line 6</b>: <code>cuot</code> doesn’t exist. It should be <code>cout</code>.</li>
+        <li><b>Line 7</b>: <code>&lt;&lt;</code> is missing between <code>1</code> and <code>endl</code>. Careful: the message may say that a <code>;</code> is missing. The compiler knows <b>where</b> it got lost, but not what you meant.</li></ul>
+        <p><b>The logic error:</b> line 8 prints <code>2 + 2 = 5</code>. The text says one thing and the calculation another. For the compiler, both are fine.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============================ 9. SUMMARY ============================ -->
+<section>
+<h2 id="summary" data-toc="Summary"><span class="num">9</span>Summary</h2>
+<div class="summary-grid">
+  <div><b>📋 Algorithm</b>Ordered steps: precise, unambiguous and finite.</div>
+  <div><b>🧭 Plan</b>Input → process → output. Write it in pseudocode or as a flowchart.</div>
+  <div><b>✏️ Desk check</b>Be the computer: follow the steps on paper. Test the limits.</div>
+  <div><b>⚙️ Compiler</b>Translates source code into an executable, or reports errors.</div>
+  <div><b>🏁 main</b>The program starts here and runs from top to bottom.</div>
+  <div><b>🖨 cout</b><code>cout &lt;&lt; "Hi" &lt;&lt; endl;</code> Text in quotes is copied; calculations without quotes are computed.</div>
+  <div><b>🐞 Compile error</b>Read the line number and fix the first error first. Is there a <code>;</code> missing?</div>
+  <div><b>🧠 Logic error</b>It compiles, but the result is wrong. Check the output against what you expected.</div>
+</div>
+<div class="next-lesson">
+  <div><small>Next lesson</small><b>1 · Variables and data types</b><br><small>How a program remembers names, prices and grades.</small></div>
+  <a class="soon" href="01-variables.html">Start →</a>
+</div>
+</section>
+
+</article>
+</div>
+
+<footer class="foot">C++ from Scratch · Structured programming · Your progress is saved only in this browser.</footer>
+</body>
+</html>

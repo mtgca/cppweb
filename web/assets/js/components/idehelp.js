@@ -7,12 +7,13 @@
    students type the program themselves in their IDE.
 
    Markup (static content; this module only adds the behavior):
-     <script type="application/json" class="ide-tests">[{"stdin":"…","out":"…"}]</script>  (write cards)
+     <script type="application/json" class="ide-tests">[{"stdin":"…","out":"…"}]</script>  (write cards that read input)
      <div class="ide-help">
        <div class="hint">…</div> …
        <div class="answer" [data-expect="compile-error"]>
          <script type="text/x-c++">complete program</script>
          <script type="text/plain" class="expected">exact output</script>   (reading cards)
+         <script type="text/x-c++" class="fixed">repaired program</script>  (compile-error cards, optional; for the tests)
          <div class="explain">…</div>
        </div>
      </div> */
@@ -20,6 +21,12 @@ import { $, $$, esc, h, dedent } from "../core/dom.js";
 import { highlight } from "../core/highlight.js";
 
 const CHECKLIST = {
+  noInput: [   // write cards whose program reads nothing: there is a single expected output and no test cases
+    "I wrote my own version and compiled it.",
+    "I compared my output with the expected one, character by character.",
+    "I read the hints and tried again.",
+    "If my output was different, I followed my program line by line on paper to find where.",
+  ],
   write: [
     "I wrote my own version and compiled it.",
     "I tested it with the example input and the test cases.",
@@ -50,6 +57,7 @@ function initIdeHelp(el) {
   const answer = $(".answer", el);
   const code = answer && $('script[type="text/x-c++"]', answer);
   const expected = answer && $("script.expected", answer);
+  const broken = answer?.dataset.expect === "compile-error";
   const explain = answer && $(".explain", answer);
 
   const steps = hints.map((hint, i) => ({ label: `Hint ${i + 1}`, icon: "💡", panel: h(`<div class="ih-panel ih-hint" hidden><h5>Hint ${i + 1}</h5></div>`), content: hint }));
@@ -57,15 +65,16 @@ function initIdeHelp(el) {
   const solBody = h(`<div class="ih-panel sol-body" hidden>
       <div class="sol-head"><span>${reading ? "Answers" : "One possible solution"}</span></div>
       ${!reading && code ? `<pre class="code">${highlight(dedent(code.textContent).replace(/\n$/, ""))}</pre>` : ""}
-      ${reading && expected ? `<div class="ih-output"><h5>The program prints</h5><pre class="pd-out">${esc(dedent(expected.textContent).replace(/\n$/, ""))}</pre></div>` : ""}
+      ${reading && expected ? `<div class="ih-output"><h5>${broken ? "Once repaired, the program prints" : "The program prints"}</h5><pre class="pd-out">${esc(dedent(expected.textContent).replace(/\n$/, ""))}</pre></div>` : ""}
       ${explain ? `<div class="sol-explain">${explain.innerHTML}</div>` : ""}
-      <p class="sol-tip">${reading
-        ? "Got something different? Find the first line where your trace and the real program disagree: that’s the idea to review."
-        : "If your program passes every test case, it is correct, even if it looks different. Now close this and, tomorrow, write the program again from memory: that is how it sticks."}</p>
+      <p class="sol-tip">${broken
+        ? "Did you miss an error? Read that line again, symbol by symbol, and compare it with a line that is right."
+        : reading ? "Got something different? Find the first line where your trace and the real program disagree: that’s the idea to review."
+        : `If your program ${testsEl ? "passes every test case" : "prints exactly the expected output"} and your code follows the instructions, it is correct, even if it looks different. Now close this and, tomorrow, write the program again from memory: that is how it sticks.`}</p>
     </div>`);
   const gate = h(`<div class="ih-panel ih-gate" hidden>
       <p>🤔 <b>Before you look</b>, be honest with yourself:</p>
-      ${CHECKLIST[reading ? "reading" : "write"].map(t => `<label><input type="checkbox"> ${t}</label>`).join("")}
+      ${CHECKLIST[reading ? "reading" : testsEl ? "write" : "noInput"].map(t => `<label><input type="checkbox"> ${t}</label>`).join("")}
       <button class="btn-ghost ih-unlock" disabled>🔑 Show the ${solLabel}</button>
     </div>`);
   steps.push({ label: reading ? "Answers" : "Solution", icon: "🔑", panel: solBody, gate });

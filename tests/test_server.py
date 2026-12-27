@@ -37,7 +37,7 @@ class ServerTest(unittest.TestCase):
 
     # --- static files -------------------------------------------------------
     def test_pages(self):
-        for path in ("/", "/lessons/01-variables.html", "/playground/", "/assets/js/lesson.js", "/assets/css/course.css"):
+        for path in ("/", "/lessons/00-first-program.html", "/lessons/01-variables.html", "/playground/", "/assets/js/lesson.js", "/assets/css/course.css"):
             with self.subTest(path=path):
                 res, _ = self.request("GET", path)
                 self.assertEqual(res.status, 200)

@@ -57,6 +57,26 @@ try {
   check("home: syllabus lists 15 lessons", await evaluate(`document.querySelectorAll(".mod").length`) === 15);
   check("home: no JS errors", errors.length === 0, errors.join(" | "));
 
+  check("home: Start opens lesson 0", await evaluate(`document.querySelector(".cta").getAttribute("href") === "lessons/00-first-program.html" && document.querySelector("a.mod").getAttribute("href") === "lessons/00-first-program.html"`));
+
+  // Lesson 0
+  await evaluate(`document.querySelector(".cta").click()`); await sleep(1500);
+  check("home: the Start button leads to a working lesson", await evaluate(`document.body.dataset.lesson === "00-first-program" && !!document.querySelector(".toc li")`));
+  check("lesson 0: stepper without variables hides their panel", await evaluate(`!document.querySelector(".stepper .sp-vars").closest(".sp-section").checkVisibility() && document.querySelector(".stepper .sp-console").checkVisibility()`));
+  check("lesson 0: IDE cards without input have no test cases", await evaluate(`document.querySelectorAll(".ide-ex .ih-steps").length === 6 && !document.querySelector(".ih-tests")`));
+  const l0 = async (act, re) => { await evaluate(`document.querySelector('[data-activity="${act}"] .check').click()`);
+    return waitFor(`${re}.test(document.querySelector('[data-activity="${act}"] .rn-help').textContent)`, 90000); };
+  check("lesson 0: a missing semicolon is explained", await l0("ex-semicolon", "/Line 6:.*semicolon/"));
+  await evaluate(`(() => { const e = document.querySelector('[data-activity="ex-semicolon"]'), ta = e.querySelector("textarea"); ta.value = ta.value.replace('"Tuesday" << endl', '"Tuesday" << endl;'); ta.dispatchEvent(new Event("input")); e.querySelector(".check").click(); })()`);
+  check("lesson 0: repairing the semicolon passes the exercise", await waitFor(`document.querySelector('[data-activity="ex-semicolon"]').classList.contains("done") && document.querySelector('[data-activity="ex-semicolon"] .out').textContent.includes("Tuesday\\nWednesday")`, 60000),
+    await evaluate(`document.querySelector('[data-activity="ex-semicolon"] .rn-help').textContent`));
+  check("lesson 0: an unclosed quote is explained", await l0("ex-three-bugs", "/Line 5:.*never closed/"),
+    await evaluate(`document.querySelector('[data-activity="ex-three-bugs"] .rn-help').textContent`));
+  await evaluate(`(() => { const ta = document.querySelector('[data-activity="ex-three-bugs"] textarea'); ta.value = ta.value.replace("dollar <<", 'dollar" <<'); ta.dispatchEvent(new Event("input")); })()`);
+  check("lesson 0: a misspelled cout is explained", await l0("ex-three-bugs", "/Did you mean cout/"),
+    await evaluate(`document.querySelector('[data-activity="ex-three-bugs"] .rn-help').textContent`));
+  check("lesson 0: no JS errors", errors.length === 0, errors.join(" | "));
+
   // Lesson 1
   await open("/lessons/01-variables.html");
   const counts = JSON.parse(await evaluate(`JSON.stringify({

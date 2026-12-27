@@ -1,4 +1,5 @@
-/* Step-by-step visualizer (.stepper): code, variable boxes, RAM strip and console. */
+/* Step-by-step visualizer (.stepper): code, variable boxes, RAM strip and console.
+   "ram": false hides the RAM strip and "vars": false the variable boxes (programs without variables). */
 import { $, $$, esc, h, dedent } from "../core/dom.js";
 import { highlight } from "../core/highlight.js";
 import { Progress } from "../core/progress.js";
@@ -36,7 +37,7 @@ function initStepper(el) {
   el.appendChild(h(`<div class="sp-head"><span class="lbl">👣 ${esc(data.title || "Step by step")}<small>the arrow ➜ marks the line that just ran</small></span></div>`));
   const body = h(`<div class="sp-body"><div class="sp-code"></div><div class="sp-right">
       <div class="sp-section sp-msg"></div>
-      <div class="sp-section"><h5><span>Variables (boxes in memory)</span></h5><div class="sp-vars"></div></div>
+      <div class="sp-section" ${data.vars === false ? "hidden" : ""}><h5><span>Variables (boxes in memory)</span></h5><div class="sp-vars"></div></div>
       ${showRam ? `<div class="sp-section"><h5><span>RAM · each cell is 1 byte</span><span>address ↓</span></h5><div class="ram"></div></div>` : ""}
       <div class="sp-section"><h5><span>Screen (console)</span></h5><div class="sp-console"></div></div>
     </div></div>`);

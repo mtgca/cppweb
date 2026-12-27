@@ -12,15 +12,20 @@ const RULES = [
     const n = m[1] || m[2];
     if (["cout", "cin", "endl", "string"].includes(n))
       return `The compiler doesn't know <code>${n}</code>. Did you forget <code>#include &lt;iostream&gt;</code> (or <code>&lt;string&gt;</code>) or the line <code>using namespace std;</code>?`;
+    const letters = s => [...s.toLowerCase()].sort().join("");
     const sug = m.input.match(/did you mean ['‘](\w+)['’]|suggested alternative: ['‘](\w+)['’]/);
-    if (sug) return `You use the name <code>${n}</code>, but no variable has that name. Did you mean <code>${sug[1] || sug[2]}</code>? Remember that C++ is <b>case-sensitive</b>.`;
+    const hint = sug && (sug[1] || sug[2]);   // the compiler's own suggestion wins over ours
+    const words = ["cout", "cin", "endl", "main", "return"];
+    const known = hint ? words.find(k => k === hint) : words.find(k => letters(k) === letters(n)) || (/^end[1i]$/i.test(n) ? "endl" : null);
+    if (known) return `The compiler doesn't know <code>${n}</code>. Did you mean <code>${known}</code>? Check the spelling, and remember that C++ is <b>case-sensitive</b>.`;
+    if (hint) return `You use the name <code>${n}</code>, but no variable has that name. Did you mean <code>${hint}</code>? Remember that C++ is <b>case-sensitive</b>.`;
     return `You use the name <code>${n}</code>, but the compiler doesn't know what it is. Did you <b>declare</b> the variable before using it? Is it spelled correctly? Remember that <code>Age</code> and <code>age</code> are <b>different</b> names.`;
   }],
   [new RegExp(`redefinition of ${q}(\\w+)${q}|redeclaration of ${q}.*?(\\w+)${q}|conflicting declaration .*?(\\w+)${q}`), m => {
     const n = m[1] || m[2] || m[3];
     return `A variable named <code>${n}</code> already exists. A variable is declared (with its type) <b>only once</b>. To change its value, write just <code>${n} = ...;</code>, without the type in front.`;
   }],
-  [/missing terminating (['"]|‘"’|‘'’)? ?character/, () =>
+  [/missing terminating .{1,3} ?character/, () =>
     `Some text has quotes that were never closed. Text starts and ends with quotes: <code>"Hello"</code>.`],
   [new RegExp(`expected ${q}\\}${q}|expected ${q}\\}${q} at end of input`), () =>
     `A closing <b>brace</b> <code>}</code> is missing. Every <code>{</code> needs its <code>}</code>.`],
@@ -59,7 +64,9 @@ const RULES = [
 function parseDiagnostics(text) {
   const out = [], re = /^main\.cpp:(\d+):(\d+):\s+(fatal error|error|warning):\s+(.*)$/gm;
   let m;
-  while ((m = re.exec(text || ""))) out.push({ line: +m[1], col: +m[2], kind: m[3].includes("error") ? "error" : "warning", msg: m[4] });
+  while ((m = re.exec(text || ""))) out.push({ line: +m[1], col: +m[2], msg: m[4],
+    // clang only warns about an unclosed quote and then reports a vague error; the quote is the real cause
+    kind: m[3].includes("error") || /^missing terminating/.test(m[4]) ? "error" : "warning" });
   return out;
 }
 function friendly(d) {

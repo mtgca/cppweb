@@ -46,7 +46,7 @@ Options: `--port 9000`, `--no-browser`. Requirements: Python 3.9+ (no extra pack
 - **Under the hood:** 12. Classic arrays · 13. Introduction to pointers · 14. Introduction to dynamic memory
 
 Mostly structured programming, with short introductions to classes and dynamic memory that a second course
-develops further. Lesson 1 is available. See [course/coverage.md](course/coverage.md) for the full topic map.
+develops further. Lessons 0 and 1 are available. See [course/coverage.md](course/coverage.md) for the full topic map.
 
 ### Learning features
 

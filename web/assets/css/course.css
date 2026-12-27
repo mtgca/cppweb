@@ -413,6 +413,8 @@ table.nice tr:last-child td { border-bottom: 0; }
 .next-lesson { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 40px; padding: 20px 24px; border-radius: 16px; background: linear-gradient(135deg, #1b2130, #2b3555); color: #fff; max-width: 780px; }
 .next-lesson small { opacity: .7; display: block; }
 .next-lesson b { font-size: 19px; }
+.next-lesson a.soon { color: #fff; text-decoration: none; font-weight: 700; }
+.next-lesson a.soon:hover { background: rgba(255, 255, 255, .28); }
 .next-lesson .soon { font-size: 13px; background: rgba(255, 255, 255, .14); padding: 4px 12px; border-radius: 99px; white-space: nowrap; }
 
 /* Server banner */
