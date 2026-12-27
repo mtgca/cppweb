@@ -119,8 +119,9 @@ Slides are built **automatically** from the direct children of each `<section>`,
   - its **intro**: the heading and the short `<p>` (≤ 300 characters) right before it, or the callout right before
     a `.runnable` (e.g. a 🐞 mistake followed by the cell that shows it);
   - its **follow-up**: the short `<p>`s right after it that **don't end in ":"** and the callouts right after it,
-    except `.callout.bug` (a new mistake = a new topic). Follow-up callouts start **veiled** (icon and title only);
-    a click or → reveals them one by one before moving on, so the class can guess first;
+    except `.callout.bug` (a new mistake = a new topic). They are visible from the start: they are short, and
+    a reveal step would cost students an extra click (step-by-step reveals belong to the exercise answers and
+    the IDE help ladder, not to notes);
 - the rest of the text is packed into as few slides as fit on the screen.
 
 So keep each section's blocks as its direct children. A paragraph that introduces the next block ends with ":"

@@ -4,8 +4,7 @@
    - every interactive block (exercise, quiz, stepper, code cell, IDE card…) gets a slide of its own, with
      · its intro: the heading and the short paragraph right before it (or the callout, before a code cell);
      · its follow-up: the short paragraphs that comment on it (those not ending in ":", which introduce what comes
-       next) and the callouts right after it (except 🐞 .callout.bug, which starts a new topic). Those follow-up
-       callouts start veiled (title only) and are revealed with a click or with →, so the class can guess first;
+       next) and the callouts right after it (except 🐞 .callout.bug, which starts a new topic);
    - the remaining text is packed into as few slides as fit on the screen.
    Blocks are only hidden with CSS (never moved), so components and progress keep working.
    Read mode (the normal scrolling page) is the default; the mode and position are remembered per lesson. */
@@ -37,12 +36,11 @@ function collectGroups(article) {
   const groups = [];
   const addRun = (els, section) => {
     let cur = [], solid = null;   // solid: the interactive group still collecting its follow-up
-    const flush = () => { if (cur.length) groups.push({ items: cur, solid: false, section, notes: [] }); cur = []; };
+    const flush = () => { if (cur.length) groups.push({ items: cur, solid: false, section }); cur = []; };
     for (const el of els) {
       if (skip(el)) continue;
       if (solid && isFollowUp(el)) {
         solid.items.push(el);
-        if (el.matches(NOTE)) solid.notes.push(el);
         continue;
       }
       solid = null;
@@ -51,7 +49,7 @@ function collectGroups(article) {
         if (cur.length && isLead(cur.at(-1), el)) intro.unshift(cur.pop());
         while (cur.length && isHeading(cur.at(-1))) intro.unshift(cur.pop());
         flush();
-        solid = { items: [...intro, el], solid: true, section, notes: [] };
+        solid = { items: [...intro, el], solid: true, section };
         groups.push(solid);
       } else {
         if (isHeading(el)) flush();
@@ -72,8 +70,8 @@ function collectGroups(article) {
 /** Packs each non-solid group into slides no taller than `budget` (pixels on screen). */
 function packSlides(groups, budget) {
   const slides = [];
-  for (const { items, solid, section, notes } of groups) {
-    if (solid) { slides.push({ blocks: items, section, notes }); continue; }
+  for (const { items, solid, section } of groups) {
+    if (solid) { slides.push({ blocks: items, section }); continue; }
     const r = items.map(el => el.getBoundingClientRect());
     const n = items.length;
     for (let s = 0; s < n;) {
@@ -81,7 +79,7 @@ function packSlides(groups, budget) {
       while (e < n && r[e].bottom - r[s].top <= budget) e++;
       while (e < n && e - 1 > s && isHeading(items[e - 1])) e--;   // a heading never ends a slide…
       if (e < n && e - 1 === s && isHeading(items[s])) e++;        // …nor stays alone on it
-      slides.push({ blocks: items.slice(s, e), section, notes: [] });
+      slides.push({ blocks: items.slice(s, e), section });
       s = e;
     }
   }
@@ -121,7 +119,6 @@ function initPresent() {
   const groups = collectGroups(article);
   const blocks = groups.flatMap(g => g.items);
   let on = false, slides = [], idx = 0;
-  const unveiled = new Set();   // follow-up callouts already revealed on the current slide
 
   /* ---- Zoom: fits the projector by default; A−/A+ override it (saved for every lesson). ---- */
   const autoZoom = () => Math.min(1.7, Math.max(1, Math.min(innerWidth / 1150, (innerHeight - 118) / 760)));
@@ -163,14 +160,10 @@ function initPresent() {
     $(".pv-next", bar).disabled = idx === slides.length - 1;
   }
 
-  /** how: "start" = follow-up callouts veiled, "end" = all revealed (coming back), "same" = keep them as they were. */
-  function show(i, how = "start") {
+  /** keepScroll: stay where the slide was scrolled to (after a resize or zoom). */
+  function show(i, keepScroll = false) {
     idx = Math.max(0, Math.min(slides.length - 1, i));
     const cur = slides[idx];
-    if (how === "start") unveiled.clear();
-    if (how === "end") cur.notes.forEach(n => unveiled.add(n));
-    $$(".pv-veil", article).forEach(n => n.classList.remove("pv-veil"));
-    cur.notes.forEach(n => n.classList.toggle("pv-veil", !unveiled.has(n)));
     $$(".pv", article).forEach(e => e.classList.remove("pv", "pv-first"));
     cur.blocks.forEach(b => b.classList.add("pv"));
     cur.blocks[0].classList.add("pv-first");
@@ -178,7 +171,7 @@ function initPresent() {
     body.classList.toggle("pv-cover", cur.blocks[0].matches(".hero"));
     crumb.hidden = !cur.section || cur.blocks[0].tagName === "H2";
     crumb.textContent = sectionTitle(cur.section);
-    if (how !== "same") stage.scrollTop = 0;
+    if (!keepScroll) stage.scrollTop = 0;
     const f = document.activeElement;
     if (f && f !== body && f.checkVisibility && !f.checkVisibility()) f.blur();
     save(STATE_KEY, { on: true, at: blocks.indexOf(cur.blocks[0]) });
@@ -198,7 +191,7 @@ function initPresent() {
     const first = slides[idx]?.blocks[0];
     on = false;
     body.classList.remove("present", "pv-cover");
-    $$(".pv, .pv-veil", article).forEach(e => e.classList.remove("pv", "pv-first", "pv-veil"));
+    $$(".pv", article).forEach(e => e.classList.remove("pv", "pv-first"));
     crumb.hidden = true;
     toggle.textContent = "📽 Present";
     toggle.title = "Show the lesson as slides, for projecting in class";
@@ -209,23 +202,13 @@ function initPresent() {
   /** The block at the top of the screen in read mode. */
   const blockInView = () => blocks.find(b => b.getBoundingClientRect().bottom > 90) || blocks[0];
 
-  function reveal(note) {
-    unveiled.add(note);
-    note.classList.remove("pv-veil");
-    note.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }
-  /** Next: first reveals the slide's veiled callouts one by one, then moves on. */
-  function next() {
-    const veiled = slides[idx].notes.find(n => n.classList.contains("pv-veil"));
-    if (veiled) reveal(veiled); else if (idx < slides.length - 1) show(idx + 1);
-  }
-  const prev = () => { if (idx > 0) show(idx - 1, "end"); };
-  const rebuild = () => { const anchor = slides[idx].blocks[0]; build(); show(slideOf(anchor), "same"); };
+  const next = () => show(idx + 1);
+  const prev = () => show(idx - 1);
+  const rebuild = () => { const anchor = slides[idx].blocks[0]; build(); show(slideOf(anchor), true); };
 
   toggle.onclick = () => (on ? exit() : enter(blockInView()));
   $(".pv-prev", bar).onclick = prev;
   $(".pv-next", bar).onclick = next;
-  article.addEventListener("click", e => { const n = on && e.target.closest(".pv-veil"); if (n) reveal(n); });
   sel.onchange = () => show(+sel.value);
   dots.onclick = e => { const d = e.target.closest("button[data-i]"); if (d) show(+d.dataset.i); };
   const rezoom = d => {

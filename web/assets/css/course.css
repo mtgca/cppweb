@@ -547,14 +547,3 @@ body.present .pv-bar {
 .pv-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pv-spacer { flex: 1; }
 @media (max-width: 760px) { .pv-dots, .pv-count, .pv-btn span, .pv-zoom { display: none; } }
-/* A follow-up callout waits veiled (icon and title only) until a click or → reveals it */
-body.present .callout.pv-veil { position: relative; cursor: pointer; border-style: dashed; border-color: var(--line-2); background: #f6f4ef; }
-body.present .callout.pv-veil > div:last-child { visibility: hidden; }
-body.present .callout.pv-veil > div:last-child > strong.t { visibility: visible; }
-body.present .callout.pv-veil .ico { filter: grayscale(.6); opacity: .8; }
-body.present .callout.pv-veil::after {
-  content: "Click or press → to reveal"; position: absolute; right: 14px; top: 14px;
-  font-size: 12.5px; font-weight: 600; color: var(--muted); background: #fff; border: 1px solid var(--line-2); border-radius: 99px; padding: 2px 10px;
-}
-body.present .callout.pv-veil:hover { border-color: var(--accent); }
-body.present .callout:not(.pv-veil) { transition: background .3s, border-color .3s; }

@@ -134,16 +134,11 @@ try {
     for (let i = 0; i < 80; i++) { document.querySelector(".pv-next").click(); if (document.querySelector('[data-activity="step-copy"]').checkVisibility()) break; }
     return document.querySelectorAll(".stepper, .exercise, .quiz, .runnable:not(.exercise .runnable)").length > 0 &&
       [...document.querySelectorAll("article .stepper, article .exercise, article .quiz")].filter(e => e.checkVisibility()).length === 1; })()`));
-  // A callout that comments on a code cell shares its slide, veiled until → reveals it
+  // A callout that comments on a code cell shares its slide, visible from the start
   const notice = `document.querySelector("#skeleton ~ .callout.idea")`;
   await evaluate(`(() => { const s = document.querySelector(".pv-sec"); s.selectedIndex = 1; s.dispatchEvent(new Event("change"));
     for (let i = 0; i < 5 && !document.querySelector('.runnable[data-id="hello"]').checkVisibility(); i++) document.querySelector(".pv-next").click(); })()`);
-  const at = await evaluate(slide);
-  check("present: a follow-up callout shares the code cell's slide, veiled", await evaluate(`${notice}.checkVisibility() && ${notice}.classList.contains("pv-veil")`));
-  await evaluate(`document.querySelector(".pv-next").click()`);
-  check("present: → reveals it before moving on", await evaluate(`!${notice}.classList.contains("pv-veil")`) && (await evaluate(slide)) === at);
-  await evaluate(`document.querySelector(".pv-next").click(); document.querySelector(".pv-prev").click()`);
-  check("present: coming back shows the slide fully revealed", (await evaluate(slide)) === at && await evaluate(`!${notice}.classList.contains("pv-veil")`));
+  check("present: a follow-up callout shares the code cell's slide", await evaluate(`${notice}.checkVisibility()`));
   await evaluate(`document.querySelector(".pv-toggle").click()`);
   check("present: read mode shows the whole page again", await evaluate(`!document.body.classList.contains("present") &&
     document.querySelectorAll("article > section").length === [...document.querySelectorAll("article > section")].filter(e => e.checkVisibility()).length`));
