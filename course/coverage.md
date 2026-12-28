@@ -61,7 +61,7 @@ The plan for the whole course: agree on it here first, then build it lesson by l
 
 | | Class (this course) | Exercise session (+EJ) |
 |---|---|---|
-| Time | 48 h: 3 h a week for 16 weeks | 16 sessions of 1 h 20 min, one a week, **after** that week's classes |
+| Time | 48 h: two sessions of 1 h 30 min a week, for 16 weeks | 16 sessions of 1 h 20 min, one a week, **after** that week's classes |
 | Who | Course instructor | Another instructor |
 | Purpose | Teach each idea, try it on the site and in the IDE, workshops, final project | Reinforcement and practice, **graded** |
 
@@ -69,6 +69,16 @@ The plan for the whole course: agree on it here first, then build it lesson by l
 
 **The IDE practice is flexible, in every lesson.** It is done in class if there is time; if not, it is homework. So each lesson's
 Minimum must be practiced on the site, inside its sections, and no lesson has to rush to reach the IDE.
+
+**Lessons don't match sessions.** A 2-hour lesson is split between two sessions of 90 minutes, so each lesson needs natural places to
+stop: a part ends with something achieved, and the next session opens with a 3 to 5 minute review. The class route in each lesson's card
+marks them. The first sessions:
+
+| Session | Content |
+|---|---|
+| 1 | Lesson 0, sections 1 to 6 (about 65 min); the rest for presenting the course and questions |
+| 2 | Lesson 0, section 7 (20 min) and P1 or questions (10 min); first hour of lesson 1 |
+| 3 | Second hour of lesson 1; start of lesson 2 |
 
 ### How the 48 class hours are used
 
@@ -170,7 +180,7 @@ Each card is the brief for building that lesson.
 - **Reuse:** drawing a square step by step; pass/fail algorithm.
 - **Later:** `using namespace std` is a fixed line for now.
 - **Class route (an estimate):** run and edit the greeting (5) → square, pass/fail plan and the limit 7 (20) → compiler, skeleton and
-  stepper (15) → three lines, *Countdown* and *With and without quotes* (25) → missing `;` and the wrong area (20): 85 min, and the
+  stepper (15) → three lines, *Countdown* and *With and without quotes* (25) → **stop here in session 1** → missing `;` and the wrong area (20): 85 min, and the
   Minimum is done on the site. With the time left: P1 in the IDE, or the water and change quizzes, "One mistake, many messages" and
   *Three mistakes*. Homework: whatever is left, starting with P1.
 
