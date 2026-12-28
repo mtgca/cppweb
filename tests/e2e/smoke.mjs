@@ -25,7 +25,7 @@ const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${debug
   "--no-first-run", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: "ignore" });
 
 async function connect() {
-  for (let i = 0; i < 50; i++) {
+  for (let i = 0; i < 150; i++) {   // up to 30 s: GitHub’s machines can be slow to start Chrome
     try {
       const page = (await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()).find(t => t.type === "page");
       if (page) return page.webSocketDebuggerUrl;
