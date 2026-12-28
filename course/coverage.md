@@ -61,7 +61,7 @@ The plan for the whole course: agree on it here first, then build it lesson by l
 
 | | Class (this course) | Exercise session (+EJ) |
 |---|---|---|
-| Time | 48 h: two sessions of 1 h 30 min a week, for 16 weeks | 16 sessions of 1 h 20 min, one a week, **after** that week's classes |
+| Time | Two sessions of 1 h 20 min a week for 16 weeks: about 42 h 40 min (the syllabus counts 48 h) | 16 sessions of 1 h 20 min, one a week, **after** that week's classes |
 | Who | Course instructor | Another instructor |
 | Purpose | Teach each idea, try it on the site and in the IDE, workshops, final project | Reinforcement and practice, **graded** |
 
@@ -70,15 +70,15 @@ The plan for the whole course: agree on it here first, then build it lesson by l
 **The IDE practice is flexible, in every lesson.** It is done in class if there is time; if not, it is homework. So each lesson's
 Minimum must be practiced on the site, inside its sections, and no lesson has to rush to reach the IDE.
 
-**Lessons don't match sessions.** A 2-hour lesson is split between two sessions of 90 minutes, so each lesson needs natural places to
+**Lessons don't match sessions.** A 2-hour lesson is split between two sessions of 80 minutes, so each lesson needs natural places to
 stop: a part ends with something achieved, and the next session opens with a 3 to 5 minute review. The class route in each lesson's card
 marks them. The first sessions:
 
 | Session | Content |
 |---|---|
 | 1 | Lesson 0, sections 1 to 6 (about 65 min); the rest for presenting the course and questions |
-| 2 | Lesson 0, section 7 (20 min) and P1 or questions (10 min); first hour of lesson 1 |
-| 3 | Second hour of lesson 1; start of lesson 2 |
+| 2 | Lesson 0, section 7 (20 min) and P1 or questions (10 min); first part of lesson 1 (50 min) |
+| 3 | Second part of lesson 1 (about 60 min); start of lesson 2 |
 
 ### How the 48 class hours are used
 
@@ -393,6 +393,8 @@ Each card is the brief for building that lesson.
 
 ## 8. Open questions
 
+- The plan in section 3 adds up to 48 h, but two sessions of 1 h 20 min a week give about 42 h 40 min. Where do the other 5 h 20 min come
+  from? Tests and defenses planned as 1.5 h don't fit in one session either.
 - Exercise sessions are graded: where does that grade go? The 100% above doesn't include it.
 - How is the 10% split between homework and workshops? How much of the project's grade is the defense, and is it individual?
 - How many groups are there? With more than 12, the defenses need more time.
