@@ -556,7 +556,7 @@ int main() {
     <tr><td><span class="ty bool">bool</span></td><td><b>True or false</b>: the answer to a yes-or-no question</td><td><code>true</code>, <code>false</code></td><td>1 byte</td></tr>
   </tbody>
 </table>
-<div class="callout idea"><div class="ico">📏</div><div><strong class="t">Sizes can change</strong><p>The size of a type depends on the <b>compiler</b> and the <b>hardware</b>. For example, on some small devices an <code>int</code> takes 2 bytes. Only <code>char</code> always takes exactly 1.</p><p>You may also see <code>float</code> in other people’s code. It holds decimals too, but it usually takes 4 bytes instead of 8, so it keeps fewer digits. In this course we always use <code>double</code>.</p></div></div>
+<div class="callout idea"><div class="ico">📏</div><div><strong class="t">Sizes can change</strong><p>The size of a type depends on the <b>compiler</b> and the <b>hardware</b>. C++ only promises a <b>minimum</b> for <code>int</code>: 2 bytes. That is what it takes on some small devices, but on most computers it takes 4. Only <code>char</code> always takes exactly 1.</p><p>You may also see <code>float</code> in other people’s code. It holds decimals too, but it usually takes 4 bytes instead of 8, so it keeps fewer digits. In this course we always use <code>double</code>.</p></div></div>
 
 <div class="quiz" data-activity="q-type">
   <div class="q-tag">🎯 Choose</div>
