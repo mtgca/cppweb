@@ -11,6 +11,11 @@ import { makeEditor } from "../core/editor.js";
    ------------------------------------------------------------------------- */
 const norm = s => (s || "").replace(/\r/g, "").split("\n").map(l => l.trimEnd()).join("\n").replace(/\n+$/, "");
 
+/** Why a run that printed the right thing still doesn't count. */
+const endedBadly = r => r.timeout ? "the program never finished."
+  : r.exit_code < 0 ? "the program crashed before it ended."
+  : `the program ended with code ${r.exit_code} instead of 0. Check the <code>return</code>.`;
+
 function initRunnable(el) {
   const original = dedent($('script[type="text/x-c++"]', el).textContent);
   const ex = el.closest(".exercise");
@@ -109,21 +114,23 @@ function initRunnable(el) {
       for (const t of tests) {
         const r = await runCode(ed.get(), t.stdin || "", { onStatus: status });
         if (r.stage === "compile") { show(r); return; }
-        const ok = !r.timeout && norm(r.stdout) === norm(t.out);
+        const same = norm(r.stdout) === norm(t.out), ok = r.ok && same;   // r.ok: it also ended without an error
         allOk = allOk && ok;
-        rows.push({ t, r, ok });
+        rows.push({ t, r, ok, same });
       }
       show(rows[0].r);
       if (stdin && tests[0].stdin !== undefined) stdin.value = tests[0].stdin;
-      const body = rows.map(({ t, r, ok }, i) => `<div class="test-row"><div>${ok ? "✅" : "❌"}</div><div>
+      const body = rows.map(({ t, r, ok, same }, i) => `<div class="test-row"><div>${ok ? "✅" : "❌"}</div><div>
           <b>Test ${i + 1}</b>${t.stdin ? ` — input: <code>${esc(t.stdin.trim()).replace(/\n/g, " ⏎ ")}</code>` : ""}
-          ${ok ? "" : `<div class="cols"><div>Expected:<pre>${esc(norm(t.out)) || " "}</pre></div><div>Your program printed:<pre>${esc(norm(r.stdout)) || "(nothing)"}</pre></div></div>`}
+          ${ok ? "" : same ? `<div>The output matches, but ${endedBadly(r)}</div>` : `<div class="cols"><div>Expected:<pre>${esc(norm(t.out)) || " "}</pre></div><div>Your program printed:<pre>${esc(norm(r.stdout)) || "(nothing)"}</pre></div></div>${r.ok ? "" : `<div>Also, ${endedBadly(r)}</div>`}`}
         </div></div>`).join("");
       if (allOk) {
         setHelp("good", "🎉", `<p><b>Excellent! Your program passed every test.</b></p><div class="tests">${body}</div>`);
         if (ex) { ex.classList.add("done"); Progress.done(ex.dataset.activity); confetti(btnCheck); }
       } else {
-        setHelp("err", "🔍", `<p><b>Almost.</b> Some tests don't match. Compare character by character: spaces, capital letters and line breaks all count.</p><div class="tests">${body}</div>`);
+        setHelp("err", "🔍", rows.every(x => x.same)
+          ? `<p><b>Almost.</b> The output is right, but the program doesn't end correctly.</p><div class="tests">${body}</div>`
+          : `<p><b>Almost.</b> Some tests don't match. Compare character by character: spaces, capital letters and line breaks all count.</p><div class="tests">${body}</div>`);
       }
     } catch (e) { if (e instanceof CompilerError) compilerFail(e); else throw e; }
     finally { busy(false); }

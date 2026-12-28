@@ -82,14 +82,14 @@ try {
   const counts = JSON.parse(await evaluate(`JSON.stringify({
     runnable: document.querySelectorAll(".runnable .rn-head").length, stepper: document.querySelectorAll(".stepper .sp-body").length,
     quiz: document.querySelectorAll(".quiz .fb").length, namer: document.querySelectorAll(".nm .b").length,
-    typex: document.querySelectorAll(".typex .tx-byte").length, boxlab: document.querySelectorAll(".boxlab .token").length,
+    boxlab: document.querySelectorAll(".boxlab .token").length,
     toc: document.querySelectorAll(".toc li").length, banner: document.querySelector(".server-banner").classList.contains("show"),
     exercises: document.querySelectorAll(".exercise").length, labelled: document.querySelectorAll(".exercise > .ex-tag").length,
     predict: document.querySelectorAll(".exercise.predict .pd-answer").length,
     solutions: document.querySelectorAll(".solution .sol-show").length,
     codeExercises: document.querySelectorAll(".exercise:not(.predict)").length })`));
   check("lesson: every component rendered", counts.runnable > 0 && counts.stepper === 3 && counts.quiz === 4 &&
-    counts.namer === 10 && counts.typex > 0 && counts.boxlab > 0 && counts.toc > 0, JSON.stringify(counts));
+    counts.namer === 6 && counts.boxlab > 0 && counts.toc > 0, JSON.stringify(counts));
   check("lesson: every exercise is numbered", counts.exercises > 0 && counts.labelled === counts.exercises, JSON.stringify(counts));
   check("lesson: every write-code exercise has a solution", counts.solutions === counts.codeExercises, JSON.stringify(counts));
   check("lesson: read-the-code exercises rendered", counts.predict > 0, JSON.stringify(counts));
@@ -128,20 +128,37 @@ try {
   await evaluate(`${btns}[1].click(); ${btns}[2].click()`);
   check("ide: the solution asks for the checklist first", await evaluate(`!${card}.querySelector(".ih-gate").hidden && ${card}.querySelector(".ih-unlock").disabled && ${card}.querySelector(".sol-body").hidden`));
   await evaluate(`(() => { const bs = ${card}.querySelectorAll(".ih-gate input"); bs.forEach(b => { b.checked = true; b.dispatchEvent(new Event("change")); }); ${card}.querySelector(".ih-unlock").click(); })()`);
-  check("ide: the checklist reveals the solution (no Copy button)", await evaluate(`!${card}.querySelector(".sol-body").hidden && /TAX_RATE/.test(${card}.querySelector(".sol-body pre").textContent) && !${card}.querySelector(".sol-copy")`));
+  check("ide: the checklist reveals the solution (no Copy button)", await evaluate(`!${card}.querySelector(".sol-body").hidden && /TAX_RATE = 0.15/.test(${card}.querySelector(".sol-body pre").textContent) && !${card}.querySelector(".sol-copy")`));
   await evaluate(`${btns}[2].click()`);
   check("ide: the solution can be hidden again", await evaluate(`${card}.querySelector(".sol-body").hidden && /Solution/.test(${btns}[2].textContent)`));
 
   check("lesson: file banner hidden (page served over http)", !counts.banner);
-  await evaluate(`document.querySelector('.runnable[data-id="hello"] .run').click()`);
-  check("lesson: a cell compiles and runs in the browser", await waitFor(`document.querySelector('.runnable[data-id="hello"] .out').textContent.includes("2 + 3 = 5")`, 90000),
-    await evaluate(`document.querySelector('.runnable[data-id="hello"]').textContent.slice(-300)`));
-  await evaluate(`(() => { const c = document.querySelector('.runnable[data-id="hello"]'); const ta = c.querySelector("textarea");
+  await evaluate(`document.querySelector('.runnable[data-id="land"] .run').click()`);
+  check("lesson: a cell compiles and runs in the browser", await waitFor(`document.querySelector('.runnable[data-id="land"] .out').textContent.includes("Perimeter: 70")`, 90000),
+    await evaluate(`document.querySelector('.runnable[data-id="land"]').textContent.slice(-300)`));
+  await evaluate(`(() => { const c = document.querySelector('.runnable[data-id="land"]'); const ta = c.querySelector("textarea");
     ta.value = "#include <iostream>\\nint main() { int n = 0; while (true) n++; }"; ta.dispatchEvent(new Event("input")); c.querySelector(".run").click(); })()`);
-  check("lesson: an endless loop is stopped", await waitFor(`/timed out/.test(document.querySelector('.runnable[data-id="hello"] .st').textContent)`, 20000),
-    await evaluate(`document.querySelector('.runnable[data-id="hello"] .st').textContent`));
-  await evaluate(`document.querySelector('[data-activity="ex-bugs"] .check').click()`);
-  check("lesson: compile errors are explained", await waitFor(`/semicolon/.test(document.querySelector('[data-activity="ex-bugs"] .rn-help').textContent)`, 30000));
+  check("lesson: an endless loop is stopped", await waitFor(`/timed out/.test(document.querySelector('.runnable[data-id="land"] .st').textContent)`, 20000),
+    await evaluate(`document.querySelector('.runnable[data-id="land"] .st').textContent`));
+  // The right output isn't enough: the program must also end without an error
+  await evaluate(`(() => { const e = document.querySelector('[data-activity="ex-square"]'), ta = e.querySelector("textarea");
+    ta.value = '#include <iostream>\\n#include <cstdlib>\\nusing namespace std;\\nint main() { cout << "Area: 36" << endl << "Perimeter: 24" << endl; abort(); }';
+    ta.dispatchEvent(new Event("input")); e.querySelector(".check").click(); })()`);
+  check("lesson: a program that crashes doesn't pass, even with the right output", await waitFor(`/The output is right, but/.test(document.querySelector('[data-activity="ex-square"] .rn-help').textContent)`, 60000) &&
+    await evaluate(`!document.querySelector('[data-activity="ex-square"]').classList.contains("done")`),
+    await evaluate(`document.querySelector('[data-activity="ex-square"] .rn-help').textContent`));
+  // A crash that only happens in a later test must be reported too (the console shows the first test)
+  await evaluate(`(() => { const e = document.querySelector('[data-activity="ex-rect"]'), ta = e.querySelector("textarea");
+    ta.value = '#include <iostream>\\n#include <cstdlib>\\nusing namespace std;\\nint main() { int b, h; cin >> b >> h; if (b == 10) abort(); cout << "Area: " << b * h << endl << "Perimeter: " << 2 * b + 2 * h << endl; }';
+    ta.dispatchEvent(new Event("input")); e.querySelector(".check").click(); })()`);
+  check("lesson: a crash in a later test is reported", await waitFor(`/Also, the program crashed/.test(document.querySelector('[data-activity="ex-rect"] .rn-help').textContent)`, 60000),
+    await evaluate(`document.querySelector('[data-activity="ex-rect"] .rn-help').textContent`));
+  const box = JSON.parse(await evaluate(`(() => { const e = document.querySelector(".boxlab"), b = [...e.querySelectorAll(".presets button")].find(x => x.textContent === "age * 2");
+    for (let i = 0; i < 40; i++) b.click();
+    return JSON.stringify({ say: e.querySelector(".say").textContent, last: Number([...e.querySelectorAll(".token")].at(-1).textContent) }); })()`));
+  check("lesson: the box rejects a number too big for an int", /doesn't fit/.test(box.say) && box.last > 0 && box.last <= 2147483647, JSON.stringify(box));
+  await evaluate(`document.querySelector('[data-activity="ex-fix"] .check').click()`);
+  check("lesson: compile errors are explained", await waitFor(`/semicolon/.test(document.querySelector('[data-activity="ex-fix"] .rn-help').textContent)`, 30000));
   await evaluate(`(() => { const st = document.querySelector(".stepper"); for (let i = 0; i < 10; i++) st.querySelector(".next").click(); })()`);
   check("lesson: stepper reaches the end", await evaluate(`document.querySelector(".stepper .sp-console").textContent.includes("b = 5")`));
   check("lesson: no JS errors", errors.length === 0, errors.join(" | "));
@@ -164,14 +181,34 @@ try {
     return document.querySelectorAll(".stepper, .exercise, .quiz, .runnable:not(.exercise .runnable)").length > 0 &&
       [...document.querySelectorAll("article .stepper, article .exercise, article .quiz")].filter(e => e.checkVisibility()).length === 1; })()`));
   // A callout that comments on a code cell shares its slide, visible from the start
-  const notice = `document.querySelector("#skeleton ~ .callout.idea")`;
-  await evaluate(`(() => { const s = document.querySelector(".pv-sec"); s.selectedIndex = 1; s.dispatchEvent(new Event("change"));
-    for (let i = 0; i < 5 && !document.querySelector('.runnable[data-id="hello"]').checkVisibility(); i++) document.querySelector(".pv-next").click(); })()`);
+  const notice = `document.querySelector("#constants ~ .callout.key")`;
+  await evaluate(`(() => { const s = document.querySelector(".pv-sec"); s.selectedIndex = 9; s.dispatchEvent(new Event("change"));
+    for (let i = 0; i < 5 && !document.querySelector('.runnable[data-id="const"]').checkVisibility(); i++) document.querySelector(".pv-next").click(); })()`);
   check("present: a follow-up callout shares the code cell's slide", await evaluate(`${notice}.checkVisibility()`));
   await evaluate(`document.querySelector(".pv-toggle").click()`);
   check("present: read mode shows the whole page again", await evaluate(`!document.body.classList.contains("present") &&
     document.querySelectorAll("article > section").length === [...document.querySelectorAll("article > section")].filter(e => e.checkVisibility()).length`));
   check("present: no JS errors", errors.length === 0, errors.join(" | "));
+
+  // Home counts only the activities that still exist
+  const saved = `JSON.parse(localStorage.getItem("course.progress.01-variables"))`;
+  await evaluate(`(() => { const p = ${saved}; for (let i = 0; i < 40; i++) p.done["removed-" + i] = 1; localStorage.setItem("course.progress.01-variables", JSON.stringify(p)); })()`);
+  await open("/lessons/01-variables.html");
+  const now = JSON.parse(await evaluate(`JSON.stringify(${saved})`));
+  await open("/");
+  const state = await evaluate(`document.querySelector('a.mod[href*="01-variables"] .state').textContent`);
+  check("home: activities removed from a lesson don't count", now.count > 0 && now.count < now.total && state === `${now.count} of ${now.total} activities`, state + JSON.stringify(now));
+
+  // Phones: nothing sticks out sideways
+  await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
+  for (const path of ["/", "/lessons/00-first-program.html", "/lessons/01-variables.html"]) {
+    await open(path);
+    const w = await evaluate(`document.documentElement.scrollWidth`);
+    check(`phone: ${path} fits in 390 px`, w <= 390, `${w} px`);
+    const cut = await evaluate(`[...document.querySelectorAll(".rn-head")].filter(e => e.scrollWidth > e.clientWidth).length`);
+    check(`phone: ${path} shows every button of its code cells`, cut === 0, `${cut} cut off`);
+  }
+  await send("Emulation.clearDeviceMetricsOverride");
 
   // Playground
   await open("/playground/");

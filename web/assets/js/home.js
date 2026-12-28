@@ -6,7 +6,7 @@ import { canRunCode } from "./core/api.js";
 // To publish a lesson: create web/lessons/<id>.html and set `open: true` here.
 const MODULES = [
   { n: 0, id: "00-first-program", t: "Your first program", d: "What programming is, what a compiler does, and how to write, compile and run a program.", c: ["main", "cout", "#include", "compile"], open: true },
-  { n: 1, id: "01-variables", t: "Variables and data types", d: "How the computer stores data: memory, declaration, assignment and reading input with cin.", c: ["int", "double", "char", "bool", "const", "cin"], open: true },
+  { n: 1, id: "01-variables", t: "Variables and data types", d: "How the computer stores data: memory, declaration, assignment and reading input with cin.", c: ["int", "double", "char", "string", "bool", "const", "cin"], open: true },
   { n: 2, id: "02-operators", t: "Operators and expressions", d: "Arithmetic, integer division, remainder, precedence, type conversions and math functions.", c: ["+ - * /", "%", "static_cast", "sqrt"] },
   { n: 3, id: "03-text", t: "Text, input and output", d: "Joining and reading text, characters as numbers, and presenting results neatly.", c: ["string", "getline", "'\\n'", "setprecision"] },
   { n: 4, id: "04-decisions", t: "Decisions", d: "Making the program choose which path to follow based on a condition.", c: ["if", "else", "&& || !", "switch"] },
@@ -25,7 +25,9 @@ const road = document.getElementById("road");
 for (const m of MODULES) {
   let prog = null;
   try { prog = JSON.parse(localStorage.getItem("course.progress." + m.id)); } catch {}
-  const done = prog ? Object.keys(prog.done || {}).length : 0, total = prog && prog.total;
+  const total = prog && prog.total;
+  // `count` leaves out activities that no longer exist; progress saved before it existed only has `done`.
+  const done = prog ? Math.min(prog.count ?? Object.keys(prog.done || {}).length, total || Infinity) : 0;
   const el = document.createElement(m.open ? "a" : "div");
   el.className = "mod " + (m.open ? "open" : "soon");
   if (m.open) el.href = `lessons/${m.id}.html`;

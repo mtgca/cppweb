@@ -107,6 +107,7 @@ class LessonContentTest(unittest.TestCase):
         stdin = re.search(r'data-stdin="([^"]*)"', tag)
         r = wasm.compile_and_run(program, html.unescape(stdin.group(1)) if stdin else "")
         self.assertEqual(r["stage"], "run", r["compile_output"])
+        self.assertTrue(r["ok"], f"the program ended with exit code {r['exit_code']}")
         self.assertEqual(norm(r["stdout"]), norm(expected))
         self.assertIn('class="explain"', block, "every read-the-code exercise needs an explanation")
 
@@ -119,10 +120,12 @@ class LessonContentTest(unittest.TestCase):
         for t in tests:
             r = wasm.compile_and_run(solution, t.get("stdin", ""))
             self.assertEqual(r["stage"], "run", r["compile_output"])
+            self.assertTrue(r["ok"], f"the solution ended with exit code {r['exit_code']}")
             self.assertEqual(norm(r["stdout"]), norm(t["out"]), f"solution fails for input {t.get('stdin')!r}")
-        first = wasm.compile_and_run(starter, tests[0].get("stdin", ""))
-        if first["stage"] == "run":  # bug-hunt starters are allowed not to compile
-            self.assertNotEqual(norm(first["stdout"]), norm(tests[0]["out"]), "the starter already passes")
+        def passes(t):  # the same rule as the Check button; bug-hunt starters are allowed not to compile
+            r = wasm.compile_and_run(starter, t.get("stdin", ""))
+            return r["stage"] == "run" and r["ok"] and norm(r["stdout"]) == norm(t["out"])
+        self.assertFalse(all(passes(t) for t in tests), "the starter already passes")
 
     @unittest.skipUnless(wasm.AVAILABLE and native.COMPILER, "needs the in-browser toolchain and a native compiler")
     def test_cells_behave_like_native(self):

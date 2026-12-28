@@ -96,7 +96,9 @@ and test cases with the native compiler. Never publish an answer it hasn't verif
 - **Public repo**: never commit anything from `course/reference/`, or copy its images or exam questions into lessons.
 - Student progress and edited code live in `localStorage` (`course.progress.<lesson>`, `course.code.<lesson>.<id>`;
   present mode adds `course.present.<lesson>` and `course.present.zoom`).
-  Renaming a `data-lesson`, `data-activity` or `data-id` resets students' saved state.
+  Renaming a `data-lesson`, `data-activity` or `data-id` resets students' saved state. Removing an activity is safe: the lesson saves
+  how many of its *current* activities are done (`count`), and the home page shows that. If an exercise changes so much that
+  old saved code no longer fits, give it a new id.
 
 ## Writing a lesson
 
@@ -167,13 +169,13 @@ Activated by class; anything with `data-activity="unique-id"` counts toward prog
 | Markup | Notes |
 |---|---|
 | `<div class="runnable" data-id="x" data-title="…" [data-stdin="…"] [data-varies]><script type="text/x-c++">…</script></div>` | Editable, runnable cell. `data-stdin` shows an input panel; `data-varies` marks output that differs between compilers on purpose. |
-| `<div class="exercise" data-activity="ex-x">` + `<h3>`/`<p>` statement + `<script type="application/json" class="ex-tests">[{"stdin":"…","out":"…"}]</script>` + a `.runnable` (same id) + optional `<details class="hint">` + `<div class="solution"><script type="text/x-c++">full program</script><div class="explain">…</div></div>` | Write-code exercise. Output compared line by line, trailing whitespace ignored. The starter must compile (warnings are OK) and must not already pass. |
+| `<div class="exercise" data-activity="ex-x">` + `<h3>`/`<p>` statement + `<script type="application/json" class="ex-tests">[{"stdin":"…","out":"…"}]</script>` + a `.runnable` (same id) + optional `<details class="hint">` + `<div class="solution"><script type="text/x-c++">full program</script><div class="explain">…</div></div>` | Write-code exercise. Output compared line by line, trailing whitespace ignored; the program must also end without an error (exit code 0). The starter must compile (warnings are OK) and must not already pass. |
 | `<div class="exercise predict" data-activity="p-x" [data-stdin="…"]>` + statement + `<script type="text/x-c++">full program</script>` + `<script type="text/plain" class="expected">exact output</script>` + `<div class="explain">…</div>` | Read-the-code exercise: the student types the predicted output, checks it, reveals the answer, then can run the real program. |
 | `<div class="stepper" data-activity="…">` + `text/x-c++` script + `application/json` script `{title, steps:[…]}` | Step fields: `line` (1-based, the line that *just ran*), `new: [name, type, value\|null, isConst?]` (or a list of them), `set: {name: value}`, `out`, `in` (typed input), `msg` (HTML). `null` value = uninitialized garbage. Next to `title`, `"ram": false` and `"vars": false` hide the memory strip and the variable boxes. |
 | `<div class="quiz" data-activity="…">` with `.q`, `button.opt[data-ok]` / `button.opt[data-fb="why it's wrong"]`, `.explain` | Explain every wrong option. |
 | `.namer` with `.nm[data-valid="1\|0"][data-why]` | Valid/invalid identifier sorter. |
 | `.anatomy[data-parts='[[token, label, color, html], …]']` | Use typographic ’ inside the single-quoted attribute. |
-| `.boxlab[data-name][data-init][data-presets]`, `.typex[data-start]` | Assignment lab and type explorer from lesson 1. |
+| `.boxlab[data-name][data-init][data-presets]`, `.typex[data-start]` | Assignment lab (lesson 1) and type explorer (no lesson uses it now; planned for lessons 2 and 3). |
 | `pre.code` | Static highlighted code; escape `<` as `&lt;`. |
 | `.callout.key\|warn\|bug\|idea`, `.figure`, `table.nice`, `table.trace`, `span.ty.int\|double\|char\|bool\|string` | Content blocks. |
 | `.ide-intro`, `.ide-group`, `.ide-ex[.reading]` with `header > .pid + h3 + .level`, `.io` (`<div class="io"><div><b>Example input</b><pre>…</pre></div><div><b>Expected output</b><pre>…</pre></div></div>`), `.uses`, `ul.qs` | End-of-lesson IDE practice card (static markup, not counted as progress). |

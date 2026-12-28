@@ -45,20 +45,28 @@ function initBoxLab(el) {
   const renderHist = () => { histEl.textContent = `History of ${name}: ` + hist.join(" → "); };
   renderHist();
 
+  function reject(why) {
+    say.className = "say bad";
+    say.innerHTML = `❌ ${why} The box doesn't change.`;
+    crate.animate([{ transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "none" }], { duration: 300 });
+  }
+
   function exec() {
     const src = input.value;
     let r;
     try { r = evalExpr(src, { [name]: value }); }
-    catch (e) { say.className = "say bad"; say.innerHTML = "❌ " + e.message + " The box doesn't change."; crate.animate([{ transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "none" }], { duration: 300 }); return; }
+    catch (e) { reject(e.message); return; }
     const old = value;
-    let v = r.t === "double" ? Math.trunc(r.v) : r.v;
-    const wrapped = Number(BigInt.asIntN(32, BigInt(v)));
+    const v = r.t === "double" ? Math.trunc(r.v) : r.v;
+    if (v > 2147483647 || v < -2147483648) {   // overflow is undefined in C++, so there is no value to show
+      reject(`<b>${v}</b> doesn't fit in an <code>int</code> (the largest is 2147483647). In a real program the result would be <b>unpredictable</b>.`);
+      return;
+    }
     let note = "", cls = "say";
     if (r.usesVar) note += `First the right-hand side is computed using the <b>current</b> value of <code>${name}</code>: <code>${esc(src.replaceAll(name, old))}</code> = <b>${r.t === "double" ? r.v : v}</b>. Then the result is stored. `;
     if (r.t === "double" && r.v !== v) { note += `⚠️ <code>${name}</code> is an <code>int</code>: it can't hold decimals. The decimal part is <b>dropped</b> (not rounded): ${r.v} → <b>${v}</b>. `; cls = "say warn"; }
     if (r.ch && !r.op) note += `A <code>char</code> like <code>${esc(r.ch)}</code> is really a number (its ASCII code): <b>${v}</b> is stored. `;
     if (r.bool && !r.op) note += `<code>${esc(src.trim())}</code> is converted to a number: <code>true</code> is 1 and <code>false</code> is 0. `;
-    if (wrapped !== v) { note += `⚠️ ${v} doesn't fit in an <code>int</code> (max 2147483647)! It <b>overflows</b> and "wraps around": <b>${wrapped}</b> is stored. `; cls = "say warn"; v = wrapped; }
     value = v; hist.push(v); if (hist.length > 8) hist.splice(1, 1);
     say.className = cls;
     say.innerHTML = note + `The box now holds <b>${v}</b>; the previous value (<b>${old}</b>) is lost forever.`;

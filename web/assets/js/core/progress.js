@@ -15,15 +15,15 @@ const Progress = {
     if (!id) return;
     const p = this.load();
     if (!p.done[id]) p.done[id] = Date.now();
-    p.total = this.ids().length;
     localStorage.setItem(this.key, JSON.stringify(p));
-    this.render();
+    this.render();   // also saves the totals
   },
   render() {
     const ids = this.ids(), p = this.load();
     if (!ids.length) return;
     const n = ids.filter(id => p.done[id]).length;
-    p.total = ids.length;
+    // For the home page. `done` keeps the activities removed from the lesson; `count` leaves them out.
+    p.total = ids.length; p.count = n;
     localStorage.setItem(this.key, JSON.stringify(p));
     const bar = $(".topbar .progress .bar span"), lbl = $(".topbar .progress .lbl");
     if (bar) bar.style.width = 100 * n / ids.length + "%";

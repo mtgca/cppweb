@@ -37,7 +37,7 @@ const RULES = [
   }],
   [/variable '(\w+)' is uninitialized when used|['‘](\w+)['’] is used uninitialized|['‘](\w+)['’] may be used uninitialized/, m => {
     const n = m[1] || m[2] || m[3];
-    return `You use <code>${n}</code> before giving it a value. An uninitialized variable contains <b>garbage</b>: whatever was left in that memory. Give it an initial value: <code>int ${n} = 0;</code>`;
+    return `You use <code>${n}</code> before giving it a value. That is an error: the result is <b>unpredictable</b>, even if it looks right today. Give it a value on the line where you create it, for example <code>= 0</code> if it is a number.`;
   }],
   [/unused variable ['‘](\w+)['’]/, m =>
     `You declared <code>${m[1]}</code> but never use it. It's not an error, just a warning: did you forget to use it?`],

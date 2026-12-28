@@ -76,6 +76,11 @@ button { font: inherit; cursor: pointer; }
 .topbar .tool { font-size: 13px; color: var(--ink-2); text-decoration: none; border: 1px solid var(--line-2); border-radius: 8px; padding: 5px 10px; background: #fff; }
 .topbar .tool:hover { border-color: var(--accent); color: var(--accent); }
 @media (max-width: 720px) { .topbar .crumb, .topbar .progress .bar { display: none; } }
+@media (max-width: 560px) {   /* phones: only what fits. Presenting is for projectors, but its button stays while it is on */
+  .topbar { gap: 10px; padding: 0 14px; }
+  .topbar .brand .logo + span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* screen readers still say it */
+  body:not(.present) .topbar .pv-toggle, body.present .topbar .tool:not(.pv-toggle) { display: none; }
+}
 
 /* ---------- Lesson layout ---------- */
 .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
@@ -133,6 +138,7 @@ article li { margin: 4px 0; }
 
 .figure { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin: 24px 0; box-shadow: var(--shadow); }
 .figure .cap { font-size: 14px; color: var(--muted); margin-top: 12px; text-align: center; }
+@media (max-width: 560px) { .figure { padding: 16px 10px; } }
 .wide { max-width: 940px !important; }
 
 /* Static code block */
@@ -153,6 +159,7 @@ table.nice { width: 100%; border-collapse: separate; border-spacing: 0; margin: 
 table.nice th, table.nice td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
 table.nice th { background: #f5f3ee; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 table.nice tr:last-child td { border-bottom: 0; }
+@media (max-width: 720px) { table.nice { display: block; overflow-x: auto; } }   /* a wide table scrolls by itself */
 
 /* ==========================================================================
    Runnable code cell
@@ -169,6 +176,7 @@ table.nice tr:last-child td { border-bottom: 0; }
 .rn-btn.run:hover { background: #2a48c8; }
 .rn-btn.check { background: var(--ok); border-color: var(--ok); color: #fff; }
 .rn-btn:disabled { opacity: .55; cursor: wait; }
+@media (max-width: 560px) { .rn-head .dots { display: none; } .rn-head { gap: 6px; } .rn-btn, .rn-btn.run { padding: 5px 9px; } }
 
 .ed { display: flex; font-family: var(--mono); font-size: 15px; line-height: 1.6; color: var(--code-text); }
 .ed-gutter { padding: 12px 10px 12px 12px; text-align: right; color: #565c6b; user-select: none; white-space: pre; min-width: 3em; border-right: 1px solid #2a2d37; }

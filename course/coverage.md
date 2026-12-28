@@ -15,7 +15,7 @@ The plan for the whole course: agree on it here first, then build it lesson by l
 |---|---|---|---|---|---|
 | | **A. Think and compute** | | | | |
 | 0 | Your first program | A program is a precise list of steps | base | 2 | published |
-| 1 | Variables and data types | Memory keeps values that have a name and a type | S1 | 2 | published, to revise |
+| 1 | Variables and data types | Memory keeps values that have a name and a type | S1 | 2 | published |
 | 2 | Operators and expressions | The types decide the result | S1, S2 | 3 | planned |
 | 3 | Text, input and output | Programs talk to people | S1 | 2 | planned |
 | | **B. Control the flow** | | | | |
@@ -190,14 +190,17 @@ Each card is the brief for building that lesson.
 - **Core:** memory, declaration, initialization, assignment; `int`, `double`, `char`, `bool`, `string`; names; `const`;
   basic `cin`; uninitialized variables.
 - **Misconceptions:** `=` means equality; variables update themselves like formulas; `'A'` is the same as `"A"`.
-- **To revise:**
-  - Move to 2: "The average trap", "Celsius to Fahrenheit" and any other exercise that depends on how `/` works.
-  - Move to 3: "The next letter" and "To upper case".
-  - `bool isAdult = 20 >= 18` uses a comparison (4): use `true`/`false` here.
-  - "Garbage in memory": say that reading an uninitialized variable is an error with no predictable result, not just "an old value".
-  - Say that programs assume valid input until lesson 5. The text on `string` should point to lesson 3.
-  - Keep the ids of the activities that stay: they store students' progress.
-- **Later:** string operations (3), number limits (2).
+- **Later:** string operations and `char` as a number (3), `/`, conversions and number limits (2), comparisons (4), checking the input (5).
+  One conversion is stated here as a fact, because `quantity * price` needs it: if one number is a `double`, the result is a `double`.
+- **Class route (an estimate; 90 min essential):**
+  - *End of session 2 (41 of 50 min), only `int`:* why variables and the land program (5) → declaration, names and *A square* (13) → memory (3) →
+    assignment: the box, `x = x + 1` and *Trace the boxes* (12) → copying and *Does total update by itself?* (8) → **stop here**, at
+    "Halfway: what you can do now". With time left: *Spaces and quotes*, *A basket of fruit*.
+  - *Start of session 3 (49 of 60 min):* *Coins*, on paper (4) → types and *Student profile* (15) → `cin` and *An order* (17) → constants and
+    *Price with tax* (6) → a variable without a value and *Three mistakes* (7). With time left: "All the types in memory", *Area and
+    perimeter of a rectangle*, *Swap two variables* or P1 in the IDE. Short of time: *Price with tax* and *Three mistakes* go home.
+  - *The Minimum is done on the site:* *A square*, *Student profile* (declare, print), *Trace the boxes* (trace), *An order* (read).
+  - *Homework:* whatever is left, starting with P1 and P2.
 
 ### 2. Operators and expressions
 - **Needs:** 1. **Minimum:** predict the value and type of an expression with `/`, `%` and mixed types.
@@ -208,6 +211,10 @@ Each card is the brief for building that lesson.
 - **Optional:** other sizes (`long long`, `float`), `sizeof`.
 - **Misconceptions:** `1/2` is `0.5`; storing in a `double` fixes the division; `%` is a percentage.
 - **Reuse:** splitting a date `yyyymmdd` with `/` and `%`; the expression `3/2 + 3.7`.
+- **Ready-made, from the first version of lesson 1** (`git show 13ce8b6:web/lessons/01-variables.html`): *Integers or decimals?*
+  (`p-division`), *The average trap* (`ex-average`), *Celsius to Fahrenheit* (`ex-temp`), the `7 / 2` lines of the `intdouble` cell, the `sizeof` cell,
+  and the IDE cards *Road trip* (P5) and *Where did the decimals go?* (R3). The type explorer (`.typex`, still a component) fits the
+  limits of `int` and `double`, but it says that an overflow "wraps around": correct that first, because it is an error with no predictable result.
 - **Later:** relational and logical operators are taught in 4, where they are used.
 
 ### 3. Text, input and output
@@ -223,6 +230,9 @@ Each card is the brief for building that lesson.
 - **Optional:** `stoi`, `stod`, `to_string`; `setfill`, `left`, `right`.
 - **Misconceptions:** `cin >>` reads the whole line; `getline` "is skipped"; `'5'` is `5`; `setprecision` changes the variable.
 - **Reuse:** the snippets on `cout`, `cin` and conversions.
+- **Ready-made, from the first version of lesson 1** (`git show 13ce8b6:web/lessons/01-variables.html`): the `char` cell, the quiz on `'A' + 1`
+  (`q-char`), *The next letter* (`ex-char`), and the IDE cards *To upper case* (P4) and *Letters and numbers* (R2). The `char` tab of the
+  type explorer (`.typex`) shows the ASCII codes.
 
 ### 4. Decisions
 - **Needs:** 2, 3. **Minimum:** write an `if` / `else if` / `else` with correct limits and test each path.

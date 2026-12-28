@@ -27,8 +27,8 @@
   <div>
     <div class="kicker">Lesson 1 · Fundamentals</div>
     <h1>Variables and data types</h1>
-    <p class="lead">Every program works with data: ages, prices, grades, letters… In this lesson you’ll discover <b>where</b> the computer keeps them and <b>how</b> you ask it to remember them.</p>
-    <div class="meta"><span>⏱ 60–75 min</span><span>🧩 Interactive activities</span><span>▶ Code you can run</span></div>
+    <p class="lead">Every program works with data: ages, prices, grades, letters… In this lesson your programs learn to <b>remember</b> data, and to <b>ask</b> the user for it.</p>
+    <div class="meta"><span>⏱ Two parts, about 45 min each</span><span>🧩 Interactive activities</span><span>▶ Code you can run</span></div>
   </div>
   <svg viewBox="0 0 520 320" role="img" aria-label="Four variables drawn as colored boxes, each taking cells in memory">
     <defs>
@@ -107,120 +107,25 @@
   <ul>
     <li>Explain what a variable is and where it lives</li>
     <li>Declare, initialize and change variables</li>
-    <li>Choose between <code>int</code>, <code>double</code>, <code>char</code> and <code>bool</code></li>
+    <li>Choose between <code>int</code>, <code>double</code>, <code>char</code>, <code>string</code> and <code>bool</code></li>
     <li>Understand why <code>=</code> does not mean "equals"</li>
     <li>Read data from the keyboard with <code>cin</code></li>
-    <li>Recognize and fix the most common mistakes</li>
+    <li>Trace a program and fix the most common mistakes</li>
   </ul>
 </div>
-
-<div class="callout idea" style="max-width:780px"><div class="ico">🧭</div><div><strong class="t">How this lesson works</strong>
-<p>This page is for <b>understanding concepts</b>, not for building big programs. After each idea you’ll find short exercises:
-<b>✍️ Write code</b> (tiny programs, checked automatically) and <b>🔍 Read the code</b> (predict exactly what a program prints).
-Try each one <b>before</b> revealing the answer: a wrong attempt teaches you more than a solution you only read.
-At the end, <b>Practice in your IDE</b> has bigger problems to solve in a real development environment, with test cases, hints and a backup solution.</p></div></div>
-
-<!-- ============================ 0. SKELETON ============================ -->
-<section>
-<h2 id="skeleton" data-toc="Review: the skeleton"><span class="num">0</span>Review: the skeleton of a program</h2>
-<p>Every program in this course has the same structure. For now, think of it as a <b>template</b>: your code goes inside the braces of <code>main</code>.</p>
-<pre class="code">
-#include &lt;iostream&gt;      // brings in the tools to print and read (cout, cin)
-using namespace std;      // lets us write cout instead of std::cout
-
-int main() {              // the program STARTS here
-    cout &lt;&lt; "Hello" &lt;&lt; endl;  // your code goes here, line by line
-    return 0;             // the program ENDS here (0 = "all went well")
-}
-</pre>
-<p>Remember: <code>cout &lt;&lt;</code> shows something on the screen and <code>endl</code> moves to a new line. Try it: change the text and press <b>▶ Run</b>.</p>
-<div class="runnable" data-id="hello" data-title="Your first program">
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    cout << "Hello, I am a C++ program" << endl;
-    cout << "2 + 3 = " << 2 + 3 << endl;
-    return 0;
-}
-</script>
-</div>
-<div class="callout idea"><div class="ico">💡</div><div><strong class="t">Notice</strong><p>What’s inside quotes (<code>"2 + 3 = "</code>) is printed <b>as is</b>. What has no quotes (<code>2 + 3</code>) is <b>computed</b>. That’s why you see <code>2 + 3 = 5</code>.</p></div></div>
-
-<div class="exercise" data-activity="ex-print">
-  <h3>Two lines</h3>
-  <p>Make the program print <b>exactly</b> these two lines (capital letters, punctuation and spaces count):</p>
-  <pre class="code">
-Hello, C++!
-I'm learning to program.
-</pre>
-  <script type="application/json" class="ex-tests">[{"stdin": "", "out": "Hello, C++!\nI'm learning to program."}]</script>
-  <div class="runnable" data-id="ex-print" data-title="Your turn">
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    // Write your two cout lines here
-    return 0;
-}
-</script>
-  </div>
-  <details class="hint"><summary>💡 Hint</summary><p>Use one <code>cout</code> per line and finish each with <code>&lt;&lt; endl;</code></p></details>
-  <div class="solution">
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    cout << "Hello, C++!" << endl;
-    cout << "I'm learning to program." << endl;
-    return 0;
-}
-</script>
-
-  </div>
-</div>
-
-<div class="exercise predict" data-activity="p-endl">
-  <h3>Where do the lines break?</h3>
-  <p>Read this program <b>without running it</b>. Pay attention to where <code>endl</code> appears.</p>
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    cout << "A";
-    cout << "B" << endl;
-    cout << "C" << "D" << endl;
-    cout << "E" << endl;
-    return 0;
-}
-</script>
-<script type="text/plain" class="expected">
-AB
-CD
-E
-</script>
-  <div class="explain"><p><code>cout</code> keeps writing on the same line until it meets an <code>endl</code>. <code>"A"</code> has no <code>endl</code>, so <code>"B"</code> lands right after it. Several <code>&lt;&lt;</code> in one statement also stay on the same line.</p></div>
-</div>
-</section>
 
 <!-- ============================ 1. WHY ============================ -->
 <section>
 <h2 id="why" data-toc="Why variables?"><span class="num">1</span>Why do we need variables?</h2>
-<p>Imagine a program that computes the area of a 20 × 15 meter plot of land:</p>
+<p>In lesson 0 every number was written inside the <code>cout</code>. This program computes the area and the perimeter of a piece of land, 20 meters long and 15 wide:</p>
 <pre class="code">
 cout &lt;&lt; "Area: " &lt;&lt; 20 * 15 &lt;&lt; endl;
 cout &lt;&lt; "Perimeter: " &lt;&lt; 2 * 20 + 2 * 15 &lt;&lt; endl;
 </pre>
-<p>It works, but it has problems: the numbers are repeated, it’s not clear what each one means, and if the plot changes you have to find and change every one of them. And if we wanted the <b>user</b> to type the measurements… where would we keep them?</p>
-<p>We need the program to be able to <b>remember</b> data. That’s what <b>variables</b> are for.</p>
+<p>It works. But what does each number mean? And if the length changes, how many places do you have to correct? The program needs to <b>remember</b> each number, with a name. That’s what a <b>variable</b> does.</p>
 
-<div class="callout key"><div class="ico">🔑</div><div><strong class="t">Key idea</strong><p>A <b>variable</b> is a place in the computer’s memory, with a <b>name</b>, that holds a <b>value</b> of a specific <b>type</b>.</p></div></div>
-
-<p>The best way to picture it is as a <b>labeled box</b>:</p>
+<h3>A box with a label</h3>
+<p>A <b>variable</b> is a place in the computer’s memory, with a <b>name</b>, that holds a <b>value</b> of one <b>type</b>. Picture it as a box:</p>
 <div class="figure">
   <svg viewBox="0 0 640 230" width="100%" role="img" aria-label="A variable as a box: name, value, type and address">
     <rect x="235" y="66" width="70" height="40" rx="9" fill="#fff" stroke="#1b2130" stroke-width="2.5"/>
@@ -233,7 +138,7 @@ cout &lt;&lt; "Perimeter: " &lt;&lt; 2 * 20 + 2 * 15 &lt;&lt; endl;
     <text x="323" y="100" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="13" font-weight="700" fill="#fff" transform="rotate(8 323 95)">int</text>
     <text x="270" y="220" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="#6b7385">@1000</text>
     <g font-family="-apple-system,Segoe UI,sans-serif" font-size="15" fill="#1b2130">
-      <path d="M232 86 C170 70 150 50 120 46" stroke="#ea580c" stroke-width="2" fill="none"/>
+      <path d="M232 86 C190 80 184 50 148 49" stroke="#ea580c" stroke-width="2" fill="none"/>
       <circle cx="232" cy="86" r="4" fill="#ea580c"/>
       <text x="20" y="34" font-weight="700" fill="#ea580c">VALUE</text>
       <text x="20" y="54">what’s inside: 18</text>
@@ -254,7 +159,7 @@ cout &lt;&lt; "Perimeter: " &lt;&lt; 2 * 20 + 2 * 15 &lt;&lt; endl;
   </svg>
   <div class="cap">Every variable has four things: a name, a type, a value and an address.</div>
 </div>
-<p>With variables, the land program looks like this. Change the measurements and run it:</p>
+<p>Now each number has a name, and you change it in only one place. Change the length to 30 and run it again:</p>
 <div class="runnable" data-id="land" data-title="Land plot with variables">
 <script type="text/x-c++">
 #include <iostream>
@@ -270,7 +175,58 @@ int main() {
 }
 </script>
 </div>
-<p>Now each number has a name that explains what it is, and you only need to change it in one place.</p>
+</section>
+
+<!-- ============================ 2. DECLARE ============================ -->
+<section>
+<h2 id="declare" data-toc="Declaring a variable"><span class="num">2</span>Declaring a variable</h2>
+<p>To create a variable, you write a <b>declaration</b>. Click on each part:</p>
+<div class="figure">
+  <div class="anatomy" data-parts='[
+    ["int", "type", "#3b82f6", "<b>The type</b> says what kind of data the box holds. <code>int</code> (from <i>integer</i>) means whole numbers: 18, 0, -5."],
+    ["age", "name", "#db2777", "<b>The name</b> is the label on the box. You use it in the rest of the program."],
+    ["=", "store", "#7c3aed", "<b>The sign =</b> puts the value on the right in the box on the left. Here it gives the new box its <b>first</b> value. It does not mean “is equal to”!"],
+    ["18", "initial value", "#ea580c", "<b>The initial value.</b> Giving a value when you create the variable is called <b>initializing</b> it. Make it a habit."],
+    [";", "end", "#64748b", "<b>The semicolon</b> ends the statement, as always."]
+  ]'></div>
+</div>
+<p>Read it as: “create a box for a whole number, call it <code>age</code>, and put 18 in it”.</p>
+<p>To print the value, write the name <b>without quotes</b>. Run it. Then add a variable of your own and print it too:</p>
+<div class="runnable" data-id="declare" data-title="Declare your variables">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int age = 18;
+    int siblings = 2;
+
+    cout << "I am " << age << " years old" << endl;
+    cout << "and I have " << siblings << " siblings." << endl;
+    return 0;
+}
+</script>
+</div>
+<div class="callout warn"><div class="ico">⚠️</div><div><strong class="t">Declare only once</strong><p>The type goes only on the line that <b>creates</b> the variable. To change its value later, write just the name: <code>age = 19;</code>. A second <code>int age = 19;</code> doesn’t compile, because <code>age</code> already exists.</p></div></div>
+
+<h3>Choosing a name</h3>
+<p>In this course, names follow four rules:</p>
+<ul>
+  <li>Only letters, digits and the underscore <code>_</code>. No spaces, no accents, and no symbols such as <code>-</code> or <code>$</code>. (Some compilers accept accents and others don’t, so we never use them.)</li>
+  <li>It <b>cannot</b> start with a digit.</li>
+  <li>It <b>cannot</b> be a word that C++ reserves for itself, such as <code>int</code> or <code>return</code>.</li>
+  <li>Upper and lower case are different: <code>age</code> and <code>Age</code> are two variables.</li>
+</ul>
+<p>There is also a good habit: choose names that <b>explain</b> the data. <code>totalPrice</code> says much more than <code>tp</code>. In a name with several words, start each new word with a capital letter.</p>
+<p>Valid or invalid? Decide for each name:</p>
+<div class="namer" data-activity="namer">
+  <div class="nm" data-valid="0" data-why="It can't start with a digit. Use <code>secondPlace</code>.">2ndPlace</div>
+  <div class="nm" data-valid="1" data-why="Short and clear.">age</div>
+  <div class="nm" data-valid="0" data-why="Spaces aren't allowed: the compiler sees two names.">final grade</div>
+  <div class="nm" data-valid="1" data-why="Each new word starts with a capital letter: easy to read.">totalPrice</div>
+  <div class="nm" data-valid="0" data-why="The <code>-</code> is a subtraction: total minus price.">total-price</div>
+  <div class="nm" data-valid="1" data-why="Digits are fine, but not at the start.">grade2</div>
+</div>
 
 <div class="exercise" data-activity="ex-square">
   <h3>A square</h3>
@@ -308,103 +264,11 @@ int main() {
     return 0;
 }
 </script>
-    <div class="explain"><p>Try changing <code>side</code> to 10: both results update, because they are computed from the variable.</p></div>
+    <div class="explain"><p>Try changing <code>side</code> to 10: both results change, because the program computes them from the variable when it runs.</p></div>
   </div>
 </div>
-</section>
 
-<!-- ============================ 2. MEMORY ============================ -->
-<section>
-<h2 id="memory" data-toc="Memory"><span class="num">2</span>Where do variables live? Memory</h2>
-<p>While a program runs, its data is kept in <b>RAM</b> (memory). Picture it as a huge row of numbered cells, one after another:</p>
-<ul>
-  <li>Each cell holds <b>1 byte</b>, which is <b>8 bits</b> (8 zeros or ones).</li>
-  <li>Each cell has a unique number: its <b>address</b>. That’s how the computer knows where everything is.</li>
-  <li>A variable takes <b>one or more consecutive cells</b>, depending on its type.</li>
-</ul>
-<div class="figure wide">
-  <svg viewBox="0 0 680 210" width="100%" role="img" aria-label="Eight memory cells with their bits and the variables that use them">
-    <g font-family="ui-monospace,Menlo,monospace">
-      <g font-size="11" fill="#6b7385" text-anchor="middle">
-        <text x="60" y="26">1000</text><text x="140" y="26">1001</text><text x="220" y="26">1002</text><text x="300" y="26">1003</text>
-        <text x="380" y="26">1004</text><text x="460" y="26">1005</text><text x="540" y="26">1006</text><text x="620" y="26">1007</text>
-      </g>
-      <g stroke-width="2">
-        <rect x="20" y="34" width="320" height="46" rx="6" fill="#dbe8fe" stroke="#3b82f6"/>
-        <rect x="340" y="34" width="80" height="46" rx="6" fill="#fdecc8" stroke="#f59e0b"/>
-        <rect x="420" y="34" width="80" height="46" rx="6" fill="#c9f2e1" stroke="#10b981"/>
-        <rect x="500" y="34" width="160" height="46" rx="6" fill="#f3f2ee" stroke="#c9c5bb"/>
-      </g>
-      <g stroke="#ffffff" stroke-width="2"><path d="M100 36v42M180 36v42M260 36v42M580 36v42"/></g>
-      <g font-size="12.5" text-anchor="middle" fill="#1b2130">
-        <text x="60" y="62">00000000</text><text x="140" y="62">00000000</text><text x="220" y="62">00000000</text><text x="300" y="62">00010010</text>
-        <text x="380" y="62">01000110</text><text x="460" y="62">00000001</text><text x="540" y="62" fill="#9aa0aa">10110101</text><text x="620" y="62" fill="#9aa0aa">01101100</text>
-      </g>
-      <g fill="none" stroke-width="2"><path d="M24 92 q0 10 10 10 h116 q10 0 10 10 q0 -10 10 -10 h116 q10 0 10 -10" stroke="#3b82f6"/>
-        <path d="M344 92 q0 10 10 10 h22 q4 0 4 8 q0 -8 4 -8 h22 q10 0 10 -10" stroke="#f59e0b"/>
-        <path d="M424 92 q0 10 10 10 h22 q4 0 4 8 q0 -8 4 -8 h22 q10 0 10 -10" stroke="#10b981"/>
-      </g>
-      <g font-size="14" font-weight="700" text-anchor="middle">
-        <text x="180" y="134" fill="#2563eb">int age = 18</text>
-        <text x="380" y="134" fill="#b45309">char c = 'F'</text>
-        <text x="460" y="158" fill="#047857">bool ok = true</text>
-        <text x="580" y="110" fill="#9aa0aa" font-weight="500">free cells</text>
-        <text x="580" y="128" fill="#9aa0aa" font-weight="500">(with "garbage")</text>
-      </g>
-      <g font-family="-apple-system,Segoe UI,sans-serif" font-size="13" fill="#6b7385" text-anchor="middle">
-        <text x="180" y="154">4 cells (4 bytes = 32 bits)</text>
-        <text x="380" y="154">1 cell</text>
-        <text x="460" y="178">1 cell</text>
-      </g>
-    </g>
-  </svg>
-  <div class="cap">The number 18 in binary is <code>10010</code>: that’s why the last byte of <code>age</code> is <code>00010010</code>. The letter <code>'F'</code> is stored as its code, 70 (<code>01000110</code>).</div>
-</div>
-<div class="callout idea"><div class="ico">🏠</div><div><strong class="t">Analogy</strong><p>Memory is like a very long street: each house (byte) has a number (address). A variable is like a family that lives in one or several houses next to each other, and its name is the surname on the door.</p></div></div>
-<p>You never have to choose the addresses: when you declare a variable, the program finds free cells for you. But knowing they exist will help you a lot when we get to <b>pointers</b>, at the end of the course.</p>
-<p style="font-size:15px;color:var(--muted)">On a real computer, addresses are huge numbers written in hexadecimal, like <code>0x16fdff2ac</code>. In this course we use small numbers (1000, 1001…) so they’re easy to read.</p>
-</section>
-
-<!-- ============================ 3. DECLARE ============================ -->
-<section>
-<h2 id="declare" data-toc="Declaring a variable"><span class="num">3</span>Declaring a variable</h2>
-<p>To create a variable, we write a <b>declaration</b>. This is the most important line in the lesson:</p>
-<div class="figure">
-  <div class="anatomy" data-parts='[
-    ["int", "type", "#3b82f6", "<b>The type.</b> Says what kind of data the box will hold. <code>int</code> = whole number. The type decides how many bytes are reserved (an <code>int</code> takes 4) and which operations are allowed."],
-    ["age", "name", "#db2777", "<b>The name</b> (or identifier). It’s the label on the box: it’s how you’ll refer to it in the rest of the program."],
-    ["=", "assignment", "#7c3aed", "<b>The assignment operator.</b> It means <i>store what’s on the right in the box on the left</i>. It does not mean “is equal to”!"],
-    ["18", "initial value", "#ea580c", "<b>The initial value.</b> Giving a value at the moment you create the variable is called <b>initializing</b> it. It’s optional… but highly recommended."],
-    [";", "end", "#64748b", "<b>The semicolon</b> ends the statement, like the period at the end of a sentence. Forgetting it is the most common mistake of all."]
-  ]'></div>
-</div>
-<p>Read it out loud as: <i>“create a box of type integer, called <code>age</code>, and put 18 in it”</i>.</p>
-<h3>Other ways to declare</h3>
-<pre class="code">
-int age = 18;             // declare and initialize (recommended)
-int grade;                // declare WITHOUT an initial value: holds garbage
-grade = 9;                // ...and assign it a value later
-int x = 1, y = 2, z = 3;  // several variables of the same type on one line
-double price{2.5};        // initialization with braces (modern C++)
-</pre>
-<div class="callout warn"><div class="ico">⚠️</div><div><strong class="t">Declare only once</strong><p>You write the type <b>only when creating</b> the variable. After that, to change its value, you write just the name: <code>age = 19;</code>. If you write <code>int age = 19;</code> again, the compiler will complain that <code>age</code> already exists.</p></div></div>
-<p>Experiment: add a variable <code>double height</code> and print it. Then try writing <code>int age = 20;</code> on line 8 to see what the compiler says.</p>
-<div class="runnable" data-id="declare" data-title="Declare your variables">
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    int age = 18;
-    int siblings = 2;
-
-    cout << "I am " << age << " years old" << endl;
-    cout << "and I have " << siblings << " siblings." << endl;
-    return 0;
-}
-</script>
-</div>
-
+<h3>Extra practice</h3>
 <div class="exercise predict" data-activity="p-cout">
   <h3>Spaces and quotes</h3>
   <p>What exactly does this program print? Careful with spaces and quotes.</p>
@@ -466,27 +330,57 @@ int main() {
     return 0;
 }
 </script>
+    <div class="explain"><p><code>apples</code> and <code>oranges</code> must have their values <b>before</b> the line that adds them: the program runs from top to bottom.</p></div>
 
   </div>
+</div>
+</section>
+
+<!-- ============================ 3. MEMORY ============================ -->
+<section>
+<h2 id="memory" data-toc="Memory"><span class="num">3</span>Where do variables live?</h2>
+<p>While a program runs, its data is kept in the computer’s <b>memory</b> (RAM). Picture a very long row of small cells. Each cell holds 1 <b>byte</b>, a small amount of data, and has a number: its <b>address</b>. With this course’s compiler, an <code>int</code> takes 4 cells in a row.</p>
+<div class="figure wide">
+  <svg viewBox="0 0 700 148" width="100%" role="img" aria-label="A row of twelve memory cells: age takes cells 1000 to 1003, siblings takes 1004 to 1007, and the rest are free">
+    <g font-family="ui-monospace,Menlo,monospace">
+      <g font-size="13" fill="#6b7385" text-anchor="middle"><text x="48" y="24">1000</text><text x="103" y="24">1001</text><text x="158" y="24">1002</text><text x="213" y="24">1003</text><text x="268" y="24">1004</text><text x="323" y="24">1005</text><text x="378" y="24">1006</text><text x="433" y="24">1007</text><text x="488" y="24">1008</text><text x="543" y="24">1009</text><text x="598" y="24">1010</text><text x="653" y="24">1011</text></g>
+      <rect x="20" y="34" width="220" height="50" rx="6" fill="#dbe8fe" stroke="#3b82f6" stroke-width="2"/><rect x="240" y="34" width="220" height="50" rx="6" fill="#dbe8fe" stroke="#3b82f6" stroke-width="2"/><rect x="460" y="34" width="220" height="50" rx="6" fill="#f3f2ee" stroke="#c9c5bb" stroke-width="2"/>
+      <path d="M75 36v46M130 36v46M185 36v46M295 36v46M350 36v46M405 36v46M515 36v46M570 36v46M625 36v46" stroke="#fff" stroke-width="2"/>
+      <g font-size="24" font-weight="800" fill="#1b2130" text-anchor="middle"><text x="130" y="67">18</text><text x="350" y="67">2</text></g>
+      <g font-size="16" font-weight="700" fill="#2563eb" text-anchor="middle"><text x="130" y="114">int age = 18;</text><text x="350" y="114">int siblings = 2;</text></g>
+    </g>
+    <g font-family="-apple-system,Segoe UI,sans-serif" font-size="14" fill="#6b7385" text-anchor="middle"><text x="130" y="138">4 cells, starting at 1000</text><text x="350" y="138">4 cells, starting at 1004</text><text x="570" y="114">free cells</text></g>
+  </svg>
+  <div class="cap">You never choose the address: the computer finds the space. Real addresses are much bigger numbers; here we use small ones so they are easy to read.</div>
 </div>
 </section>
 
 <!-- ============================ 4. ASSIGNMENT ============================ -->
 <section>
 <h2 id="assignment" data-toc="Assignment: the ="><span class="num">4</span>Assignment: <code>=</code> does not mean “equals”</h2>
-<p>In math, <code>x = 5</code> states that <code>x</code> <b>is</b> 5. In C++, <code>x = 5</code> is a <b>command</b>: <i>“store 5 in the box <code>x</code>”</i>. A box holds <b>one value at a time</b>: when a new one goes in, the previous one is lost.</p>
-<p>Play with the box: type a value (or an expression) and run the line. Try <code>age + 1</code> several times in particular, then <code>3.7</code> and <code>"hello"</code>.</p>
+<p>In math, <code>x = 5</code> says that <code>x</code> <b>is</b> 5. In C++ it’s an <b>order</b>: “store 5 in the box <code>x</code>”. A box holds one value at a time, so the previous value is lost. Run <code>age + 1</code> several times:</p>
 <div class="figure">
-  <div class="boxlab" data-activity="boxlab" data-name="age" data-init="18" data-presets='["25", "age + 1", "age * 2", "3.7", "\"hello\"", "&#39;A&#39;", "2147483648"]'></div>
+  <div class="boxlab" data-activity="boxlab" data-name="age" data-init="18" data-presets='["25", "age + 1", "age - 3", "age * 2", "\"hello\""]'></div>
 </div>
 
 <h3><code>x = x + 1</code>: impossible in math, normal in C++</h3>
-<p>An assignment always runs in <b>two steps</b>:</p>
-<ol>
-  <li>The <b>right</b>-hand side is computed, using the values the variables have <b>right now</b>.</li>
-  <li>The result is stored in the variable on the <b>left</b>.</li>
-</ol>
-<p>So if <code>x</code> is 5, <code>x = x + 1;</code> computes 5 + 1 = 6 and stores 6 in <code>x</code>. There must always be a <b>variable</b> on the left of <code>=</code>: <code>5 = x;</code> makes no sense (you can’t store anything inside the number 5).</p>
+<p>An assignment always has <b>two steps</b>: first <b>compute</b> the right side, then <b>store</b> the result on the left. If <code>x</code> holds 5:</p>
+<div class="figure">
+  <svg viewBox="0 0 640 178" width="100%" role="img" aria-label="Step 1: the right side, x plus 1, is computed with the current value 5 and gives 6. Step 2: 6 is stored in x and the 5 is lost">
+    <defs><marker id="arra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker></defs>
+    <path d="M320 16V174" stroke="#d6d2c8" stroke-width="2" stroke-dasharray="5 5"/>
+    <g font-family="-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#ea580c"><text x="16" y="28">1. Compute the right side</text><text x="344" y="28">2. Store it on the left</text></g>
+    <g font-family="ui-monospace,Menlo,monospace" font-weight="700" fill="#1b2130">
+      <rect x="20" y="58" width="80" height="60" rx="10" fill="#dbe8fe" stroke="#3b82f6" stroke-width="2"/><text x="60" y="97" text-anchor="middle" font-size="26">5</text><text x="60" y="142" text-anchor="middle" font-size="18" fill="#2563eb">x</text>
+      <path d="M108 88H140" stroke="#ea580c" stroke-width="3" marker-end="url(#arra)"/><text x="152" y="95" font-size="20">5 + 1 → 6</text>
+      <text x="356" y="97" font-size="26">6</text><path d="M384 88H440" stroke="#ea580c" stroke-width="3" marker-end="url(#arra)"/>
+      <rect x="450" y="58" width="80" height="60" rx="10" fill="#dbe8fe" stroke="#3b82f6" stroke-width="2"/><text x="490" y="97" text-anchor="middle" font-size="26">6</text><text x="490" y="142" text-anchor="middle" font-size="18" fill="#2563eb">x</text>
+      <text x="580" y="97" text-anchor="middle" font-size="22" fill="#9aa0aa" text-decoration="line-through">5</text>
+    </g>
+    <text x="580" y="142" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="14" fill="#6b7385">lost</text>
+  </svg>
+</div>
+<p>The left side must be a <b>variable</b>. <code>5 = x;</code> doesn’t compile: you can’t store anything inside the number 5.</p>
 
 <div class="quiz" data-activity="q-xx">
   <div class="q-tag">🤔 Predict</div>
@@ -497,14 +391,13 @@ x = x + 2;
 x = x * 2;
 </pre>
   <div class="opts grid2">
-    <button class="opt" data-fb="That would be the answer if the third line used the original 3. But by then <code>x</code> is already 5.">7</button>
+    <button class="opt" data-fb="That would be the answer if the third line used the original 3. But by then <code>x</code> is already 5.">6</button>
     <button class="opt" data-ok>10</button>
     <button class="opt" data-fb="Each assignment changes the value of <code>x</code>: it doesn't stay at 3.">3</button>
     <button class="opt" data-fb="<code>x = x + 2</code> is perfectly valid in C++: it's not an equation, it's a command.">Compile error</button>
   </div>
   <div class="explain"><p>Step by step: <code>x</code> starts at 3 → <code>3 + 2</code> = 5 → <code>5 * 2</code> = <b>10</b>. Each line uses the value the previous one left behind.</p></div>
 </div>
-
 
 <div class="exercise predict" data-activity="p-assign">
   <h3>Trace the boxes</h3>
@@ -527,9 +420,12 @@ int main() {
 </script>
   <div class="explain"><table class="trace"><tr><th>after line</th><th>x</th><th>y</th></tr><tr><td>int x = 2;</td><td>2</td><td>–</td></tr><tr><td>int y = x * 3;</td><td>2</td><td>6</td></tr><tr><td>x = y - 1;</td><td>5</td><td>6</td></tr><tr><td>y = x + y;</td><td>5</td><td>11</td></tr></table><p>Each line uses the values the variables have <b>at that moment</b>. In the last line, <code>x</code> is already 5.</p></div>
 </div>
+</section>
 
-<h3>Copying is not connecting</h3>
-<p>What happens when we assign one variable to another? Before you see the answer, make your prediction:</p>
+<!-- ============================ 5. COPYING ============================ -->
+<section class="wide">
+<h2 id="copying" data-toc="Copying is not connecting"><span class="num">5</span>Copying is not connecting</h2>
+<p>What happens when you assign one variable to another? Make your prediction first:</p>
 <div class="quiz" data-activity="q-copy">
   <div class="q-tag">🤔 Predict</div>
   <div class="q">After this code, what value does <code>b</code> have?</div>
@@ -541,13 +437,12 @@ a = 10;
   <div class="opts grid2">
     <button class="opt" data-ok>5</button>
     <button class="opt" data-fb="That's what many people think… but <code>b = a</code> doesn't “connect” the variables. Watch the step-by-step below.">10</button>
-    <button class="opt" data-fb="<code>b</code> does have a value: it got one on the second line.">Garbage (no value)</button>
+    <button class="opt" data-fb="<code>b</code> does have a value: it got one on the second line.">No value</button>
     <button class="opt" data-fb="All the lines are valid.">Compile error</button>
   </div>
   <div class="explain"><p><code>int b = a;</code> <b>copies</b> the value <code>a</code> has at that moment (5). After that, <code>a</code> and <code>b</code> are completely independent boxes: changing one doesn’t affect the other.</p></div>
 </div>
-<p>Check your answer by running the program <b>step by step</b>. Use the buttons (or the ← → keys) and watch the boxes and the memory change:</p>
-
+<p>Check it step by step. Use the buttons (or the ← → keys) and watch the boxes and the memory:</p>
 <div class="stepper" data-activity="step-copy">
 <script type="text/x-c++">
 #include <iostream>
@@ -576,62 +471,76 @@ int main() {
 </script>
 </div>
 
-<div class="exercise" data-activity="ex-swap">
-  <h3>Swap two variables</h3>
-  <p>The first two lines of the program read two whole numbers from the keyboard into <code>a</code> and <code>b</code> (you’ll learn how in section 9; don’t change them). Write the lines needed to <b>swap</b> their values, so that the final <code>cout</code> prints <code>a = 7, b = 3</code> when the input is <code>3 7</code>. Don’t write numbers: it must work for any input.</p>
-  <script type="application/json" class="ex-tests">[{"stdin": "3 7\n", "out": "a = 7, b = 3"}, {"stdin": "10 -2\n", "out": "a = -2, b = 10"}, {"stdin": "5 5\n", "out": "a = 5, b = 5"}]</script>
-  <div class="runnable" data-id="ex-swap" data-title="Your turn" data-stdin="3 7">
+<div class="exercise predict" data-activity="p-purchase">
+  <h3>Does total update by itself?</h3>
+  <p>A spreadsheet would calculate <code>total</code> again. Does C++?</p>
 <script type="text/x-c++">
 #include <iostream>
 using namespace std;
 
 int main() {
-    int a, b;
-    cin >> a >> b;
-
-    // Swap the values of a and b here
-
-
-    cout << "a = " << a << ", b = " << b << endl;
+    int quantity = 4;
+    int price = 3;
+    int total = quantity * price;
+    quantity = quantity + 1;
+    cout << quantity << " " << total << endl;
     return 0;
 }
 </script>
-  </div>
-  <details class="hint"><summary>💡 Hint</summary><p>If you write <code>a = b;</code> and then <code>b = a;</code>, the original value of <code>a</code> is lost on the first line. Think about swapping the contents of two glasses: you need a <b>third, empty glass</b>. Declare a helper variable.</p></details>
-  <div class="solution">
+<script type="text/plain" class="expected">
+5 12
+</script>
+  <div class="explain"><p><code>total</code> was computed <b>once</b>, on line 7, when <code>quantity</code> was 4: 4 × 3 = 12. Changing <code>quantity</code> later doesn’t compute it again. A variable stores a <b>value</b>, not a formula. To update <code>total</code>, you must assign it again.</p></div>
+</div>
+
+<h3>🏁 Halfway: what you can do now</h3>
+<ul>
+  <li><b>Declare</b> a variable with a good name and an initial value: <code>int age = 18;</code></li>
+  <li><b>Print</b> it, and use it in calculations.</li>
+  <li><b>Trace</b> a program: write down the value of each variable after each line.</li>
+</ul>
+<p>So far, all the data is whole numbers written in the code. In the second half you’ll store prices, letters and names, and the <b>user</b> will type the data.</p>
+</section>
+
+<!-- ============================ 6. REVIEW ============================ -->
+<section>
+<h2 id="review" data-toc="Quick review"><span class="num">6</span>Quick review</h2>
+<p>Start the second half with paper and pencil: one column for each variable, one row for each line.</p>
+<div class="exercise predict" data-activity="p-warmup">
+  <h3>Coins</h3>
+  <p>What does this program print?</p>
 <script type="text/x-c++">
 #include <iostream>
 using namespace std;
 
 int main() {
-    int a, b;
-    cin >> a >> b;
-
-    int temp = a;   // keep a copy of a
-    a = b;          // now a has b's value
-    b = temp;       // and b gets a's original value
-
-    cout << "a = " << a << ", b = " << b << endl;
+    int coins = 10;
+    int saved = coins;
+    coins = coins - 4;
+    saved = saved + coins;
+    cout << coins << " " << saved << endl;
     return 0;
 }
 </script>
-
-  </div>
+<script type="text/plain" class="expected">
+6 16
+</script>
+  <div class="explain"><table class="trace"><tr><th>after line</th><th>coins</th><th>saved</th></tr><tr><td>int coins = 10;</td><td>10</td><td>–</td></tr><tr><td>int saved = coins;</td><td>10</td><td>10</td></tr><tr><td>coins = coins - 4;</td><td>6</td><td>10</td></tr><tr><td>saved = saved + coins;</td><td>6</td><td>16</td></tr></table><p><code>saved</code> got a <b>copy</b> of the 10, so it didn’t change when <code>coins</code> went down to 6. The last line uses the values of that moment: 10 + 6.</p></div>
 </div>
 </section>
 
-<!-- ============================ 5. TYPES ============================ -->
-<section>
-<h2 id="types" data-toc="Data types"><span class="num">5</span>Data types</h2>
-<p>A variable’s <b>type</b> tells the computer three things: <b>how much memory</b> to reserve, <b>how to interpret</b> the stored bits, and <b>which operations</b> are allowed. These are the types you’ll use all the time (in this course, each type always has the same color):</p>
+<!-- ============================ 7. TYPES ============================ -->
+<section class="wide">
+<h2 id="types" data-toc="Data types"><span class="num">7</span>Data types</h2>
+<p>Not all data is whole numbers. The <b>type</b> of a variable says what it can hold and how much memory it takes. You’ll use these five all the time (in this course, each type always has the same color). The sizes are the ones of this course’s compiler:</p>
 <table class="nice">
   <thead><tr><th>Type</th><th>Holds</th><th>Examples</th><th>Size</th></tr></thead>
   <tbody>
-    <tr><td><span class="ty int">int</span></td><td><b>Whole</b> numbers (no decimals)</td><td><code>18</code>, <code>-5</code>, <code>0</code></td><td>4 bytes</td></tr>
+    <tr><td><span class="ty int">int</span></td><td><b>Whole</b> numbers</td><td><code>18</code>, <code>-5</code>, <code>0</code></td><td>4 bytes</td></tr>
     <tr><td><span class="ty double">double</span></td><td>Numbers <b>with decimals</b></td><td><code>3.14</code>, <code>-0.5</code>, <code>2.0</code></td><td>8 bytes</td></tr>
-    <tr><td><span class="ty char">char</span></td><td><b>One</b> character, in <b>single</b> quotes</td><td><code>'A'</code>, <code>'z'</code>, <code>'7'</code>, <code>'?'</code></td><td>1 byte</td></tr>
-    <tr><td><span class="ty bool">bool</span></td><td>A <b>logical</b> value: true or false</td><td><code>true</code>, <code>false</code></td><td>1 byte</td></tr>
-    <tr><td><span class="ty string">string</span></td><td><b>Text</b>, in <b>double</b> quotes (needs <code>#include &lt;string&gt;</code>)</td><td><code>"Hello"</code>, <code>"Ana"</code></td><td>varies</td></tr>
+    <tr><td><span class="ty char">char</span></td><td><b>One</b> character, in <b>single</b> quotes</td><td><code>'A'</code>, <code>'z'</code>, <code>'?'</code></td><td>1 byte</td></tr>
+    <tr><td><span class="ty string">string</span></td><td><b>Text</b>, in <b>double</b> quotes</td><td><code>"Hello"</code>, <code>"Ana"</code></td><td>varies</td></tr>
+    <tr><td><span class="ty bool">bool</span></td><td><b>True or false</b>: the answer to a yes-or-no question</td><td><code>true</code>, <code>false</code></td><td>1 byte</td></tr>
   </tbody>
 </table>
 
@@ -647,185 +556,47 @@ int main() {
   <div class="explain"><p>Students are counted with whole numbers, so <code>int</code> is the natural choice. Rule of thumb: <b>do you count it?</b> → <code>int</code>. <b>Do you measure it?</b> (weight, price, temperature) → <code>double</code>.</p></div>
 </div>
 
-<h3>Type explorer: what does data look like in memory?</h3>
-<p>Inside the computer <b>everything is bits</b>. Pick a type, type a value and look at the bytes it takes. Try the examples: some hide surprises.</p>
-<div class="figure">
-  <div class="typex" data-activity="typex" data-start="int"></div>
-</div>
-<p>You can ask the compiler how much each type takes with <code>sizeof</code>:</p>
-<div class="runnable" data-id="sizeof" data-title="How many bytes?">
+<h3><span class="ty int">int</span> or <span class="ty double">double</span>?</h3>
+<p>An <code>int</code> <b>can’t</b> hold decimals. What happens if you give it some? Run it and read the warning:</p>
+<div class="runnable" data-id="intdouble" data-title="Whole numbers and decimals">
 <script type="text/x-c++">
 #include <iostream>
 using namespace std;
 
 int main() {
-    cout << "bool:   " << sizeof(bool)   << " byte" << endl;
-    cout << "char:   " << sizeof(char)   << " byte" << endl;
-    cout << "int:    " << sizeof(int)    << " bytes" << endl;
-    cout << "double: " << sizeof(double) << " bytes" << endl;
-    return 0;
-}
-</script>
-</div>
-
-<h3><span class="ty int">int</span> and <span class="ty double">double</span>: watch out for decimals</h3>
-<p>An <code>int</code> <b>can’t</b> hold decimals. If you give it a number with decimals, it <b>drops</b> them (it doesn’t round). And when you divide two integers, the result is an integer too:</p>
-<div class="runnable" data-id="intdouble" data-title="Integers vs. decimals">
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    int whole = 3.99;           // the decimals are dropped!
+    int whole = 3.99;
     double decimal = 3.99;
 
     cout << "whole   = " << whole << endl;
     cout << "decimal = " << decimal << endl;
-
-    cout << "7 / 2   = " << 7 / 2 << endl;     // integer division
-    cout << "7.0 / 2 = " << 7.0 / 2 << endl;   // division with decimals
     return 0;
 }
 </script>
 </div>
-<p>Look at the compiler’s warning: it tells you that <code>3.99</code> is going to change. Always read the warnings! We’ll study division in depth in the next lesson.</p>
+<p>The decimals are <b>dropped</b>, not rounded. In C++ the decimal mark is always a <b>point</b>, never a comma.</p>
+<p>You can mix both types: if one of the numbers is a <code>double</code>, the result is a <code>double</code> too. So <code>3 * 2.5</code> is 7.5. Division has its own surprises, and we leave it for lesson 2.</p>
 
-<div class="exercise predict" data-activity="p-division">
-  <h3>Integers or decimals?</h3>
-  <p>Each variable’s type matters here. What does the program print?</p>
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    int a = 7 / 2;
-    double b = 7 / 2;
-    double c = 7.0 / 2;
-    int d = 2.9 + 2.9;
-    cout << a << " " << b << " " << c << " " << d << endl;
-    return 0;
-}
-</script>
-<script type="text/plain" class="expected">
-3 3 3.5 5
-</script>
-  <div class="explain"><p><code>7 / 2</code> divides two integers, so the result is the integer 3, <b>even if</b> it is then stored in a <code>double</code> (<code>b</code> holds 3.0, printed as <code>3</code>). <code>7.0 / 2</code> involves a decimal, so it gives 3.5. Finally, 2.9 + 2.9 = 5.8, and storing it in an <code>int</code> drops the decimals: 5.</p></div>
-</div>
-
-<div class="exercise" data-activity="ex-average">
-  <h3>The average trap</h3>
-  <p>Three grades are stored in <code>int</code> variables. Compute their average in a <code>double</code> variable called <code>average</code> and print it. The expected output is:</p>
-  <pre class="code">
-Average: 7.66667
+<h3><span class="ty char">char</span> or <span class="ty string">string</span>?</h3>
+<p>The quotes make the difference. <b>Single</b> quotes hold exactly one character; <b>double</b> quotes hold text of any length. To use <code>string</code>, add <code>#include &lt;string&gt;</code> at the top. Lesson 3 teaches what you can do with text.</p>
+<pre class="code">
+char initial = 'A';          // one character: single quotes
+string name = "Ana Torres";  // text: double quotes
 </pre>
-  <script type="application/json" class="ex-tests">[{"stdin": "", "out": "Average: 7.66667"}]</script>
-  <div class="runnable" data-id="ex-average" data-title="Your turn">
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    int g1 = 7, g2 = 8, g3 = 8;
-
-    // Declare: double average = ...
-
-    cout << "Average: " << 0 << endl;   // print average instead of 0
-    return 0;
-}
-</script>
-  </div>
-  <details class="hint"><summary>💡 Hint</summary><p>If you get <code>7</code>, you fell into the trap: <code>(g1 + g2 + g3) / 3</code> divides two integers. How can you make the division use decimals?</p></details>
-  <div class="solution">
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    int g1 = 7, g2 = 8, g3 = 8;
-
-    double average = (g1 + g2 + g3) / 3.0;
-
-    cout << "Average: " << average << endl;
-    return 0;
-}
-</script>
-    <div class="explain"><p>Dividing by <code>3.0</code> (a <code>double</code>) makes the whole division use decimals. The parentheses make the sum happen before the division, as in math. <code>cout</code> shows up to 6 significant digits, hence <code>7.66667</code>.</p></div>
-  </div>
-</div>
-
-<h3><span class="ty char">char</span>: letters that are really numbers</h3>
-<p>A <code>char</code> holds <b>one</b> character in <b>single</b> quotes. Inside, the computer stores a number: its <b>ASCII</b> code (<code>'A'</code> = 65, <code>'B'</code> = 66, …, <code>'a'</code> = 97).</p>
-<div class="runnable" data-id="char" data-title="Characters">
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    char letter = 'A';
-    cout << "The letter is: " << letter << endl;
-    cout << "Its code is: " << int(letter) << endl;
-
-    letter = letter + 1;     // you can add to a char!
-    cout << "Afterwards: " << letter << endl;
-    return 0;
-}
-</script>
-</div>
-<div class="quiz" data-activity="q-char">
-  <div class="q-tag">🤔 Predict</div>
-  <div class="q">What does <code>cout &lt;&lt; 'A' + 1;</code> print?</div>
+<div class="quiz" data-activity="q-quotes">
+  <div class="q-tag">🎯 Choose</div>
+  <div class="q">The size of a T-shirt is the letter M. Which line stores it in a <code>char</code>?</div>
   <div class="opts grid2">
-    <button class="opt" data-fb="Close: <code>'A' + 1</code> is the number 66, but since it isn't stored in a <code>char</code>, <code>cout</code> prints it as a number.">B</button>
-    <button class="opt" data-ok>66</button>
-    <button class="opt" data-fb="Text isn't glued together here: <code>'A'</code> is a number (65) and 1 is added to it.">A1</button>
-    <button class="opt" data-fb="It's valid: a <code>char</code> can be used in arithmetic.">Compile error</button>
+    <button class="opt" data-fb="Double quotes make it a text, even with only one letter. A text doesn't fit in a <code>char</code>: it doesn't compile."><code>char size = "M";</code></button>
+    <button class="opt" data-ok><code>char size = 'M';</code></button>
+    <button class="opt" data-fb="Without quotes, the compiler looks for a variable called <code>M</code>, and there isn't one."><code>char size = M;</code></button>
+    <button class="opt" data-fb="Single quotes are for <b>one</b> character. The compiler may only give a warning, but the word is <b>not</b> stored. A whole word needs a <code>string</code> and double quotes."><code>char size = 'Medium';</code></button>
   </div>
-  <div class="explain"><p>In arithmetic, <code>'A'</code> turns into its code, 65, and the result (66) is an <code>int</code>. To see <code>B</code> you have to store it in a <code>char</code>, as in the program above.</p></div>
-</div>
-
-
-<div class="exercise" data-activity="ex-char">
-  <h3>The next letter</h3>
-  <p>Given <code>char letter = 'G';</code>, print the letter, its ASCII code and the letter that comes after it, separated by spaces:</p>
-  <pre class="code">
-G 71 H
-</pre>
-  <script type="application/json" class="ex-tests">[{"stdin": "", "out": "G 71 H"}]</script>
-  <div class="runnable" data-id="ex-char" data-title="Your turn">
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    char letter = 'G';
-
-    // Print: the letter, a space, its code, a space, the next letter
-    cout << letter << endl;
-    return 0;
-}
-</script>
-  </div>
-  <details class="hint"><summary>💡 Hint</summary><p><code>int(letter)</code> gives the code. For the next letter, store <code>letter + 1</code> in a new <code>char</code> variable, so that <code>cout</code> prints it as a letter.</p></details>
-  <div class="solution">
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    char letter = 'G';
-    char next = letter + 1;
-
-    cout << letter << " " << int(letter) << " " << next << endl;
-    return 0;
-}
-</script>
-    <div class="explain"><p>If you print <code>letter + 1</code> directly you get <code>72</code>: the sum is an <code>int</code>. Storing it in a <code>char</code> makes <code>cout</code> show the character.</p></div>
-  </div>
+  <div class="explain"><p><code>'M'</code> is a character and <code>"M"</code> is a text with one character. They look alike, but for C++ they are different types.</p></div>
 </div>
 
 <h3><span class="ty bool">bool</span>: true or false</h3>
-<p>A <code>bool</code> answers yes-or-no questions: <i>did they pass?</i>, <i>are they an adult?</i>. They’ll be essential when the program has to <b>make decisions</b> (lesson 4). A curiosity: <code>cout</code> prints <code>true</code> as <code>1</code> and <code>false</code> as <code>0</code>, unless you use <code>boolalpha</code>:</p>
-<div class="runnable" data-id="bool" data-title="Booleans">
+<p>A <code>bool</code> answers a yes-or-no question. By default <code>cout</code> shows it as 1 or 0; after <code>boolalpha</code>, it shows the words:</p>
+<div class="runnable" data-id="bool" data-title="True or false">
 <script type="text/x-c++">
 #include <iostream>
 using namespace std;
@@ -833,28 +604,75 @@ using namespace std;
 int main() {
     bool passed = true;
     bool raining = false;
-    bool isAdult = 20 >= 18;       // a comparison gives true or false
 
     cout << passed << " " << raining << endl;
     cout << boolalpha;             // from here on, prints true/false
-    cout << passed << " " << raining << " " << isAdult << endl;
+    cout << passed << " " << raining << endl;
     return 0;
 }
 </script>
 </div>
+<p>You’ll need <code>bool</code> when your programs make decisions, in lesson 4.</p>
 
-<h3><span class="ty string">string</span>: text</h3>
-<p>For words and sentences we use <code>string</code> (you need to add <code>#include &lt;string&gt;</code>). We’ll study it in detail in lesson 3; for now it’s enough to know it exists and uses <b>double</b> quotes:</p>
-<pre class="code">
-string name = "Ana";         // text: double quotes
-char initial = 'A';          // one character: single quotes
+<div class="exercise" data-activity="ex-profile">
+  <h3>Student profile</h3>
+  <p>Declare <b>five variables</b>, each with the right type, and print them. Don’t write the data inside the <code>cout</code>: use the names.</p>
+  <pre class="code">
+Name: Ana
+Initial: A
+Age: 19
+Height: 1.65
+Enrolled: 1
 </pre>
-</section>
+  <script type="application/json" class="ex-tests">[{"stdin": "", "out": "Name: Ana\nInitial: A\nAge: 19\nHeight: 1.65\nEnrolled: 1"}]</script>
+  <div class="runnable" data-id="ex-profile" data-title="Your turn">
+<script type="text/x-c++">
+#include <iostream>
+#include <string>
+using namespace std;
 
-<!-- ============================ 6. STEP BY STEP ============================ -->
-<section class="wide">
-<h2 id="step-by-step" data-toc="A program, step by step"><span class="num">6</span>A complete program, step by step</h2>
-<p>Let’s put it all together. This program computes the total of a purchase. Step through it and notice: each type takes a different number of cells, and the variable <code>freeShipping</code> starts with <b>garbage</b> because it wasn’t initialized.</p>
+int main() {
+    // 1. Declare name, initial, age, height and enrolled
+
+
+    // 2. Replace each "?" with a variable
+    cout << "Name: " << "?" << endl;
+    cout << "Initial: " << "?" << endl;
+    cout << "Age: " << "?" << endl;
+    cout << "Height: " << "?" << endl;
+    cout << "Enrolled: " << "?" << endl;
+    return 0;
+}
+</script>
+  </div>
+  <details class="hint"><summary>💡 Hint</summary><p>Ask about each value: is it text, one character, a number you count, a number you measure, or a yes-or-no answer? For the last one, remember what <code>cout</code> prints for <code>true</code>.</p></details>
+  <div class="solution">
+<script type="text/x-c++">
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string name = "Ana";
+    char initial = 'A';
+    int age = 19;
+    double height = 1.65;
+    bool enrolled = true;
+
+    cout << "Name: " << name << endl;
+    cout << "Initial: " << initial << endl;
+    cout << "Age: " << age << endl;
+    cout << "Height: " << height << endl;
+    cout << "Enrolled: " << enrolled << endl;
+    return 0;
+}
+</script>
+    <div class="explain"><p>The checker only sees the output, so compare your <b>types</b> with these. With <code>int height</code> the output would be 1. With <code>int enrolled = 1</code> the output is the same, but <code>bool</code> says what the data means: yes or no.</p></div>
+  </div>
+</div>
+
+<h3>Extra: all the types in memory</h3>
+<p>Each type takes a different number of cells. Notice also what is in <code>freeShipping</code> before it gets a value:</p>
 <div class="stepper" data-activity="step-purchase">
 <script type="text/x-c++">
 #include <iostream>
@@ -866,7 +684,7 @@ int main() {
     char size = 'M';
     bool freeShipping;
     double total = quantity * price;
-    freeShipping = total > 5;
+    freeShipping = true;
     cout << "Total: " << total << endl;
     cout << "Size: " << size << endl;
     return 0;
@@ -878,150 +696,50 @@ int main() {
   { "line": 4, "msg": "<p><code>main</code> starts. Memory is still free.</p>" },
   { "line": 5, "new": ["quantity", "int", 3], "msg": "<p>An <span class='ty int'>int</span> takes <b>4 cells</b> (1000–1003).</p>" },
   { "line": 6, "new": ["price", "double", 2.5], "msg": "<p>A <span class='ty double'>double</span> takes <b>8 cells</b>: it needs more room to store decimals precisely.</p>" },
-  { "line": 7, "new": ["size", "char", "'M'"], "msg": "<p>A <span class='ty char'>char</span> takes <b>a single cell</b>. Inside, it stores the code of <code>'M'</code>, which is 77.</p>" },
-  { "line": 8, "new": ["freeShipping", "bool", null], "msg": "<p>1 cell is reserved for the <span class='ty bool'>bool</span>, but <b>it wasn't given a value</b>: it contains whatever was in that memory (garbage, <code>?</code>). Using it like this would be a bug.</p>" },
+  { "line": 7, "new": ["size", "char", "'M'"], "msg": "<p>A <span class='ty char'>char</span> takes <b>a single cell</b>.</p>" },
+  { "line": 8, "new": ["freeShipping", "bool", null], "msg": "<p>1 cell is reserved for the <span class='ty bool'>bool</span>, but <b>it wasn't given a value</b>: it has no valid value yet (we draw a <code>?</code>). Using it now would be an error.</p>" },
   { "line": 9, "new": ["total", "double", 7.5], "msg": "<p>First the right-hand side is computed: <code>quantity * price</code> = 3 × 2.5 = <b>7.5</b>. Then it’s stored in the new variable <code>total</code>.</p>" },
-  { "line": 10, "set": {"freeShipping": "true"}, "msg": "<p><code>total &gt; 5</code> is a <b>question</b>: is 7.5 greater than 5? Yes → <code>true</code>. Now <code>freeShipping</code> has a valid value.</p>" },
+  { "line": 10, "set": {"freeShipping": "true"}, "msg": "<p><code>true</code> is stored. Now <code>freeShipping</code> has a value, and it’s safe to use it.</p>" },
   { "line": 11, "out": "Total: 7.5\n", "msg": "<p>The total is printed.</p>" },
-  { "line": 12, "out": "Size: M\n", "msg": "<p><code>cout</code> knows that <code>size</code> is a <code>char</code>, so it prints the letter, not the number 77.</p>" },
+  { "line": 12, "out": "Size: M\n", "msg": "<p><code>cout</code> knows that <code>size</code> is a <code>char</code> and prints the letter, without quotes.</p>" },
   { "line": 13, "msg": "<p>End of the program. In total, the variables took 4 + 8 + 1 + 1 + 8 = <b>22 bytes</b>.</p>" }
 ]}
 </script>
 </div>
-
-<div class="exercise predict" data-activity="p-purchase">
-  <h3>Does total update by itself?</h3>
-  <p>A spreadsheet would recalculate <code>total</code> automatically. Does C++?</p>
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    int quantity = 4;
-    double price = 1.5;
-    double total = quantity * price;
-    quantity = quantity + 1;
-    cout << quantity << " " << total << endl;
-    return 0;
-}
-</script>
-<script type="text/plain" class="expected">
-5 6
-</script>
-  <div class="explain"><p><code>total</code> was computed <b>once</b>, on line 7, when <code>quantity</code> was 4: 4 × 1.5 = 6. Changing <code>quantity</code> later does not recompute it. A variable stores a <b>value</b>, not a formula. To update <code>total</code>, you must assign it again.</p></div>
-</div>
 </section>
 
-<!-- ============================ 7. NAMES ============================ -->
-<section>
-<h2 id="names" data-toc="Naming variables"><span class="num">7</span>How to name variables</h2>
-<p>A good name makes code read almost like English. These are the <b>rules</b> (break them and the program won’t compile):</p>
-<ul>
-  <li>Only letters, digits and the underscore <code>_</code>. No spaces, and no symbols like <code>-</code>, <code>$</code>, <code>.</code></li>
-  <li>It <b>cannot</b> start with a digit.</li>
-  <li>It <b>cannot</b> be a C++ reserved word (<code>int</code>, <code>double</code>, <code>return</code>, <code>if</code>…).</li>
-  <li>Upper and lower case are different: <code>age</code>, <code>Age</code> and <code>AGE</code> are three <b>different</b> variables.</li>
-</ul>
-<p>And these are the <b>good habits</b>: use descriptive names (<code>totalPrice</code> rather than <code>tp</code>), avoid accented letters, and pick one style and stick to it: <code>totalPrice</code> (camelCase) or <code>total_price</code> (snake_case).</p>
-<p><b>Valid or invalid?</b> Sort each name:</p>
-<div class="namer" data-activity="namer">
-  <div class="nm" data-valid="1" data-why="Only lowercase letters: perfect.">age</div>
-  <div class="nm" data-valid="0" data-why="It can't start with a digit. Use <code>secondPlace</code>.">2ndPlace</div>
-  <div class="nm" data-valid="1" data-why="The underscore is allowed (snake_case style).">final_grade</div>
-  <div class="nm" data-valid="0" data-why="Spaces aren't allowed: the compiler would see two different names.">final grade</div>
-  <div class="nm" data-valid="0" data-why="It's a C++ reserved word.">int</div>
-  <div class="nm" data-valid="1" data-why="camelCase style: very common and readable.">totalPrice</div>
-  <div class="nm" data-valid="0" data-why="The <code>-</code> is the subtraction operator: it would read as “total minus price”.">total-price</div>
-  <div class="nm" data-valid="1" data-why="It can contain digits, as long as it doesn't start with one.">x2</div>
-  <div class="nm" data-valid="1" data-why="It's valid, but it's a different variable from <code>age</code>!">Age</div>
-  <div class="nm" data-valid="0" data-why="<code>double</code> is a type, and therefore a reserved word.">double</div>
-</div>
-</section>
-
-<!-- ============================ 8. CONSTANTS ============================ -->
-<section>
-<h2 id="constants" data-toc="Constants"><span class="num">8</span>Constants: values that never change</h2>
-<p>Some values should never change: the number π, the sales tax rate, the minimum passing grade. If you put <code>const</code> in front of them, the compiler <b>prevents</b> them from being changed by accident. By convention, their names are written in CAPITALS.</p>
-<p>Run the program. Then <b>delete the two slashes <code>//</code></b> on line 10 and run it again: what happens?</p>
-<div class="runnable" data-id="const" data-title="Constants">
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    const double PI = 3.14159;
-    double radius = 2;
-
-    cout << "Circle area: " << PI * radius * radius << endl;
-
-    // PI = 3;    <- remove the // on this line
-    return 0;
-}
-</script>
-</div>
-<div class="callout key"><div class="ico">🔑</div><div><strong class="t">Why use const?</strong><p>It makes code clearer (<code>PI</code> reads better than <code>3.14159</code>), prevents mistakes (nobody can change it), and if the value ever changes (say, the tax rate), you update it in one place.</p></div></div>
-
-<div class="exercise" data-activity="ex-tax">
-  <h3>Price with tax</h3>
-  <p>Declare a constant <code>TAX_RATE</code> equal to <code>0.12</code> (12%) and use it to compute the total price of a product that costs 50, tax included:</p>
-  <pre class="code">
-Total: 56
-</pre>
-  <script type="application/json" class="ex-tests">[{"stdin": "", "out": "Total: 56"}]</script>
-  <div class="runnable" data-id="ex-tax" data-title="Your turn">
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    // 1. Declare the constant TAX_RATE
-    double price = 50;
-    // 2. Compute total = price plus the tax
-
-    cout << "Total: " << 0 << endl;   // print total instead of 0
-    return 0;
-}
-</script>
-  </div>
-  <details class="hint"><summary>💡 Hint</summary><p>The tax is <code>price * TAX_RATE</code>. Constants are declared like variables, with <code>const</code> in front.</p></details>
-  <div class="solution">
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    const double TAX_RATE = 0.12;
-    double price = 50;
-    double total = price + price * TAX_RATE;
-
-    cout << "Total: " << total << endl;
-    return 0;
-}
-</script>
-
-  </div>
-</div>
-</section>
-
-<!-- ============================ 9. CIN ============================ -->
+<!-- ============================ 8. CIN ============================ -->
 <section class="wide">
-<h2 id="cin" data-toc="Reading input: cin"><span class="num">9</span>Filling variables from the keyboard: <code>cin</code></h2>
-<p>So far, the values were written in the code. With <code>cin &gt;&gt;</code> the program <b>waits</b> for the user to type something and stores it in a variable. Notice the direction of the arrows: the data <b>flows</b> from the keyboard into the box.</p>
-<pre class="code">
-cout &lt;&lt; age;   // from the box to the screen   →
-cin  &gt;&gt; age;   // from the keyboard to the box  ←
-</pre>
+<h2 id="cin" data-toc="Reading input: cin"><span class="num">8</span>Reading input: <code>cin</code></h2>
+<p>So far, you wrote the values in the code. With <code>cin &gt;&gt;</code> the program <b>waits</b> for the user to type a value and stores it in a variable. The arrows show where the data goes:</p>
+<div class="figure">
+  <svg viewBox="0 0 660 180" width="100%" role="img" aria-label="The user types 19; cin stores it in the box age; cout sends it from the box to the screen, which shows 19">
+    <defs><marker id="arrc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker></defs>
+    <rect x="14" y="44" width="136" height="72" rx="10" fill="#f1efe9" stroke="#6b7385" stroke-width="2"/>
+    <g fill="#fff" stroke="#9aa0aa"><rect x="28" y="56" width="32" height="30" rx="5"/><rect x="66" y="56" width="32" height="30" rx="5"/><rect x="104" y="56" width="32" height="30" rx="5"/><rect x="42" y="94" width="80" height="12" rx="4"/></g>
+    <rect x="278" y="44" width="104" height="72" rx="10" fill="#dbe8fe" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="510" y="44" width="136" height="72" rx="10" fill="#0f1420"/>
+    <g stroke="#ea580c" stroke-width="3"><path d="M158 80H268" marker-end="url(#arrc)"/><path d="M390 80H500" marker-end="url(#arrc)"/></g>
+    <g font-family="ui-monospace,Menlo,monospace" font-weight="700" text-anchor="middle" fill="#1b2130">
+      <g font-size="16"><text x="44" y="77">1</text><text x="82" y="77">9</text><text x="120" y="77">↵</text></g>
+      <text x="330" y="90" font-size="28">19</text><text x="578" y="88" font-size="24" fill="#c3e88d">19</text>
+      <g font-size="16"><text x="213" y="34">cin &gt;&gt; age;</text><text x="445" y="34">cout &lt;&lt; age;</text><text x="330" y="140" fill="#2563eb">age</text></g>
+    </g>
+    <g font-family="-apple-system,Segoe UI,sans-serif" font-size="15" text-anchor="middle" fill="#6b7385"><text x="82" y="140">keyboard</text><text x="330" y="162">the variable</text><text x="578" y="140">screen</text></g>
+  </svg>
+</div>
+<p>Follow a program that asks a question and uses the answer:</p>
 <div class="stepper" data-activity="step-cin">
 <script type="text/x-c++">
 #include <iostream>
 using namespace std;
 
 int main() {
-    int birthYear;
-    cout << "What year were you born? ";
-    cin >> birthYear;
-    int age = 2026 - birthYear;
-    cout << "This year you turn " << age << endl;
+    int age;
+    cout << "How old are you? ";
+    cin >> age;
+    int later = age + 10;
+    cout << "In 10 years you will be " << later << endl;
     return 0;
 }
 </script>
@@ -1029,34 +747,40 @@ int main() {
 { "title": "Reading from the keyboard",
   "steps": [
   { "line": 4, "msg": "<p>The program starts.</p>" },
-  { "line": 5, "new": ["birthYear", "int", null], "msg": "<p>The box <code>birthYear</code> is reserved without an initial value (it holds garbage). That’s fine: we’ll fill it right away with <code>cin</code>.</p>" },
-  { "line": 6, "out": "What year were you born? ", "msg": "<p><code>cout</code> prints the question. Since there’s no <code>endl</code>, the cursor stays on the same line, waiting.</p>" },
-  { "line": 7, "in": "2007\n", "set": {"birthYear": 2007}, "msg": "<p>Here the program <b>stops</b> until the user types something and presses Enter. The user typed <b style='color:#b7791f'>2007</b> and <code>cin</code> stored it in <code>birthYear</code>.</p>" },
-  { "line": 8, "new": ["age", "int", 19], "msg": "<p>2026 − 2007 = <b>19</b> is computed and stored in the new variable <code>age</code>.</p>" },
-  { "line": 9, "out": "This year you turn 19\n", "msg": "<p>The result is printed.</p>" },
-  { "line": 10, "msg": "<p>Done. If you run it again with another year, the result changes: <b>the same program works for any user</b>. That’s the power of variables!</p>" }
+  { "line": 5, "new": ["age", "int", null], "msg": "<p>The box <code>age</code> is created without a value (we draw a <code>?</code>). That’s fine here: we’ll fill it right away with <code>cin</code>.</p>" },
+  { "line": 6, "out": "How old are you? ", "msg": "<p><code>cout</code> prints the question. Since there’s no <code>endl</code>, the cursor stays on the same line, waiting.</p>" },
+  { "line": 7, "in": "19\n", "set": {"age": 19}, "msg": "<p>Here the program <b>stops</b> until the user types something and presses Enter. The user typed <b style='color:#b7791f'>19</b> and <code>cin</code> stored it in <code>age</code>.</p>" },
+  { "line": 8, "new": ["later", "int", 29], "msg": "<p>19 + 10 = <b>29</b> is computed and stored in the new variable <code>later</code>.</p>" },
+  { "line": 9, "out": "In 10 years you will be 29\n", "msg": "<p>The result is printed.</p>" },
+  { "line": 10, "msg": "<p>Done. If you run it again with another age, the result changes: <b>the same program works for any user</b>. That’s the power of variables!</p>" }
 ]}
 </script>
 </div>
-<p>Now run it for real. Whatever you write in the <b>⌨ Input</b> panel is what the user would “type”:</p>
-<div class="runnable" data-id="cin" data-title="Reading input" data-stdin="2007">
+<p>Now run it yourself. On this page you type the answer <b>before</b> running, in the <b>⌨ Input</b> panel. Try your own age:</p>
+<div class="runnable" data-id="cin-age" data-title="Reading input" data-stdin="19">
 <script type="text/x-c++">
 #include <iostream>
 using namespace std;
 
 int main() {
-    int birthYear;
-    cout << "What year were you born? ";
-    cin >> birthYear;
-    int age = 2026 - birthYear;
-    cout << "This year you turn " << age << endl;
+    int age;
+    cout << "How old are you? ";
+    cin >> age;
+    int later = age + 10;
+    cout << "In 10 years you will be " << later << endl;
     return 0;
 }
 </script>
 </div>
-<div class="callout idea"><div class="ico">💡</div><div><strong class="t">Several values at once</strong><p>You can read several values in one line: <code>cin &gt;&gt; base &gt;&gt; height;</code>. The user types them separated by spaces or by Enter: <code>5 3</code>.</p></div></div>
-<div class="callout warn"><div class="ico">👁</div><div><strong class="t">Why don’t I see what I typed?</strong><p>In a real terminal, what you type appears on screen. Here the input has its own panel, so the output only shows what the program prints.</p></div></div>
+<div class="callout warn"><div class="ico">👁</div><div><strong class="t">In your IDE it looks different</strong><p>There, the program really stops and waits: type the value in the console and press Enter. What you type also appears on the screen.</p></div></div>
 
+<h3>Several values at once</h3>
+<p>One line can declare several variables of the same type, and one <code>cin</code> can fill them in order. The user separates the values with spaces or with Enter:</p>
+<pre class="code">
+int a, b;          // two variables, without a value yet
+cin &gt;&gt; a &gt;&gt; b;     // the first value goes to a, the second to b
+</pre>
+<p>With a <code>string</code>, <code>cin &gt;&gt;</code> reads only <b>one word</b>. You’ll learn to read a complete line in lesson 3.</p>
 <div class="exercise predict" data-activity="p-cin" data-stdin="5 2">
   <h3>Reading two numbers</h3>
   <p>The user types <code>5 2</code>. What does the program print?</p>
@@ -1079,6 +803,59 @@ int main() {
   <div class="explain"><p><code>cin</code> stores 5 in <code>a</code> and 2 in <code>b</code>. Then <code>c</code> = 5 − 2 = 3, computed <b>before</b> <code>a</code> changes. Finally <code>a = b</code> copies 2 into <code>a</code>.</p></div>
 </div>
 
+<div class="callout idea"><div class="ico">🤝</div><div><strong class="t">For now, we trust the user</strong><p>If the program expects a number and the user types <code>hello</code>, the reading fails. Until lesson 5, where you’ll learn to check the input, assume that the user types what you asked for.</p></div></div>
+
+<div class="exercise" data-activity="ex-order">
+  <h3>An order</h3>
+  <p>Read the <b>name</b> of a product (one word), the <b>quantity</b> and the <b>price</b> of one unit. Print the product and the total. For the input <code>notebook 3 1.5</code>:</p>
+  <pre class="code">
+Product: notebook
+Total: 4.5
+</pre>
+  <p>Don’t print any questions: the checker compares the whole output.</p>
+  <script type="application/json" class="ex-tests">[{"stdin": "notebook 3 1.5\n", "out": "Product: notebook\nTotal: 4.5"}, {"stdin": "pen 10 0.25\n", "out": "Product: pen\nTotal: 2.5"}, {"stdin": "backpack 1 32.9\n", "out": "Product: backpack\nTotal: 32.9"}]</script>
+  <div class="runnable" data-id="ex-order" data-title="Your turn" data-stdin="notebook 3 1.5">
+<script type="text/x-c++">
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    // 1. Declare three variables: which type does each one need?
+
+    // 2. Read them with cin, in the same order
+
+    // 3. Compute the total and print the two lines
+
+    return 0;
+}
+</script>
+  </div>
+  <details class="hint"><summary>💡 Hint</summary><p>The name is text, you <b>count</b> the quantity, and a price has decimals. The total is quantity times price: can it have decimals?</p></details>
+  <div class="solution">
+<script type="text/x-c++">
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string product;
+    int quantity;
+    double price;
+    cin >> product >> quantity >> price;
+
+    double total = quantity * price;
+
+    cout << "Product: " << product << endl;
+    cout << "Total: " << total << endl;
+    return 0;
+}
+</script>
+    <div class="explain"><p>This is the pattern of most programs: <b>input → process → output</b>. The order of the variables in <code>cin</code> must be the order in which the user types the values. If <code>total</code> were an <code>int</code>, the first test would print 4: the decimals are lost.</p></div>
+  </div>
+</div>
+
+<h3>Extra practice</h3>
 <div class="exercise" data-activity="ex-rect">
   <h3>Area and perimeter of a rectangle</h3>
   <p>The program reads the <b>base</b> and <b>height</b> of a rectangle. Compute the area and the perimeter, store them in variables and print them exactly in this format (it will be tested with several inputs):</p>
@@ -1122,123 +899,193 @@ int main() {
     return 0;
 }
 </script>
+    <div class="explain"><p>The results are computed <b>after</b> <code>cin</code>, because before that line <code>base</code> and <code>height</code> have no value yet.</p></div>
 
   </div>
 </div>
 
-<div class="exercise" data-activity="ex-temp">
-  <h3>Celsius to Fahrenheit</h3>
-  <p>Read a temperature in degrees Celsius (it may have decimals) and print its value in Fahrenheit, using <code>F = C × 9 / 5 + 32</code>. Print only the number: for the input <code>100</code> it prints <code>212</code>.</p>
-  <script type="application/json" class="ex-tests">[{"stdin": "100\n", "out": "212"}, {"stdin": "36.5\n", "out": "97.7"}, {"stdin": "-40\n", "out": "-40"}, {"stdin": "0\n", "out": "32"}]</script>
-  <div class="runnable" data-id="ex-temp" data-title="Your turn" data-stdin="36.5">
+<div class="exercise" data-activity="ex-swap">
+  <h3>Swap two variables</h3>
+  <p>The first two lines inside <code>main</code> read two whole numbers from the keyboard into <code>a</code> and <code>b</code> (don’t change them). Write the lines needed to <b>swap</b> their values, so that the final <code>cout</code> prints <code>a = 7, b = 3</code> when the input is <code>3 7</code>. Don’t write numbers: it must work for any input.</p>
+  <script type="application/json" class="ex-tests">[{"stdin": "3 7\n", "out": "a = 7, b = 3"}, {"stdin": "10 -2\n", "out": "a = -2, b = 10"}, {"stdin": "5 5\n", "out": "a = 5, b = 5"}]</script>
+  <div class="runnable" data-id="ex-swap" data-title="Your turn" data-stdin="3 7">
 <script type="text/x-c++">
 #include <iostream>
 using namespace std;
 
 int main() {
-    // Declare a variable for the Celsius degrees, read it with cin,
-    // compute the Fahrenheit value and print it.
+    int a, b;
+    cin >> a >> b;
+
+    // Swap the values of a and b here
+
+
+    cout << "a = " << a << ", b = " << b << endl;
     return 0;
 }
 </script>
   </div>
-  <details class="hint"><summary>💡 Hint</summary><p>Which type should the variable have if the temperature can have decimals? And careful: <code>9 / 5</code> with integers is <b>1</b>, not 1.8.</p></details>
+  <details class="hint"><summary>💡 Hint</summary><p>If you write <code>a = b;</code> and then <code>b = a;</code>, the original value of <code>a</code> is lost on the first line. Think about swapping the contents of two glasses: you need a <b>third, empty glass</b>. Declare a helper variable.</p></details>
   <div class="solution">
 <script type="text/x-c++">
 #include <iostream>
 using namespace std;
 
 int main() {
-    double celsius;
-    cin >> celsius;
+    int a, b;
+    cin >> a >> b;
 
-    double fahrenheit = celsius * 9 / 5 + 32;
-    cout << fahrenheit << endl;
+    int temp = a;   // keep a copy of a
+    a = b;          // now a has b's value
+    b = temp;       // and b gets a's original value
+
+    cout << "a = " << a << ", b = " << b << endl;
     return 0;
 }
 </script>
-    <div class="explain"><p>Because <code>celsius</code> is a <code>double</code>, <code>celsius * 9</code> is a <code>double</code> and the division keeps its decimals. Writing <code>9 / 5 * celsius</code> would give the wrong answer: <code>9 / 5</code> is computed first, with integers, and equals 1.</p></div>
+    <div class="explain"><p>The order matters. <code>a = b;</code> erases the original value of <code>a</code>, so you must save it in <code>temp</code> <b>before</b> that line.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================ 9. CONSTANTS ============================ -->
+<section>
+<h2 id="constants" data-toc="Constants"><span class="num">9</span>Constants: values that never change</h2>
+<p>Some values should not change while the program runs: the number π, or the tax rate. Put <code>const</code> in front, and the compiler <b>protects</b> them. By convention, their names are in CAPITALS.</p>
+<p>Run it. Then delete the two slashes <code>//</code> on line 10 and run it again. What does the compiler say?</p>
+<div class="runnable" data-id="const" data-title="Constants">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    const double PI = 3.14159;
+    double radius = 2;
+
+    cout << "Circle area: " << PI * radius * radius << endl;
+
+    // PI = 3;
+    return 0;
+}
+</script>
+</div>
+<div class="callout key"><div class="ico">🔑</div><div><strong class="t">Why use const?</strong><p><code>PI</code> is easier to read than <code>3.14159</code>, nobody can change it by accident, and if a rate changes next year you correct it in one place.</p></div></div>
+
+<div class="exercise" data-activity="ex-tax">
+  <h3>Price with tax</h3>
+  <p>Declare a constant <code>TAX_RATE</code> equal to <code>0.15</code> (15%) and use it to compute the total price of a product. Its price <b>before</b> tax is 50, and the total is that price plus the tax:</p>
+  <pre class="code">
+Total: 57.5
+</pre>
+  <script type="application/json" class="ex-tests">[{"stdin": "", "out": "Total: 57.5"}]</script>
+  <div class="runnable" data-id="ex-tax" data-title="Your turn">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    // 1. Declare the constant TAX_RATE
+    double price = 50;
+    // 2. Compute total = price plus the tax
+
+    cout << "Total: " << 0 << endl;   // print total instead of 0
+    return 0;
+}
+</script>
+  </div>
+  <details class="hint"><summary>💡 Hint</summary><p>The tax is <code>price * TAX_RATE</code>. Constants are declared like variables, with <code>const</code> in front.</p></details>
+  <div class="solution">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    const double TAX_RATE = 0.15;
+    double price = 50;
+    double total = price + price * TAX_RATE;
+
+    cout << "Total: " << total << endl;
+    return 0;
+}
+</script>
+    <div class="explain"><p><code>price * TAX_RATE</code> is only the tax: 7.5. The total is the price <b>plus</b> the tax: 57.5. Adding <code>TAX_RATE</code> itself would add just 0.15.</p></div>
+
   </div>
 </div>
 </section>
 
 <!-- ============================ 10. MISTAKES ============================ -->
 <section>
-<h2 id="mistakes" data-toc="Common mistakes"><span class="num">10</span>Common mistakes (and how to spot them)</h2>
-<p>Making mistakes is part of programming. What matters is <b>reading</b> what the compiler says. These are the mistakes you’ll see most this week:</p>
-
-<div class="callout bug"><div class="ico">🐞</div><div><strong class="t">1. Using a variable without an initial value</strong>
-<p>An uninitialized variable contains <b>garbage</b>: whatever was left in that memory. The program compiles, but the result is unpredictable. Run it and read the warning:</p></div></div>
-<div class="runnable" data-varies data-id="garbage" data-title="Garbage in memory">
+<h2 id="mistakes" data-toc="Common mistakes"><span class="num">10</span>Common mistakes</h2>
+<div class="callout bug"><div class="ico">🐞</div><div><strong class="t">Using a variable that has no value yet</strong>
+<p>It compiles, but it’s an <b>error</b>: nobody can say what the program will do. Run it and read the warning:</p></div></div>
+<div class="runnable" data-varies data-id="garbage" data-title="No value yet">
 <script type="text/x-c++">
 #include <iostream>
 using namespace std;
 
 int main() {
     int sum;               // no initial value...
-    sum = sum + 10;        // garbage + 10?
+    sum = sum + 10;        // ...so what is sum + 10?
     cout << "sum = " << sum << endl;
     return 0;
 }
 </script>
 </div>
-<p style="font-size:15px;color:var(--muted)">You might see 10 and think it’s fine: sometimes the garbage “happens” to be 0. Don’t trust it: on another computer, or at another moment, it could be any number. The fix: <code>int sum = 0;</code></p>
+<p>Did you see 10? That’s only luck. The result can change on another computer, or the next time you compile. Don’t try to predict it: give the variable a value first, with <code>int sum = 0;</code>.</p>
 
-<div class="callout bug"><div class="ico">🐞</div><div><strong class="t">2. Using a variable before declaring it</strong>
-<p>The program is read from top to bottom. If you use <code>total</code> on line 5 but declare it on line 8, it doesn’t exist yet on line 5. The compiler will say something like <code>use of undeclared identifier 'total'</code>.</p></div></div>
+<p>The compiler finds these other mistakes for you:</p>
+<table class="nice">
+  <tr><th>You wrote</th><th>What’s wrong</th></tr>
+  <tr><td><code>cout &lt;&lt; total;</code> before <code>int total = 5;</code></td><td>The program is read from top to bottom: <code>total</code> doesn’t exist yet.</td></tr>
+  <tr><td><code>int Age = 18;</code> and then <code>age = 19;</code></td><td><code>Age</code> and <code>age</code> are different names.</td></tr>
+  <tr><td><code>int age = 18;</code> and then <code>int age = 19;</code></td><td>The variable already exists. To change it, write <code>age = 19;</code>.</td></tr>
+  <tr><td><code>char letter = "A";</code></td><td>Double quotes make a text. A <code>char</code> needs <code>'A'</code>.</td></tr>
+</table>
 
-<div class="callout bug"><div class="ico">🐞</div><div><strong class="t">3. Mixing up upper and lower case</strong>
-<p>If you declare <code>int Age</code> and then write <code>age = 5;</code>, the compiler sees two different names, and <code>age</code> doesn’t exist.</p></div></div>
-
-<div class="callout bug"><div class="ico">🐞</div><div><strong class="t">4. Mixing up single and double quotes</strong>
-<p><code>'A'</code> is a <code>char</code> (one character). <code>"A"</code> is text. <code>char c = "A";</code> does not compile.</p></div></div>
-
-<div class="callout bug"><div class="ico">🐞</div><div><strong class="t">5. Losing decimals without noticing</strong>
-<p><code>int average = 8.7;</code> stores 8. <code>double r = 7 / 2;</code> stores 3.0, because <code>7 / 2</code> is computed with integers <b>before</b> it’s stored.</p></div></div>
-
-<div class="exercise" data-activity="ex-bugs" data-kind="🐞 Fix the code">
-  <h3>Fix the program</h3>
-  <p>This program has <b>3 errors</b>. Run it, read what the compiler says and fix them one by one until it prints:</p>
+<div class="exercise" data-activity="ex-fix" data-kind="🐞 Fix the code">
+  <h3>Three mistakes</h3>
+  <p>This program has <b>3 mistakes</b>. Run it, read the first message, fix it, and repeat until it prints:</p>
   <pre class="code">
-Each person gets 3 apples
-Owner's initial: M
+Tickets: 5
+Row: F
 </pre>
-  <script type="application/json" class="ex-tests">[{"stdin": "", "out": "Each person gets 3 apples\nOwner's initial: M"}]</script>
-  <div class="runnable" data-id="ex-bugs" data-title="Your turn">
+  <script type="application/json" class="ex-tests">[{"stdin": "", "out": "Tickets: 5\nRow: F"}]</script>
+  <div class="runnable" data-id="ex-fix" data-title="Your turn">
 <script type="text/x-c++">
 #include <iostream>
 using namespace std;
 
 int main() {
-    int apples = 12
-    int People = 4;
-    int each = apples / people;
-    char initial = "M";
+    int adults = 2
+    int Children = 3;
+    int tickets = adults + children;
+    char row = "F";
 
-    cout << "Each person gets " << each << " apples" << endl;
-    cout << "Owner's initial: " << initial << endl;
+    cout << "Tickets: " << tickets << endl;
+    cout << "Row: " << row << endl;
     return 0;
 }
 </script>
   </div>
-  <details class="hint"><summary>💡 Hint</summary><p>Look for a missing semicolon, a capital letter that doesn’t match, and the wrong kind of quotes.</p></details>
+  <details class="hint"><summary>💡 Hint</summary><p>Check three things: how each statement ends, whether each name is written the same way everywhere, and the quotes.</p></details>
   <div class="solution">
 <script type="text/x-c++">
 #include <iostream>
 using namespace std;
 
 int main() {
-    int apples = 12;                 // 1. missing semicolon
-    int people = 4;                  // 2. same name, same case everywhere
-    int each = apples / people;
-    char initial = 'M';              // 3. a char uses single quotes
+    int adults = 2;                      // 1. the semicolon
+    int children = 3;                    // 2. the same name everywhere
+    int tickets = adults + children;
+    char row = 'F';                      // 3. single quotes for a char
 
-    cout << "Each person gets " << each << " apples" << endl;
-    cout << "Owner's initial: " << initial << endl;
+    cout << "Tickets: " << tickets << endl;
+    cout << "Row: " << row << endl;
     return 0;
 }
 </script>
-
+    <div class="explain"><p>You could also write <code>Children</code> on both lines: what matters is that the name is always the same. In this course, variable names start with a lowercase letter.</p></div>
   </div>
 </div>
 </section>
@@ -1246,47 +1093,35 @@ int main() {
 <!-- ============================ 11. PRACTICE IN YOUR IDE ============================ -->
 <section>
 <h2 id="practice" data-toc="Practice in your IDE"><span class="num">11</span>Practice in your IDE</h2>
-<p>You now understand the concepts. Time to use them like a programmer: in a real <b>IDE</b> (integrated development environment) such as Visual Studio Code, CLion, Code::Blocks, Visual Studio or Xcode. These problems are bigger than the exercises above. Each one has test cases, hints and a solution, but the solution is only a <b>backup</b>: deciding whether your program is correct is part of the work, and you learn the most while you are stuck.</p>
-<div class="ide-intro">
-  <div><b>🛠 How to work</b>
-    <ol>
-      <li>Create one project (or file) per problem.</li>
-      <li>Write the program a little at a time: compile and run after every few lines.</li>
-      <li>Test with the example input, and then with your <b>own</b> inputs, including unusual ones.</li>
-    </ol></div>
-  <div><b>🔎 Use the debugger</b>
-    <p style="margin:0">Your IDE’s debugger works like this lesson’s step-by-step visualizer: set a <i>breakpoint</i>, run line by line and watch each variable’s value. It’s the best tool for finding out why a program does something unexpected.</p></div>
-  <div class="wide"><b>🧭 When you’re stuck, climb the ladder one step at a time</b>
-    <div class="ladder"><span>🧪 Test cases</span><i>→</i><span>💡 Hint 1</span><i>→</i><span>💡 Hint 2</span><i>→</i><span>🔑 Solution</span></div>
-    <p style="margin:0">Each step opens only after the previous one. If your program passes every test case, it is correct, and you don’t need the solution at all. If you do open it, close it again and write the program yourself, without looking.</p></div>
-</div>
+<p>These problems are bigger, and you solve them in your IDE. Work as in <a href="00-first-program.html#practice">lesson 0</a>: one project per problem, a few lines at a time, and hints before the solution. If your IDE isn’t ready yet, use the <a href="../playground/" target="_blank">playground</a>.</p>
+<div class="callout idea"><div class="ico">🧪</div><div><strong class="t">New: test cases</strong><p>Now your programs read input, so one correct answer isn’t enough. Open <b>Test cases</b>, type each input in the console and compare the output. When they all match, your program is very likely correct. You don’t need to print questions for the user.</p></div></div>
 
 <div class="ide-group">✍️ Write the program</div>
 
 <div class="ide-ex">
   <header><span class="pid">P1</span><h3>Personal card</h3><span class="level"><i>★☆☆</i> warm-up</span></header>
-  <p>Read a person’s first name (one word), their birth year and their height in meters. Print a card with their age this year (2026) and their height in centimeters.</p>
-  <div class="io"><div><b>Example input</b><pre>Ana 2007 1.65</pre></div><div><b>Expected output</b><pre>Name: Ana
-Age this year: 19
+  <p>Read a person’s first name (one word), their age and their height in meters. Print a card with their age in 10 years and their height in centimeters.</p>
+  <div class="io"><div><b>Example input</b><pre>Ana 19 1.65</pre></div><div><b>Expected output</b><pre>Name: Ana
+Age in 10 years: 29
 Height: 165 cm</pre></div></div>
-  <p class="uses">Uses: <code>string</code> (add <code>#include &lt;string&gt;</code>), <code>int</code>, <code>double</code>, <code>cin</code>, a constant for the current year.</p>
-  <script type="application/json" class="ide-tests">[{"stdin":"Luis 2000 1.8","out":"Name: Luis\nAge this year: 26\nHeight: 180 cm"},{"stdin":"Zoe 1990 1.725","out":"Name: Zoe\nAge this year: 36\nHeight: 172.5 cm"},{"stdin":"Mia 2026 0.5","out":"Name: Mia\nAge this year: 0\nHeight: 50 cm"}]</script>
+  <p class="uses">Uses: <code>string</code> (add <code>#include &lt;string&gt;</code>), <code>int</code>, <code>double</code>, <code>cin</code>, a constant for the 10 years.</p>
+  <script type="application/json" class="ide-tests">[{"stdin":"Luis 26 1.8","out":"Name: Luis\nAge in 10 years: 36\nHeight: 180 cm"},{"stdin":"Zoe 35 1.725","out":"Name: Zoe\nAge in 10 years: 45\nHeight: 172.5 cm"},{"stdin":"Mia 0 0.5","out":"Name: Mia\nAge in 10 years: 10\nHeight: 50 cm"}]</script>
   <div class="ide-help">
     <div class="hint"><p>Plan before you type. Answer three questions:</p>
-      <ol><li><b>What does the program read, and of which type?</b> A one-word name is a <span class="ty string">string</span>, a year is an <span class="ty int">int</span>, a height with decimals is a <span class="ty double">double</span>.</li>
-      <li><b>What does it compute?</b> The age (current year minus birth year) and the height in centimeters (meters × 100).</li>
+      <ol><li><b>What does the program read, and of which type?</b> A one-word name is a <span class="ty string">string</span>, an age is an <span class="ty int">int</span>, a height with decimals is a <span class="ty double">double</span>.</li>
+      <li><b>What does it compute?</b> The age in 10 years (age plus 10) and the height in centimeters (meters × 100).</li>
       <li><b>What does it print, exactly?</b> Three lines. Copy the spaces and words of the expected output.</li></ol></div>
     <div class="hint"><p>Fill in the blanks:</p>
 <pre class="code">
-const int CURRENT_YEAR = ____;
+const int YEARS_LATER = ____;
 
 string name;
-____ birthYear;
+____ age;
 ____ heightMeters;
 cin &gt;&gt; ____ &gt;&gt; ____ &gt;&gt; ____;
 
 cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; endl;
-cout &lt;&lt; "Age this year: " &lt;&lt; ____ &lt;&lt; endl;
+cout &lt;&lt; "Age in 10 years: " &lt;&lt; ____ &lt;&lt; endl;
 cout &lt;&lt; "Height: " &lt;&lt; ____ &lt;&lt; " cm" &lt;&lt; endl;
 </pre></div>
     <div class="answer">
@@ -1296,29 +1131,29 @@ cout &lt;&lt; "Height: " &lt;&lt; ____ &lt;&lt; " cm" &lt;&lt; endl;
 using namespace std;
 
 int main() {
-    const int CURRENT_YEAR = 2026;
+    const int YEARS_LATER = 10;
 
     string name;
-    int birthYear;
+    int age;
     double heightMeters;
-    cin >> name >> birthYear >> heightMeters;
+    cin >> name >> age >> heightMeters;
 
-    int age = CURRENT_YEAR - birthYear;
+    int laterAge = age + YEARS_LATER;
     double heightCm = heightMeters * 100;
 
     cout << "Name: " << name << endl;
-    cout << "Age this year: " << age << endl;
+    cout << "Age in 10 years: " << laterAge << endl;
     cout << "Height: " << heightCm << " cm" << endl;
     return 0;
 }
 </script>
       <div class="explain">
-        <p><b>Why it works.</b> <code>cin &gt;&gt;</code> reads the three values in the order they are typed, separated by spaces. The constant gives the year a name, so the formula reads like a sentence: <code>CURRENT_YEAR - birthYear</code>.</p>
+        <p><b>Why it works.</b> <code>cin &gt;&gt;</code> reads the three values in the order they are typed, separated by spaces. The constant gives the <code>10</code> a name, so the formula reads like a sentence: <code>age + YEARS_LATER</code>.</p>
         <p><b>Common mistakes</b></p>
         <ul><li>Storing the height in an <code>int</code>: <code>cin</code> reads only the <code>1</code> of <code>1.65</code>, and the card says <code>100 cm</code>.</li>
         <li>Forgetting <code>#include &lt;string&gt;</code>. Some compilers accept it anyway, others don’t: always include it.</li>
-        <li>Missing spaces: <code>"Height:"</code> instead of <code>"Height: "</code> prints <code>Height:165cm</code>.</li></ul>
-        <p><b>Follow-up.</b> Also print how old the person will be in 2030. Use a second constant instead of writing <code>2030</code> inside the formula.</p>
+        <li>Missing spaces: <code>"Height:"</code> instead of <code>"Height: "</code> prints <code>Height:165 cm</code>.</li></ul>
+        <p><b>Follow-up.</b> Also print how old the person was 5 years ago. Use a second constant instead of writing <code>5</code> inside the formula.</p>
       </div>
     </div>
   </div>
@@ -1326,23 +1161,23 @@ int main() {
 
 <div class="ide-ex">
   <header><span class="pid">P2</span><h3>Shopping receipt</h3><span class="level"><i>★★☆</i> practice</span></header>
-  <p>Read the quantity and unit price of three products (one product per line). Print the cost of each product, the subtotal, a 12% tax and the total. Use a constant for the tax rate.</p>
+  <p>Read the quantity and unit price of three products (one product per line). Print the cost of each product, the subtotal, a 15% tax and the total. Use a constant for the tax rate.</p>
   <div class="io"><div><b>Example input</b><pre>2 1.50
 1 3.20
 4 0.75</pre></div><div><b>Expected output</b><pre>Product 1: 3
 Product 2: 3.2
 Product 3: 3
 Subtotal: 9.2
-Tax (12%): 1.104
-Total: 10.304</pre></div></div>
+Tax (15%): 1.38
+Total: 10.58</pre></div></div>
   <p class="uses">Uses: <code>int</code> and <code>double</code> together, <code>const</code>, reading several values.</p>
-  <script type="application/json" class="ide-tests">[{"stdin":"1 10\n1 20\n1 30","out":"Product 1: 10\nProduct 2: 20\nProduct 3: 30\nSubtotal: 60\nTax (12%): 7.2\nTotal: 67.2"},{"stdin":"0 5\n3 2.5\n10 0.1","out":"Product 1: 0\nProduct 2: 7.5\nProduct 3: 1\nSubtotal: 8.5\nTax (12%): 1.02\nTotal: 9.52"}]</script>
+  <script type="application/json" class="ide-tests">[{"stdin":"1 10\n1 20\n1 30","out":"Product 1: 10\nProduct 2: 20\nProduct 3: 30\nSubtotal: 60\nTax (15%): 9\nTotal: 69"},{"stdin":"0 5\n3 2.5\n10 0.1","out":"Product 1: 0\nProduct 2: 7.5\nProduct 3: 1\nSubtotal: 8.5\nTax (15%): 1.275\nTotal: 9.775"}]</script>
   <div class="ide-help">
     <div class="hint"><p>Work like a cashier, in this order:</p>
       <ol><li>Read each line: a quantity (whole number) and a price (with decimals).</li>
       <li>Compute each product’s cost (quantity × price) and keep it in its <b>own variable</b>, because you need it twice: to print it and to add it up.</li>
       <li>Add the three costs (subtotal), then compute the tax from the subtotal, then the total.</li></ol>
-      <p>12% as a number is <code>0.12</code>.</p></div>
+      <p>15% as a number is <code>0.15</code>.</p></div>
     <div class="hint"><p>Fill in the blanks:</p>
 <pre class="code">
 const double TAX_RATE = ____;
@@ -1366,7 +1201,7 @@ cout &lt;&lt; "Product 1: " &lt;&lt; cost1 &lt;&lt; endl;
 using namespace std;
 
 int main() {
-    const double TAX_RATE = 0.12;
+    const double TAX_RATE = 0.15;
 
     int quantity1, quantity2, quantity3;
     double price1, price2, price3;
@@ -1384,7 +1219,7 @@ int main() {
     cout << "Product 2: " << cost2 << endl;
     cout << "Product 3: " << cost3 << endl;
     cout << "Subtotal: " << subtotal << endl;
-    cout << "Tax (12%): " << tax << endl;
+    cout << "Tax (15%): " << tax << endl;
     cout << "Total: " << subtotal + tax << endl;
     return 0;
 }
@@ -1392,9 +1227,9 @@ int main() {
       <div class="explain">
         <p><b>Why it works.</b> <code>cin</code> doesn’t care about line breaks: it skips spaces and Enter keys alike, so reading two values per line works. When an <code>int</code> is multiplied by a <code>double</code>, the result is a <code>double</code>, so <code>quantity1 * price1</code> keeps its decimals.</p>
         <p><b>Common mistakes</b></p>
-        <ul><li>Writing the tax as <code>subtotal * (12 / 100)</code>: <code>12 / 100</code> is <b>integer division</b>, which is <code>0</code>, so the tax is always 0. Use <code>0.12</code> (or <code>12 / 100.0</code>).</li>
+        <ul><li>Adding the <b>rate</b> instead of the tax: <code>subtotal + TAX_RATE</code> adds 15 cents to any purchase.</li>
         <li>Storing prices in <code>int</code> variables: the decimals are lost and the next readings go wrong.</li>
-        <li>Writing <code>0.12</code> inside the formula instead of a constant: when the rate changes, you have to hunt for it.</li></ul>
+        <li>Writing <code>0.15</code> inside the formula instead of a constant: when the rate changes, you have to hunt for it.</li></ul>
         <p><b>Follow-up.</b> Apply a 10% discount to the subtotal <i>before</i> the tax, with its own constant, and print it on its own line.</p>
       </div>
     </div>
@@ -1451,19 +1286,32 @@ int main() {
 </div>
 
 <div class="ide-ex">
-  <header><span class="pid">P4</span><h3>To upper case</h3><span class="level"><i>★★☆</i> practice</span></header>
-  <p>Read a lowercase letter and print it in upper case. You may <b>not</b> write the number 32 (or any other ASCII code) in your program: compute the difference between lowercase and uppercase letters from the characters themselves. Then try typing an uppercase letter or a digit as input. What happens, and why?</p>
-  <div class="io"><div><b>Example input</b><pre>g</pre></div><div><b>Expected output</b><pre>G</pre></div></div>
-  <p class="uses">Uses: <code>char</code> as a number, character arithmetic.</p>
-  <script type="application/json" class="ide-tests">[{"stdin":"a","out":"A"},{"stdin":"z","out":"Z"},{"stdin":"m","out":"M"}]</script>
+  <header><span class="pid">P4</span><h3>Savings account</h3><span class="level"><i>★★★</i> challenge</span></header>
+  <p>Read three amounts: the money in an account at the start, a deposit (money that goes in) and a withdrawal (money that goes out). Then the bank adds 2% interest: 2% of the money that is in the account at that moment. Print the balance (the money in the account) after each change, and the difference: the final balance minus the starting balance. The difference can be negative.</p>
+  <p>Use <b>only one variable</b> for the balance, and change its value at each step.</p>
+  <div class="io"><div><b>Example input</b><pre>200 50 30</pre></div><div><b>Expected output</b><pre>Start: 200
+After deposit: 250
+After withdrawal: 220
+After interest: 224.4
+Difference: 24.4</pre></div></div>
+  <p class="uses">Uses: assignment (<code>x = x + …</code>), copying a value, <code>double</code>, <code>const</code>.</p>
+  <script type="application/json" class="ide-tests">[{"stdin":"1000 500 250","out":"Start: 1000\nAfter deposit: 1500\nAfter withdrawal: 1250\nAfter interest: 1275\nDifference: 275"},{"stdin":"100 0 40","out":"Start: 100\nAfter deposit: 100\nAfter withdrawal: 60\nAfter interest: 61.2\nDifference: -38.8"}]</script>
   <div class="ide-help">
-    <div class="hint"><p>Characters are stored as numbers, so you can subtract them. The letters are in order: <code>'b'</code> is <code>'a' + 1</code>, and <code>'B'</code> is <code>'A' + 1</code>. So the distance from <code>'g'</code> to <code>'G'</code> is the same as the distance from <code>'a'</code> to <code>'A'</code>. How can you write that distance using only characters?</p></div>
-    <div class="hint"><p>Store the result in a <code>char</code> so that <code>cout</code> prints a letter, not a number:</p>
+    <div class="hint"><p>Each step has the same form: change <code>balance</code>, then print it. But the last line needs the money from the <b>start</b>, and by then <code>balance</code> has changed three times. What must you do before the first change?</p></div>
+    <div class="hint"><p>Fill in the blanks. 2% as a number is <code>0.02</code>:</p>
 <pre class="code">
-char letter;
-cin &gt;&gt; letter;
-char upper = letter - (____ - ____);
-cout &lt;&lt; upper &lt;&lt; endl;
+const double INTEREST_RATE = 0.02;
+
+double balance, deposit, withdrawal;
+cin &gt;&gt; balance &gt;&gt; deposit &gt;&gt; withdrawal;
+double start = ____;               // keep a copy
+
+cout &lt;&lt; "Start: " &lt;&lt; balance &lt;&lt; endl;
+balance = balance + ____;
+cout &lt;&lt; "After deposit: " &lt;&lt; balance &lt;&lt; endl;
+// … the withdrawal
+balance = balance + ____ * INTEREST_RATE;
+// … print it, and then the difference
 </pre></div>
     <div class="answer">
 <script type="text/x-c++">
@@ -1471,73 +1319,41 @@ cout &lt;&lt; upper &lt;&lt; endl;
 using namespace std;
 
 int main() {
-    char letter;
-    cin >> letter;
+    const double INTEREST_RATE = 0.02;
 
-    // 'a' - 'A' is the distance between the lowercase and uppercase alphabets
-    char upper = letter - ('a' - 'A');
+    double balance, deposit, withdrawal;
+    cin >> balance >> deposit >> withdrawal;
+    double start = balance;   // a copy, before balance changes
 
-    cout << upper << endl;
+    cout << "Start: " << balance << endl;
+    balance = balance + deposit;
+    cout << "After deposit: " << balance << endl;
+    balance = balance - withdrawal;
+    cout << "After withdrawal: " << balance << endl;
+    balance = balance + balance * INTEREST_RATE;
+    cout << "After interest: " << balance << endl;
+    cout << "Difference: " << balance - start << endl;
     return 0;
 }
 </script>
       <div class="explain">
-        <p><b>Why it works.</b> <code>'a' - 'A'</code> is the distance between the two alphabets (it happens to be 32 in ASCII, but the compiler computes it for you). Subtracting it from any lowercase letter gives its uppercase partner. The result is stored in a <code>char</code>, so it is printed as a letter.</p>
-        <p><b>The question:</b> with <code>G</code> as input you get <code>'</code> (an apostrophe, code 71 − 32 = 39), and with <code>5</code> you get code 53 − 32 = 21, an invisible control character. The program blindly subtracts, because it assumes the input is lowercase. In Lesson 4 (Decisions) you’ll learn to check that first.</p>
+        <p><b>Why it works.</b> <code>start</code> gets a copy of the first value and is not connected to <code>balance</code>, so it keeps the 200 while <code>balance</code> changes.</p>
+        <table class="trace"><tr><th>after the line</th><th>balance</th><th>start</th></tr>
+          <tr><td>double start = balance;</td><td>200</td><td>200</td></tr>
+          <tr><td>balance = balance + deposit;</td><td>250</td><td>200</td></tr>
+          <tr><td>balance = balance - withdrawal;</td><td>220</td><td>200</td></tr>
+          <tr><td>balance = balance + balance * INTEREST_RATE;</td><td>224.4</td><td>200</td></tr></table>
         <p><b>Common mistakes</b></p>
-        <ul><li><code>cout &lt;&lt; letter - ('a' - 'A');</code> prints <code>71</code>: arithmetic on characters produces an <code>int</code>. Store it in a <code>char</code> first.</li>
-        <li><code>"a"</code> with double quotes is a string, not a character: it doesn’t compile.</li></ul>
-        <p><b>Follow-up.</b> Write the opposite program: upper case to lower case.</p>
+        <ul><li>Copying the start value at the end: <code>balance</code> has already changed, so the difference is 0.</li>
+        <li>Writing <code>balance = balance * INTEREST_RATE;</code>: that leaves only the interest (4.4) in the account.</li>
+        <li>Printing <code>balance + deposit</code> without storing it: the next step uses the old balance.</li></ul>
+        <p><b>Follow-up.</b> Add a fixed fee of $1.50 that the bank takes before the interest. Use a constant.</p>
       </div>
     </div>
   </div>
 </div>
 
-<div class="ide-ex">
-  <header><span class="pid">P5</span><h3>Road trip</h3><span class="level"><i>★★★</i> challenge</span></header>
-  <p>Read the distance of a trip (km), the car’s efficiency (km per liter), the fuel price per liter and the number of passengers. Print the liters of fuel needed, the total cost and how much each passenger pays. Choose the type of each variable carefully and give them clear names.</p>
-  <div class="io"><div><b>Example input</b><pre>450 15 1.2 3</pre></div><div><b>Expected output</b><pre>Fuel needed: 30 liters
-Total cost: 36
-Each passenger pays: 12</pre></div></div>
-  <p class="uses">Uses: choosing types, intermediate variables, division with decimals.</p>
-  <script type="application/json" class="ide-tests">[{"stdin":"100 20 1.5 2","out":"Fuel needed: 5 liters\nTotal cost: 7.5\nEach passenger pays: 3.75"},{"stdin":"300 12.5 1.1 4","out":"Fuel needed: 24 liters\nTotal cost: 26.4\nEach passenger pays: 6.6"}]</script>
-  <div class="ide-help">
-    <div class="hint"><p>Go through the four inputs one by one and ask: <b>can this value have decimals?</b> A distance, an efficiency and a price can. A number of people can’t. Then compute in steps, each in its own well-named variable: liters first, then the cost, then the share per passenger.</p></div>
-    <div class="hint"><p>The two formulas you need:</p>
-      <ul><li>liters = distance ÷ (km per liter)</li><li>cost = liters × (price per liter)</li></ul>
-      <p>Names such as <code>distanceKm</code>, <code>kmPerLiter</code> and <code>pricePerLiter</code> make it hard to mix them up.</p></div>
-    <div class="answer">
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    double distanceKm, kmPerLiter, pricePerLiter;
-    int passengers;
-    cin >> distanceKm >> kmPerLiter >> pricePerLiter >> passengers;
-
-    double liters = distanceKm / kmPerLiter;
-    double totalCost = liters * pricePerLiter;
-    double costPerPassenger = totalCost / passengers;
-
-    cout << "Fuel needed: " << liters << " liters" << endl;
-    cout << "Total cost: " << totalCost << endl;
-    cout << "Each passenger pays: " << costPerPassenger << endl;
-    return 0;
-}
-</script>
-      <div class="explain">
-        <p><b>Why it works.</b> Everything that can have decimals is a <code>double</code>. <code>passengers</code> is an <code>int</code>, and <code>totalCost / passengers</code> is still a decimal division, because one side is a <code>double</code>. The intermediate variables make each step easy to check with the debugger.</p>
-        <p><b>Common mistakes</b></p>
-        <ul><li>Making the distance and the efficiency <code>int</code>: <code>100 / 30</code> gives <code>3</code> instead of <code>3.33…</code>. The example input hides this bug, because <code>450 / 15</code> is exact. Your own test inputs reveal it.</li>
-        <li>Names like <code>d</code>, <code>e</code>, <code>p</code>: the program works, but nobody (including you, next week) can read it.</li></ul>
-        <p><b>Follow-up.</b> The driver also shares the cost: divide it among the passengers <i>plus</i> the driver.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="ide-group">🔍 Read the program (then check by running it in your IDE)</div>
+<div class="ide-group">🔍 Read the program</div>
 
 <div class="ide-ex reading">
   <header><span class="pid">R1</span><h3>A swap without a helper?</h3><span class="level"><i>★★☆</i> practice</span></header>
@@ -1586,87 +1402,57 @@ int main() {
 </div>
 
 <div class="ide-ex reading">
-  <header><span class="pid">R2</span><h3>Letters and numbers</h3><span class="level"><i>★★☆</i> practice</span></header>
+  <header><span class="pid">R2</span><h3>What does each type print?</h3><span class="level"><i>★★☆</i> practice</span></header>
   <pre class="code">
-char c = 'A';
-int n = c + 2;
-c = n;
-cout &lt;&lt; n &lt;&lt; " " &lt;&lt; c &lt;&lt; " " &lt;&lt; c + 1 &lt;&lt; endl;
+int count = 9.8;
+double price = 5.0;
+char digit = '7';
+string word = "count";
+bool isOpen = true;
+cout &lt;&lt; count &lt;&lt; " " &lt;&lt; price &lt;&lt; " " &lt;&lt; digit &lt;&lt; endl;
+cout &lt;&lt; word &lt;&lt; " " &lt;&lt; isOpen &lt;&lt; endl;
 </pre>
   <ul class="qs">
-    <li>What does it print? Why is one of the three values printed as a letter and the others as numbers?</li>
-    <li>Change only the last line so that all three values are printed as letters.</li>
+    <li>What exactly does it print? Write the two lines before you run it.</li>
+    <li>Which line loses information? How would you fix it?</li>
+    <li>What is the difference between <code>count</code> and <code>"count"</code>?</li>
   </ul>
   <div class="ide-help">
-    <div class="hint"><p><code>'A'</code> is stored as the number 65. Follow the value through each line. <code>cout</code> decides how to print a value by looking at its <b>type</b>, not at the number itself.</p></div>
-    <div class="hint"><p>Find the type of each printed value: <code>n</code> is an <code>int</code>. <code>c</code> is a <code>char</code>. And <code>c + 1</code>? When you do arithmetic with a <code>char</code>, the result is an <code>int</code>.</p></div>
+    <div class="hint"><p>Go variable by variable and write down what is <b>stored</b>, not what is written on the right. Can each box hold that value completely?</p></div>
+    <div class="hint"><p>An <code>int</code> drops the decimals. <code>cout</code> doesn’t show decimals that are zero, and it shows a <code>bool</code> as 1 or 0. Quotes are never printed.</p></div>
     <div class="answer">
 <script type="text/x-c++">
 #include <iostream>
+#include <string>
 using namespace std;
 
 int main() {
-    char c = 'A';
-    int n = c + 2;
-    c = n;
-    cout << n << " " << c << " " << c + 1 << endl;
+    int count = 9.8;
+    double price = 5.0;
+    char digit = '7';
+    string word = "count";
+    bool isOpen = true;
+    cout << count << " " << price << " " << digit << endl;
+    cout << word << " " << isOpen << endl;
     return 0;
 }
 </script>
-<script type="text/plain" class="expected">67 C 68</script>
+<script type="text/plain" class="expected">
+9 5 7
+count 1
+</script>
       <div class="explain">
-        <p><code>n</code> is <code>65 + 2 = 67</code>, an <code>int</code>, so it is printed as a number. <code>c = n</code> stores 67 in a <code>char</code>, which is printed as the letter <code>C</code>. <code>c + 1</code> is arithmetic, so its result is an <code>int</code>: <code>68</code>.</p>
-        <p><b>All letters:</b> <code>cout &lt;&lt; char(n) &lt;&lt; " " &lt;&lt; c &lt;&lt; " " &lt;&lt; char(c + 1) &lt;&lt; endl;</code> prints <code>C C D</code>. <code>char(…)</code> converts a number into a character. You’ll study conversions like this one in Lesson 2.</p>
+        <table class="trace"><tr><th>variable</th><th>stored</th><th>printed</th></tr><tr><td>count</td><td>9</td><td>9</td></tr><tr><td>price</td><td>5.0</td><td>5</td></tr><tr><td>digit</td><td>'7'</td><td>7</td></tr><tr><td>word</td><td>"count"</td><td>count</td></tr><tr><td>isOpen</td><td>true</td><td>1</td></tr></table>
+        <ul><li><b>The first line</b> loses the <code>.8</code>, and it is not rounded to 10. To keep it, declare <code>double count = 9.8;</code>.</li>
+        <li><code>count</code> without quotes is the variable, so its value is used. <code>"count"</code> is a text of five letters that has nothing to do with it.</li>
+        <li><code>'7'</code> looks like a number on the screen, but it is a <b>character</b>, like a letter.</li></ul>
       </div>
     </div>
   </div>
 </div>
 
 <div class="ide-ex reading">
-  <header><span class="pid">R3</span><h3>Where did the decimals go?</h3><span class="level"><i>★★☆</i> practice</span></header>
-  <pre class="code">
-double x = 10 / 4;
-double y = 10 / 4.0;
-int z = y * 2;
-double w = z / 4;
-cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; " " &lt;&lt; z &lt;&lt; " " &lt;&lt; w &lt;&lt; endl;
-</pre>
-  <ul class="qs">
-    <li>Predict the four values printed.</li>
-    <li>Change the smallest number of characters so that <code>x</code> and <code>w</code> keep their decimals.</li>
-  </ul>
-  <div class="ide-help">
-    <div class="hint"><p>The type of the variable on the left doesn’t matter until the very end. First, the right side is computed using only the types of its own values: <code>int / int</code> gives an <code>int</code>, and the decimals are dropped. Then the result is stored.</p></div>
-    <div class="hint"><p><code>10 / 4</code>: both are <code>int</code>. <code>10 / 4.0</code>: one is a <code>double</code>. And when a <code>double</code> is stored in an <code>int</code>, the decimals are cut off.</p></div>
-    <div class="answer">
-<script type="text/x-c++">
-#include <iostream>
-using namespace std;
-
-int main() {
-    double x = 10 / 4;
-    double y = 10 / 4.0;
-    int z = y * 2;
-    double w = z / 4;
-    cout << x << " " << y << " " << z << " " << w << endl;
-    return 0;
-}
-</script>
-<script type="text/plain" class="expected">2 2.5 5 1</script>
-      <div class="explain">
-        <table class="trace"><tr><th>line</th><th>right side</th><th>stored</th></tr>
-          <tr><td>double x = 10 / 4;</td><td>int ÷ int → 2</td><td>x = 2</td></tr>
-          <tr><td>double y = 10 / 4.0;</td><td>int ÷ double → 2.5</td><td>y = 2.5</td></tr>
-          <tr><td>int z = y * 2;</td><td>5.0</td><td>z = 5</td></tr>
-          <tr><td>double w = z / 4;</td><td>int ÷ int → 1</td><td>w = 1</td></tr></table>
-        <p><b>The fix:</b> add <code>.0</code> twice (4 characters): <code>double x = 10 / 4.0;</code> and <code>double w = z / 4.0;</code>. Now it prints <code>2.5 2.5 5 1.25</code>.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="ide-ex reading">
-  <header><span class="pid">R4</span><h3>Be the compiler</h3><span class="level"><i>★★★</i> challenge</span></header>
+  <header><span class="pid">R3</span><h3>Be the compiler</h3><span class="level"><i>★★★</i> challenge</span></header>
   <pre class="code">
 #include &lt;iostream&gt;
 using namespace std;
@@ -1674,22 +1460,22 @@ using namespace std;
 int main() {
     const int MAX = 10;
     int count = 0
-    double Average;
+    double Average = 8.5;
     count = count + 1;
     MAX = 20;
-    cout &lt;&lt; average &lt;&lt; endl;
+    cout &lt;&lt; average &lt;&lt; " " &lt;&lt; count &lt;&lt; endl;
     int count = 5;
     return 0;
 }
 </pre>
   <ul class="qs">
-    <li>Without compiling, list every line with an error and explain each one.</li>
-    <li>Which line would only produce a <i>warning</i> once the errors are fixed?</li>
-    <li>Now compile it in your IDE. Did you find them all? Read the compiler’s messages and compare them with your explanations.</li>
+    <li>Without compiling, find the four lines with an error and explain each one.</li>
+    <li>Repair them. What does the program print now?</li>
+    <li>Type the original in your IDE and compile it. Compare the messages with your explanations.</li>
   </ul>
   <div class="ide-help">
-    <div class="hint"><p>Read it like the compiler does: one line at a time, very literally. For each line, check: does it end in <code>;</code>? Was every name declared before it is used, with <b>exactly</b> the same spelling? Is a constant being changed? Is any variable declared twice?</p></div>
-    <div class="hint"><p>There are <b>four</b> errors, on four different lines between line 6 and line 11. Upper and lower case count: <code>Average</code> and <code>average</code> are different names.</p></div>
+    <div class="hint"><p>Read it like the compiler: one line at a time, very literally. Does it end in <code>;</code>? Was every name declared before, with <b>exactly</b> the same spelling? Does it change a constant? Is any variable declared twice?</p></div>
+    <div class="hint"><p>The errors are on lines 6, 9, 10 and 11. For the output, look at the <b>order</b>: which value does <code>count</code> have when it is printed?</p></div>
     <div class="answer" data-expect="compile-error">
 <script type="text/x-c++">
 #include <iostream>
@@ -1698,20 +1484,38 @@ using namespace std;
 int main() {
     const int MAX = 10;
     int count = 0
-    double Average;
+    double Average = 8.5;
     count = count + 1;
     MAX = 20;
-    cout << average << endl;
+    cout << average << " " << count << endl;
     int count = 5;
     return 0;
 }
 </script>
+<script type="text/x-c++" class="fixed">
+#include <iostream>
+using namespace std;
+
+int main() {
+    const int MAX = 10;
+    int count = 0;
+    double Average = 8.5;
+    count = count + 1;
+    // MAX = 20;
+    cout << Average << " " << count << endl;
+    count = 5;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">
+8.5 1
+</script>
       <div class="explain">
-        <ul><li><b>Line 6</b>: <code>int count = 0</code> is missing its <code>;</code>. Some compilers report it on line 7, where they notice the problem: g++ says <i>expected ‘,’ or ‘;’ before ‘double’</i>.</li>
-        <li><b>Line 9</b>: <code>MAX</code> is <code>const</code>, so it can’t be assigned a new value.</li>
-        <li><b>Line 10</b>: <code>average</code> was never declared. The variable is called <code>Average</code>, and C++ distinguishes upper and lower case.</li>
+        <ul><li><b>Line 6</b>: the <code>;</code> is missing. Some compilers report it on line 7, where they notice the problem.</li>
+        <li><b>Line 9</b>: <code>MAX</code> is a constant, so it can’t get a new value. Here we turned the line into a comment.</li>
+        <li><b>Line 10</b>: <code>average</code> doesn’t exist. The variable is called <code>Average</code>.</li>
         <li><b>Line 11</b>: <code>count</code> is declared a second time. To change its value, write <code>count = 5;</code> without the type.</li></ul>
-        <p><b>The warning:</b> line 7, <code>double Average;</code>, never gets a value, so printing it on line 10 shows garbage, and the compiler warns that it is <i>uninitialized</i>. If you fixed line 9 by deleting it, you may also get an <i>unused variable ‘MAX’</i> warning.</p>
+        <p><b>The output:</b> <code>8.5 1</code>. The 5 is stored in <code>count</code> <b>after</b> it was printed. Your compiler may also warn that <code>MAX</code> is never used: that’s a warning, not an error.</p>
       </div>
     </div>
   </div>
@@ -1722,14 +1526,14 @@ int main() {
 <section>
 <h2 id="summary" data-toc="Summary"><span class="num">12</span>Summary</h2>
 <div class="summary-grid">
-  <div><b>📦 Variable</b>A place in memory with a name, type, value and address.</div>
+  <div><b>📦 Variable</b>A place in memory with a name, a type, a value and an address.</div>
   <div><b>✍️ Declare</b><code>int age = 18;</code> The type goes only the first time.</div>
   <div><b>⬅️ Assign</b><code>=</code> computes the right side and stores it on the left. The previous value is lost.</div>
-  <div><b>🎨 Types</b><span class="ty int">int</span> <span class="ty double">double</span> <span class="ty char">char</span> <span class="ty bool">bool</span> <span class="ty string">string</span></div>
-  <div><b>🧮 Memory</b>Every byte has an address. <code>int</code> = 4 bytes, <code>double</code> = 8, <code>char</code> and <code>bool</code> = 1.</div>
-  <div><b>⚠️ Careful</b>Always initialize. <code>int</code> drops decimals. <code>'A'</code> ≠ <code>"A"</code>.</div>
+  <div><b>👯 Copy</b><code>b = a;</code> copies the value. The two variables are not connected.</div>
+  <div><b>🎨 Types</b><span class="ty int">int</span> you count · <span class="ty double">double</span> you measure · <span class="ty char">char</span> <code>'A'</code> · <span class="ty string">string</span> <code>"Ana"</code> · <span class="ty bool">bool</span> yes or no</div>
+  <div><b>⌨️ cin</b><code>cin &gt;&gt; age;</code> stores in <code>age</code> what the user types.</div>
   <div><b>🔒 const</b>For values that must not change: <code>const double PI = 3.14159;</code></div>
-  <div><b>⌨️ cin</b><code>cin &gt;&gt; x;</code> stores in <code>x</code> what the user types.</div>
+  <div><b>⚠️ Careful</b>Give every variable a value before you use it. An <code>int</code> drops the decimals.</div>
 </div>
 <div class="next-lesson">
   <div><small>Next lesson</small><b>2 · Operators and expressions</b><br><small>Arithmetic, integer division, the remainder <code style="background:transparent;border:0;color:#fff">%</code>, precedence and conversions.</small></div>
