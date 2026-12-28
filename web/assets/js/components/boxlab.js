@@ -26,7 +26,7 @@ function initBoxLab(el) {
   let token = null;
 
   function place(v, animate) {
-    const t = h(`<div class="token">${esc(v)}</div>`);
+    const t = h(`<div class="token ${String(v).length > 7 ? "long" : ""}">${esc(v)}</div>`);
     const rest = (crate.offsetTop - 40) + "px";   // pokes almost fully out of the top of the box
     t.style.top = animate ? "-70px" : rest;
     stage.appendChild(t);

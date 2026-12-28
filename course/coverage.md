@@ -16,7 +16,7 @@ The plan for the whole course: agree on it here first, then build it lesson by l
 | | **A. Think and compute** | | | | |
 | 0 | Your first program | A program is a precise list of steps | base | 2 | published |
 | 1 | Variables and data types | Memory keeps values that have a name and a type | S1 | 2 | published |
-| 2 | Operators and expressions | The types decide the result | S1, S2 | 3 | planned |
+| 2 | Operators and expressions | The types decide the result | S1, S2 | 3 | published |
 | 3 | Text, input and output | Programs talk to people | S1 | 2 | planned |
 | | **B. Control the flow** | | | | |
 | 4 | Decisions | The program chooses a path | S2, S3 | 3 | planned |
@@ -78,7 +78,9 @@ marks them. The first sessions:
 |---|---|
 | 1 | Lesson 0, sections 1 to 6 (about 65 min); the rest for presenting the course and questions |
 | 2 | Lesson 0, section 7 (20 min) and P1 or questions (10 min); first part of lesson 1 (50 min) |
-| 3 | Second part of lesson 1 (about 60 min); start of lesson 2 |
+| 3 | Second part of lesson 1 (about 60 min); first part of lesson 2 (20 min) |
+| 4 | Second part of lesson 2 (65 min); extra practice or its P1 in the IDE with the time left |
+| 5 | Third part of lesson 2 (37 min); start of lesson 3 |
 
 ### How the 48 class hours are used
 
@@ -206,16 +208,24 @@ Each card is the brief for building that lesson.
 - **Needs:** 1. **Minimum:** predict the value and type of an expression with `/`, `%` and mixed types.
 - **Students can:** predict the value **and the type** of an expression, and call library functions.
 - **Core:** `+ - * /`, `%`, integer division, precedence and parentheses, `+=`, `++`/`--` as statements; conversions,
-  truncation, `static_cast<double>`; `<cmath>`: `sqrt`, `pow`, `abs`; calling a function: arguments and result; limits
+  truncation, `static_cast<double>`; `<cmath>`: `sqrt`, `pow`, `abs`, `round`; calling a function: arguments and result; limits
   of `int` and of `double` (rounding). Overflow and integer division by zero are errors: never ask to predict their output.
-- **Optional:** other sizes (`long long`, `float`), `sizeof`.
-- **Misconceptions:** `1/2` is `0.5`; storing in a `double` fixes the division; `%` is a percentage.
-- **Reuse:** splitting a date `yyyymmdd` with `/` and `%`; the expression `3/2 + 3.7`.
-- **Ready-made, from the first version of lesson 1** (`git show 13ce8b6:web/lessons/01-variables.html`): *Integers or decimals?*
-  (`p-division`), *The average trap* (`ex-average`), *Celsius to Fahrenheit* (`ex-temp`), the `7 / 2` lines of the `intdouble` cell, the `sizeof` cell,
-  and the IDE cards *Road trip* (P5) and *Where did the decimals go?* (R3). The type explorer (`.typex`, still a component) fits the
-  limits of `int` and `double`, but it says that an overflow "wraps around": correct that first, because it is an error with no predictable result.
+- **Why `round`:** `0.29 * 100` is a little less than 29, so an `int` stores 28. Amounts in cents need it (P4).
+- **Optional:** `long long`, in a note.
+- **Misconceptions:** `1/2` is `0.5`; storing in a `double` fixes the division; `%` is a percentage; `*` goes before `/`; `sqrt(x);` changes `x`.
+- **Careful:** an overflow with variables gives **no warning**, and an integer division by zero doesn't always stop the program: the site stops it,
+  but a Mac with an Apple processor prints a number (tested). The `overflow` cell has `data-varies`.
+- **Left out:** `.typex` (its bits, `char` codes and `bool` distract here; `.boxlab` shows the limit of `int`), `sizeof` and `float` (lesson 1 covers
+  sizes), `short`, `unsigned`, C-style casts and trigonometry.
 - **Later:** relational and logical operators are taught in 4, where they are used.
+- **Class route (an estimate; 122 min essential):**
+  - *End of session 3 (20 min):* value and type (4) → integer division, its stepper and *Integers or decimals?* (16) → **stop here**, at "First stop".
+  - *Session 4 (65 of 80 min):* *A book to read*, on paper (4) → `%` and *Hours and minutes* (18) → order and *One step at a time* (15) → conversions,
+    `static_cast` and *The average trap* (28) → **stop here**, at "Second stop". With time left: *Celsius to Fahrenheit* or P1 in the IDE.
+  - *Start of session 5 (37 min):* *Almost the same*, on paper (3) → shortcuts (8) → functions and *How long is the ladder?* (16) → limits (10).
+    Short of time: *Follow the points* and the ladder go home.
+  - *The Minimum is done on the site, by the second stop:* the two "value and type" quizzes, *Integers or decimals?*, *Hours and minutes*, *The average trap*.
+  - *Homework:* whatever is left, starting with P1 and P2.
 
 ### 3. Text, input and output
 - **Needs:** 1, 2. **Minimum:** read a number and then a full line, and print a result with two decimals.

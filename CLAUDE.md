@@ -176,7 +176,7 @@ Activated by class; anything with `data-activity="unique-id"` counts toward prog
 | `.namer` with `.nm[data-valid="1\|0"][data-why]` | Valid/invalid identifier sorter. |
 | `.kwords` with `.kw[.int\|double\|char\|bool\|string]` > `<b>Group</b><div><code>word</code>…</div>` | Colored groups of reserved words (static; inside a `.figure`). |
 | `.anatomy[data-parts='[[token, label, color, html], …]']` | Use typographic ’ inside the single-quoted attribute. |
-| `.boxlab[data-name][data-init][data-presets]`, `.typex[data-start]` | Assignment lab (lesson 1) and type explorer (no lesson uses it now; planned for lessons 2 and 3). |
+| `.boxlab[data-name][data-init][data-presets]`, `.typex[data-start]` | Assignment lab (lessons 1 and 2) and type explorer (no lesson uses it now; its `char` tab is planned for lesson 3). |
 | `pre.code` | Static highlighted code; escape `<` as `&lt;`. |
 | `.callout.key\|warn\|bug\|idea`, `.figure`, `table.nice`, `table.trace`, `span.ty.int\|double\|char\|bool\|string` | Content blocks. |
 | `.ide-intro`, `.ide-group`, `.ide-ex[.reading]` with `header > .pid + h3 + .level`, `.io` (`<div class="io"><div><b>Example input</b><pre>…</pre></div><div><b>Expected output</b><pre>…</pre></div></div>`), `.uses`, `ul.qs` | End-of-lesson IDE practice card (static markup, not counted as progress). |

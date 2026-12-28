@@ -33,11 +33,11 @@ function storeAs(type, txt) {
     }
     if (L.kind === "char") { v = BigInt(L.code); note = `The character ${esc(txt)} is stored as its code: ${v}.`; }
     if (L.kind === "bool") { v = L.val ? 1n : 0n; note = `<code>true</code> is stored as 1 and <code>false</code> as 0.`; }
-    const w = BigInt.asIntN(32, v);
-    if (w !== v) { note = `${v} doesn't fit in 4 bytes! The number <b>overflows</b> and "wraps around": <b>${w}</b> is stored.`; lvl = "warn"; }
-    dv.setInt32(0, Number(w));
-    if (!note && w < 0n) note = `Negative numbers are stored in <b>two's complement</b>: that's why −1 is all ones.`;
-    return res(String(w), lvl, note);
+    // Which number would be stored depends on the compiler (C++17), so there is no value to show
+    if (BigInt.asIntN(32, v) !== v) return bad(`${v} <b>doesn't fit</b> in an <code>int</code> of 4 bytes. A different number would be stored, and which one depends on the compiler.`);
+    dv.setInt32(0, Number(v));
+    if (!note && v < 0n) note = `Negative numbers are stored in <b>two's complement</b>: that's why −1 is all ones.`;
+    return res(String(v), lvl, note);
   }
   if (type === "double") {
     if (L.kind === "string") return bad(`<b>Doesn't compile:</b> text can't be stored in a <code>double</code>.`);

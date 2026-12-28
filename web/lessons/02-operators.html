@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2 · Operators and Expressions — C++ from Scratch</title>
+<link rel="stylesheet" href="../assets/css/course.css">
+<script type="module" src="../assets/js/lesson.js"></script>
+</head>
+<body data-lesson="02-operators">
+
+<header class="topbar">
+  <a class="brand" href="../"><span class="logo">C++</span><span>C++ from Scratch</span></a>
+  <span class="crumb">/ Lesson 2 · Operators and expressions</span>
+  <span class="spacer"></span>
+  <div class="progress" title="Your progress is saved in this browser"><span class="lbl"></span><div class="bar"><span></span></div></div>
+  <a class="tool" href="../playground/" target="_blank" title="Free editor for practice">🧪 Playground</a>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="Lesson contents"><h4>In this lesson</h4><ol></ol></nav>
+
+<article>
+
+<!-- ============================ COVER ============================ -->
+<div class="hero">
+  <div>
+    <div class="kicker">Lesson 2 · Fundamentals</div>
+    <h1>Operators and expressions</h1>
+    <p class="lead">In C++, 7 divided by 2 can be 3 or 3.5. It depends on the <b>types</b>. In this lesson you’ll learn to predict every result, and to get the one you want.</p>
+    <div class="meta"><span>⏱ Three parts: 20, 65 and 37 min</span><span>🧩 Interactive activities</span><span>▶ Code you can run</span></div>
+  </div>
+  <svg viewBox="0 0 520 320" role="img" aria-label="7 / 2 with two ints gives the int 3; 7.0 / 2 with a double gives the double 3.5">
+    <rect x="0" y="0" width="520" height="320" rx="22" fill="#eef1fb"/>
+    <g font-family="ui-monospace,Menlo,monospace" font-weight="800" text-anchor="middle">
+      <g font-size="34" fill="#1b2130">
+        <rect x="40" y="62" width="84" height="70" rx="12" fill="#dbe8fe" stroke="#3b82f6" stroke-width="3"/><text x="82" y="109">7</text>
+        <text x="152" y="109">/</text>
+        <rect x="180" y="62" width="84" height="70" rx="12" fill="#dbe8fe" stroke="#3b82f6" stroke-width="3"/><text x="222" y="109">2</text>
+        <text x="306" y="109">→</text>
+        <rect x="348" y="62" width="120" height="70" rx="12" fill="#3b82f6"/><text x="408" y="109" fill="#fff">3</text>
+        <rect x="40" y="202" width="84" height="70" rx="12" fill="#ebe3fe" stroke="#8b5cf6" stroke-width="3"/><text x="82" y="249">7.0</text>
+        <text x="152" y="249">/</text>
+        <rect x="180" y="202" width="84" height="70" rx="12" fill="#dbe8fe" stroke="#3b82f6" stroke-width="3"/><text x="222" y="249">2</text>
+        <text x="306" y="249">→</text>
+        <rect x="348" y="202" width="120" height="70" rx="12" fill="#8b5cf6"/><text x="408" y="249" fill="#fff">3.5</text>
+      </g>
+      <g font-size="16" fill="#2563eb"><text x="82" y="50">int</text><text x="222" y="50">int</text><text x="408" y="50">int</text><text x="222" y="190">int</text></g>
+      <g font-size="16" fill="#7c3aed"><text x="82" y="190">double</text><text x="408" y="190">double</text></g>
+    </g>
+  </svg>
+</div>
+
+<div class="server-banner">⚠️ <b>This page was opened as a file</b>, so the ▶ buttons won’t work. Open the course from its website, or locally with <code>python3 -m server</code> and <a href="http://localhost:8000/lessons/02-operators.html">http://localhost:8000/lessons/02-operators.html</a>. You can still read the lesson.</div>
+
+<div class="goals">
+  <h4>By the end you will be able to…</h4>
+  <ul>
+    <li>Predict the value <b>and the type</b> of an expression</li>
+    <li>Divide with and without decimals</li>
+    <li>Use the remainder <code>%</code></li>
+    <li>Know which operation is done first</li>
+    <li>Convert a value with <code>static_cast</code></li>
+    <li>Call functions such as <code>sqrt</code></li>
+  </ul>
+</div>
+
+<!-- ============================ 1. EXPRESSIONS ============================ -->
+<section>
+<h2 id="expressions" data-toc="Value and type"><span class="num">1</span>Every expression has a value and a type</h2>
+<p>An <b>expression</b> is anything that C++ can compute to get a value: <code>5</code>, <code>age + 1</code> or <code>quantity * price</code>. The symbols <code>+&nbsp;-&nbsp;*&nbsp;/</code> are <b>operators</b>, and the values they work on are <b>operands</b>.</p>
+<p>The result always has a <b>type</b> too. For <code>+&nbsp;-&nbsp;*&nbsp;/</code>, the rule is the one you saw in lesson 1:</p>
+<table class="nice">
+  <tr><th>Operands</th><th>Type of the result</th><th>Example</th></tr>
+  <tr><td><span class="ty int">int</span> and <span class="ty int">int</span></td><td><span class="ty int">int</span></td><td><code>2 * 3</code> → 6</td></tr>
+  <tr><td>at least one <span class="ty double">double</span></td><td><span class="ty double">double</span></td><td><code>2 * 1.5</code> → 3.0</td></tr>
+</table>
+<div class="quiz" data-activity="q-value-type">
+  <div class="q-tag">🤔 Predict</div>
+  <div class="q">What are the value and the type of <code>2&nbsp;*&nbsp;3.0</code>?</div>
+  <div class="opts grid2">
+    <button class="opt" data-fb="The value is right, but one operand, <code>3.0</code>, is a <code>double</code>. That makes the result a <code>double</code>.">6, an <code>int</code></button>
+    <button class="opt" data-ok>6.0, a <code>double</code></button>
+    <button class="opt" data-fb="5.0 is the sum, 2 + 3.0. The operator here is <code>*</code>.">5.0, a <code>double</code></button>
+    <button class="opt" data-fb="You can mix <code>int</code> and <code>double</code>: the program compiles.">Compile error</button>
+  </div>
+  <div class="explain"><p>One <code>double</code> is enough. Careful: <code>cout</code> prints just <code>6</code>, because it doesn’t show decimals that are zero. <b>The screen doesn’t tell you the type.</b></p></div>
+</div>
+</section>
+
+<!-- ============================ 2. DIVISION ============================ -->
+<section class="wide">
+<h2 id="division" data-toc="Dividing whole numbers"><span class="num">2</span>Dividing whole numbers</h2>
+<p>You share 17 cookies among 5 children, without breaking any. How many does each child get?</p>
+<div class="figure">
+  <svg viewBox="0 16 520 142" width="100%" style="display:block;max-width:640px;margin:0 auto" role="img" aria-label="Five plates with 3 cookies each, and 2 cookies left over">
+    <circle cx="48" cy="62" r="34" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="48" cy="48" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="45" cy="45" r="2" fill="#5b3714"/><circle cx="52" cy="50" r="2" fill="#5b3714"/>
+    <circle cx="35" cy="72" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="32" cy="69" r="2" fill="#5b3714"/><circle cx="39" cy="74" r="2" fill="#5b3714"/>
+    <circle cx="61" cy="72" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="58" cy="69" r="2" fill="#5b3714"/><circle cx="65" cy="74" r="2" fill="#5b3714"/>
+    <circle cx="124" cy="62" r="34" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="124" cy="48" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="121" cy="45" r="2" fill="#5b3714"/><circle cx="128" cy="50" r="2" fill="#5b3714"/>
+    <circle cx="111" cy="72" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="108" cy="69" r="2" fill="#5b3714"/><circle cx="115" cy="74" r="2" fill="#5b3714"/>
+    <circle cx="137" cy="72" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="134" cy="69" r="2" fill="#5b3714"/><circle cx="141" cy="74" r="2" fill="#5b3714"/>
+    <circle cx="200" cy="62" r="34" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="200" cy="48" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="197" cy="45" r="2" fill="#5b3714"/><circle cx="204" cy="50" r="2" fill="#5b3714"/>
+    <circle cx="187" cy="72" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="184" cy="69" r="2" fill="#5b3714"/><circle cx="191" cy="74" r="2" fill="#5b3714"/>
+    <circle cx="213" cy="72" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="210" cy="69" r="2" fill="#5b3714"/><circle cx="217" cy="74" r="2" fill="#5b3714"/>
+    <circle cx="276" cy="62" r="34" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="276" cy="48" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="273" cy="45" r="2" fill="#5b3714"/><circle cx="280" cy="50" r="2" fill="#5b3714"/>
+    <circle cx="263" cy="72" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="260" cy="69" r="2" fill="#5b3714"/><circle cx="267" cy="74" r="2" fill="#5b3714"/>
+    <circle cx="289" cy="72" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="286" cy="69" r="2" fill="#5b3714"/><circle cx="293" cy="74" r="2" fill="#5b3714"/>
+    <circle cx="352" cy="62" r="34" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="352" cy="48" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="349" cy="45" r="2" fill="#5b3714"/><circle cx="356" cy="50" r="2" fill="#5b3714"/>
+    <circle cx="339" cy="72" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="336" cy="69" r="2" fill="#5b3714"/><circle cx="343" cy="74" r="2" fill="#5b3714"/>
+    <circle cx="365" cy="72" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="362" cy="69" r="2" fill="#5b3714"/><circle cx="369" cy="74" r="2" fill="#5b3714"/>
+    <rect x="412" y="28" width="94" height="68" rx="12" fill="#fff4e0" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>
+    <circle cx="442" cy="62" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="439" cy="59" r="2" fill="#5b3714"/><circle cx="446" cy="64" r="2" fill="#5b3714"/>
+    <circle cx="476" cy="62" r="11" fill="#d9a05b" stroke="#a86b2d" stroke-width="2"/><circle cx="473" cy="59" r="2" fill="#5b3714"/><circle cx="480" cy="64" r="2" fill="#5b3714"/>
+    <g font-family="-apple-system,Segoe UI,sans-serif" font-size="25" font-weight="700" text-anchor="middle"><text x="200" y="128" fill="#2563eb">3 for each child</text><text x="459" y="124" fill="#c2410c">2 left</text><text x="459" y="149" fill="#c2410c">over</text></g>
+  </svg>
+</div>
+<p>Dividing an <code>int</code> by an <code>int</code> works like this. The result is an <code>int</code>, so <code>17 / 5</code> is <b>3</b>, not 3.4. The decimals are dropped, never rounded. This is called <b>integer division</b>.</p>
+<p>If at least one operand is a <code>double</code>, you get the decimals. Run it, and then try other numbers:</p>
+<div class="runnable" data-id="division" data-title="Two kinds of division">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << 17 / 5 << endl;      // int and int
+    cout << 17.0 / 5 << endl;    // double and int
+    cout << 17 / 5.0 << endl;    // int and double
+    return 0;
+}
+</script>
+</div>
+
+<h3>Does a <code>double</code> variable fix the division?</h3>
+<p>Many people think so. Follow this program step by step, and watch what happens on line 7:</p>
+<div class="stepper" data-activity="step-division">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int cookies = 17;
+    int children = 5;
+    double each = cookies / children;
+    cout << each << endl;
+    return 0;
+}
+</script>
+<script type="application/json">
+{ "title": "Compute first, store later", "ram": false,
+  "steps": [
+  { "line": 5, "new": ["cookies", "int", 17], "msg": "<p><code>cookies</code> is an <span class='ty int'>int</span>.</p>" },
+  { "line": 6, "new": ["children", "int", 5], "msg": "<p><code>children</code> is an <span class='ty int'>int</span> too.</p>" },
+  { "line": 7, "msg": "<p><b>First, compute the right side.</b> An <code>int</code> divided by an <code>int</code> gives an <code>int</code>: <b>3</b>. The decimals are already lost.</p>" },
+  { "line": 7, "new": ["each", "double", "3.0"], "msg": "<p><b>Then, store it.</b> The box <code>each</code> could hold 3.4, but it receives a 3. It stores 3.0.</p>" },
+  { "line": 8, "out": "3\n", "msg": "<p><code>cout</code> prints 3.</p>" }
+]}
+</script>
+</div>
+<div class="callout key"><div class="ico">🔑</div><div><strong class="t">The operands decide</strong><p>The type of a division depends on the two numbers being divided. The variable that receives the result comes too late.</p></div></div>
+
+<div class="exercise predict" data-activity="p-division">
+  <h3>Integers or decimals?</h3>
+  <p>Look at the operands of each division. What does the program print?</p>
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 7 / 2;
+    double b = 7 / 2;
+    double c = 7.0 / 2;
+    cout << a << " " << b << " " << c << endl;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">
+3 3 3.5
+</script>
+  <div class="explain"><table class="trace"><tr><th>expression</th><th>operands</th><th>result</th><th>stored</th></tr><tr><td>7 / 2</td><td>int, int</td><td>3</td><td>a = 3</td></tr><tr><td>7 / 2</td><td>int, int</td><td>3</td><td>b = 3.0</td></tr><tr><td>7.0 / 2</td><td>double, int</td><td>3.5</td><td>c = 3.5</td></tr></table><p><code>b</code> is a <code>double</code>, but the division was done with two <code>int</code>s. <code>cout</code> shows its 3.0 as <code>3</code>.</p></div>
+</div>
+
+<h3>🏁 First stop: what you can do now</h3>
+<ul>
+  <li>Say the <b>type</b> of a result by looking at its operands.</li>
+  <li>Predict an <b>integer division</b>, and get the decimals when you need them.</li>
+</ul>
+<p>There are still 2 cookies on the table. The next part begins with a short review, and then gives them an operator of their own.</p>
+</section>
+
+<!-- ============================ 3. REVIEW ============================ -->
+<section>
+<h2 id="review" data-toc="Review: division"><span class="num">3</span>Quick review</h2>
+<p>Paper and pencil. For each division, write the types of the two operands first.</p>
+<div class="exercise predict" data-activity="p-review-division">
+  <h3>A book to read</h3>
+  <p>A book has 50 pages and you have 4 days. What does the program print?</p>
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int pages = 50;
+    int days = 4;
+    double perDay = pages / days;
+    double exact = pages / 4.0;
+    cout << perDay << " " << exact << endl;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">
+12 12.5
+</script>
+  <div class="explain"><p><code>pages / days</code> divides two <code>int</code>s: 12, and the decimals are lost before the result reaches <code>perDay</code>. In <code>pages / 4.0</code> one operand is a <code>double</code>, so the result is 12.5.</p></div>
+</div>
+</section>
+
+<!-- ============================ 4. REMAINDER ============================ -->
+<section>
+<h2 id="remainder" data-toc="The remainder: %"><span class="num">4</span>The remainder: <code>%</code></h2>
+<p>The operator <code>%</code> gives what is <b>left over</b> after an integer division. For 17 cookies and 5 children:</p>
+<table class="nice">
+  <tr><th>Expression</th><th>Question</th><th>Result</th></tr>
+  <tr><td><code>17 / 5</code></td><td>How many does each child get?</td><td>3</td></tr>
+  <tr><td><code>17 % 5</code></td><td>How many are left over?</td><td>2</td></tr>
+</table>
+<p>To check it: 5 × 3 + 2 = 17. In C++, <code>%</code> has <b>nothing to do with percentages</b>, and it only works with whole numbers: <code>7.5 % 2</code> doesn’t compile.</p>
+<div class="quiz" data-activity="q-remainder">
+  <div class="q-tag">🤔 Predict</div>
+  <div class="q">What is the value of <code>14 % 4</code>?</div>
+  <div class="opts grid2">
+    <button class="opt" data-fb="3 is <code>14 / 4</code>: how many times 4 fits in 14. The question is what is left over.">3</button>
+    <button class="opt" data-ok>2</button>
+    <button class="opt" data-fb="3.5 is the division with decimals, <code>14 / 4.0</code>.">3.5</button>
+    <button class="opt" data-fb="0.56 is 14 percent of 4. In C++, <code>%</code> is not a percentage.">0.56</button>
+  </div>
+  <div class="explain"><p>4 fits 3 times in 14, and 3 × 4 = 12. From 12 to 14 there are <b>2</b> left.</p></div>
+</div>
+
+<h3>What is it good for?</h3>
+<p>To split a number into groups. With groups of 10, it separates the last digit of a positive number. Run it, and then change <code>number</code> to 8. What does each line print now?</p>
+<div class="runnable" data-id="digits" data-title="Splitting a number">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number = 472;
+    cout << "Last digit: " << number % 10 << endl;
+    cout << "The rest: " << number / 10 << endl;
+    return 0;
+}
+</script>
+</div>
+<p>With 8, the rest is 0 and the remainder is 8: 10 doesn’t fit in 8 even once, so all of it is left over.</p>
+
+<div class="exercise" data-activity="ex-minutes">
+  <h3>Hours and minutes</h3>
+  <p>A movie lasts 135 minutes. That is 2 hours and 15 minutes. Read a number of minutes and print it in this format: <code>2 h 15 min</code>.</p>
+  <script type="application/json" class="ex-tests">[{"stdin": "135\n", "out": "2 h 15 min"}, {"stdin": "60\n", "out": "1 h 0 min"}, {"stdin": "45\n", "out": "0 h 45 min"}]</script>
+  <div class="runnable" data-id="ex-minutes" data-title="Your turn" data-stdin="135">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int total;
+    cin >> total;
+
+    int hours = 0;     // replace the 0
+    int minutes = 0;   // replace the 0
+    cout << hours << " h " << minutes << " min" << endl;
+    return 0;
+}
+</script>
+  </div>
+  <details class="hint"><summary>💡 Hint</summary><p>Each hour is a group of 60 minutes. How many complete groups are there? How many minutes are left over?</p></details>
+  <div class="solution">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int total;
+    cin >> total;
+
+    int hours = total / 60;
+    int minutes = total % 60;
+    cout << hours << " h " << minutes << " min" << endl;
+    return 0;
+}
+</script>
+    <div class="explain"><p><code>/</code> counts the complete groups of 60 and <code>%</code> gives the rest. Here integer division is exactly what we want: 2.25 hours would not help.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================ 5. ORDER ============================ -->
+<section>
+<h2 id="order" data-toc="Which goes first?"><span class="num">5</span>Which operation goes first?</h2>
+<p>C++ follows an order, as in math. It is called <b>precedence</b>:</p>
+<table class="nice">
+  <tr><th>Order</th><th>Operators</th><th>Example</th></tr>
+  <tr><td>1st</td><td>parentheses <code>( )</code></td><td><code>(2 + 3) * 4</code> → 20</td></tr>
+  <tr><td>2nd</td><td><code>*</code> <code>/</code> <code>%</code></td><td><code>2 + 3 * 4</code> → 14</td></tr>
+  <tr><td>3rd</td><td><code>+</code> <code>-</code></td><td><code>8 - 6 / 2</code> → 5</td></tr>
+</table>
+<p>If two operators are in the same row, C++ groups them from <b>left to right</b>: <code>10 - 4 - 3</code> means <code>(10 - 4) - 3</code>, which is 3.</p>
+<div class="callout idea"><div class="ico">🤝</div><div><strong class="t">When in doubt, use parentheses</strong><p>They cost nothing, and they show what you mean to whoever reads your code.</p></div></div>
+<div class="quiz" data-activity="q-order">
+  <div class="q-tag">🤔 Predict</div>
+  <div class="q">What is the value of <code>20&nbsp;/&nbsp;2&nbsp;*&nbsp;5</code>?</div>
+  <div class="opts grid2">
+    <button class="opt" data-fb="That is <code>20 / (2 * 5)</code>. But <code>*</code> does not go before <code>/</code>: they are in the same row.">2</button>
+    <button class="opt" data-ok>50</button>
+    <button class="opt" data-fb="100 is 20 * 5: the division by 2 is missing.">100</button>
+    <button class="opt" data-fb="10 is only the first step, 20 / 2. Then it is multiplied by 5.">10</button>
+  </div>
+  <div class="explain"><p>From left to right: 20 / 2 = 10, and then 10 * 5 = <b>50</b>. To divide by the product, write the parentheses: <code>20 / (2 * 5)</code>.</p></div>
+</div>
+<div class="exercise predict" data-activity="p-order">
+  <h3>One step at a time</h3>
+  <p>In each line, find the operation that goes first and write its result. What does the program print?</p>
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << 6 + 4 / 2 << endl;
+    cout << (6 + 4) / 2 << endl;
+    cout << 20 - 8 - 2 << endl;
+    cout << 1 + 17 % 5 * 2 << endl;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">
+8
+5
+10
+5
+</script>
+  <div class="explain"><ul><li><code>6 + 4 / 2</code>: first 4 / 2 = 2, then 6 + 2 = <b>8</b>.</li><li><code>(6 + 4) / 2</code>: first the parentheses, 10, then 10 / 2 = <b>5</b>.</li><li><code>20 - 8 - 2</code>: from left to right, 12 - 2 = <b>10</b>.</li><li><code>1 + 17 % 5 * 2</code>: first 17 % 5 = 2, then 2 * 2 = 4, and at the end 1 + 4 = <b>5</b>.</li></ul></div>
+</div>
+</section>
+
+<!-- ============================ 6. CONVERSIONS ============================ -->
+<section class="wide">
+<h2 id="conversions" data-toc="Mixing and converting types"><span class="num">6</span>Mixing and converting types</h2>
+<p>To add an <code>int</code> and a <code>double</code>, C++ first turns the <code>int</code> into a <code>double</code>: 2 becomes 2.0. This change of type is a <b>conversion</b>. C++ does it <b>one operation at a time</b>, not for the whole expression:</p>
+<div class="figure">
+  <svg viewBox="0 0 520 226" width="100%" role="img" aria-label="5 / 2 + 1.5: first 5 / 2 gives the int 2; then 2 + 1.5 gives the double 3.5">
+    <g font-family="ui-monospace,Menlo,monospace" font-size="25" font-weight="800" text-anchor="middle" fill="#1b2130">
+      <rect x="24" y="16" width="132" height="46" rx="10" fill="#dbe8fe" stroke="#3b82f6" stroke-width="2"/><text x="90" y="48">5 / 2</text><text x="182" y="48">+</text><rect x="208" y="16" width="84" height="46" rx="10" fill="#ebe3fe" stroke="#8b5cf6" stroke-width="2"/><text x="250" y="48">1.5</text>
+      <path d="M90 64V92" stroke="#6b7385" stroke-width="2"/>
+      <rect x="60" y="94" width="60" height="46" rx="10" fill="#dbe8fe" stroke="#3b82f6" stroke-width="2"/><text x="90" y="126">2</text><text x="182" y="126">+</text><rect x="208" y="94" width="84" height="46" rx="10" fill="#ebe3fe" stroke="#8b5cf6" stroke-width="2"/><text x="250" y="126">1.5</text>
+      <path d="M170 142V170" stroke="#6b7385" stroke-width="2"/>
+      <rect x="128" y="172" width="84" height="46" rx="10" fill="#ebe3fe" stroke="#8b5cf6" stroke-width="2"/><text x="170" y="204">3.5</text>
+    </g>
+    <g font-family="-apple-system,Segoe UI,sans-serif" font-size="21" fill="#4b5365"><text x="316" y="112">int / int → int</text><text x="316" y="134">the .5 is lost here</text><text x="236" y="190">int + double → double</text><text x="236" y="212">2 becomes 2.0</text></g>
+  </svg>
+</div>
+<div class="quiz" data-activity="q-mixed">
+  <div class="q-tag">🤔 Predict</div>
+  <div class="q">What are the value and the type of <code>7&nbsp;/&nbsp;2&nbsp;*&nbsp;2.0</code>?</div>
+  <div class="opts grid2">
+    <button class="opt" data-fb="That would need 7 / 2 to be 3.5. But that division has two <code>int</code>s, and it is done before the <code>2.0</code> takes part.">7.0, a <code>double</code></button>
+    <button class="opt" data-fb="The value is right, but the last operation has a <code>double</code> operand, <code>2.0</code>.">6, an <code>int</code></button>
+    <button class="opt" data-ok>6.0, a <code>double</code></button>
+    <button class="opt" data-fb="3 is only the first step, 7 / 2. It still has to be multiplied by 2.0.">3, an <code>int</code></button>
+  </div>
+  <div class="explain"><p>From left to right: <code>7 / 2</code> is the <code>int</code> 3. Then <code>3 * 2.0</code> is the <code>double</code> 6.0.</p></div>
+</div>
+
+<h3>Asking for a conversion: <code>static_cast</code></h3>
+<p>With numbers you can write <code>7.0</code>. With a variable, you can’t write <code>total.0</code>. Instead, <code>static_cast&lt;double&gt;(total)</code> gives you the value of <code>total</code> as a <code>double</code>. Watch <b>where</b> it is used:</p>
+<div class="stepper" data-activity="step-mixed">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 7, b = 2;
+    double late, good;
+    late = static_cast<double>(a / b);
+    good = static_cast<double>(a) / b;
+    cout << late << " " << good << endl;
+    return 0;
+}
+</script>
+<script type="application/json">
+{ "title": "Convert before you divide", "ram": false,
+  "steps": [
+  { "line": 5, "new": [["a", "int", 7], ["b", "int", 2]], "msg": "<p>Two <span class='ty int'>int</span> variables.</p>" },
+  { "line": 6, "new": [["late", "double", null], ["good", "double", null]], "msg": "<p>Two <span class='ty double'>double</span> variables, without a value yet.</p>" },
+  { "line": 7, "set": {"late": "3.0"}, "msg": "<p><b>Too late.</b> First <code>a / b</code> is computed: the <code>int</code> 3. Converting it gives 3.0. The .5 doesn’t come back.</p>" },
+  { "line": 8, "set": {"good": "3.5"}, "msg": "<p><b>In time.</b> First <code>a</code> is converted: 7.0. Then <code>7.0 / b</code> has a <code>double</code> operand, so it gives 3.5. The box <code>a</code> doesn’t change: it still holds the <code>int</code> 7.</p>" },
+  { "line": 9, "out": "3 3.5\n", "msg": "<p>Same data and same operators. Only the moment of the conversion is different.</p>" }
+]}
+</script>
+</div>
+
+<div class="exercise" data-activity="ex-average">
+  <h3>The average trap</h3>
+  <p>The program reads two whole numbers: the <b>sum</b> of some grades and <b>how many</b> grades there are. With <code>23 3</code> it should print <code>Average: 7.66667</code>, but it prints 7. Fix the division. Don’t change the types of <code>sum</code> and <code>count</code>.</p>
+  <script type="application/json" class="ex-tests">[{"stdin": "23 3\n", "out": "Average: 7.66667"}, {"stdin": "17 2\n", "out": "Average: 8.5"}, {"stdin": "36 4\n", "out": "Average: 9"}]</script>
+  <div class="runnable" data-id="ex-average" data-title="Your turn" data-stdin="23 3">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int sum, count;
+    cin >> sum >> count;
+
+    double average = sum / count;
+    cout << "Average: " << average << endl;
+    return 0;
+}
+</script>
+  </div>
+  <details class="hint"><summary>💡 Hint</summary><p><code>average</code> is already a <code>double</code>, but the division has two <code>int</code> operands. Convert one of them <b>before</b> dividing.</p></details>
+  <div class="solution">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int sum, count;
+    cin >> sum >> count;
+
+    double average = static_cast<double>(sum) / count;
+    cout << "Average: " << average << endl;
+    return 0;
+}
+</script>
+    <div class="explain"><p>One conversion is enough: when one operand is a <code>double</code>, C++ converts the other. Converting <code>count</code> also works. The average has infinitely many decimals, and <code>cout</code> normally shows only 6 digits in total: <code>7.66667</code>.</p></div>
+  </div>
+</div>
+
+<h3>The other way: from <code>double</code> to <code>int</code></h3>
+<p>You know this one from lesson 1: an <code>int</code> drops the decimals. <code>static_cast&lt;int&gt;(3.99)</code> does the same, 3, and tells the reader that you did it on purpose.</p>
+
+<h3>🏁 Second stop: what you can do now</h3>
+<ul>
+  <li>Use <code>/</code> and <code>%</code> to split a number into groups.</li>
+  <li>Solve an expression <b>one operation at a time</b>, with its value and its type.</li>
+  <li>Convert a value <b>before</b> dividing.</li>
+</ul>
+<p>That is the heart of this lesson. The last part adds tools: shorter assignments, math functions, and the limits of numbers.</p>
+
+<h3>Extra practice</h3>
+<div class="exercise" data-activity="ex-temp">
+  <h3>Celsius to Fahrenheit</h3>
+  <p>Read a temperature in degrees Celsius (it may have decimals) and print it in Fahrenheit. In math, the formula is F = C × 9/5 + 32. Print only the number: for <code>100</code>, print <code>212</code>.</p>
+  <script type="application/json" class="ex-tests">[{"stdin": "100\n", "out": "212"}, {"stdin": "36.5\n", "out": "97.7"}, {"stdin": "-40\n", "out": "-40"}, {"stdin": "0\n", "out": "32"}]</script>
+  <div class="runnable" data-id="ex-temp" data-title="Your turn" data-stdin="100">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    // 1. Read the Celsius degrees
+
+    // 2. Compute the Fahrenheit degrees and print them
+
+    return 0;
+}
+</script>
+  </div>
+  <details class="hint"><summary>💡 Hint</summary><p>Which type can hold 36.5? And careful with <code>9 / 5</code>: which types do its operands have?</p></details>
+  <div class="solution">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    double celsius;
+    cin >> celsius;
+
+    double fahrenheit = celsius * 9 / 5 + 32;
+    cout << fahrenheit << endl;
+    return 0;
+}
+</script>
+    <div class="explain"><p>From left to right, <code>celsius * 9</code> is a <code>double</code>, so dividing it by 5 keeps the decimals. But <code>9 / 5 * celsius</code> starts with two <code>int</code>s: 9 / 5 is 1, and 100 degrees would become 132. You can also write <code>9.0 / 5</code>.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================ 7. REVIEW ============================ -->
+<section>
+<h2 id="review-types" data-toc="Review: types"><span class="num">7</span>Quick review</h2>
+<p>Paper and pencil again. Solve one operation at a time, and write the type of each result.</p>
+<div class="exercise predict" data-activity="p-review-types">
+  <h3>Almost the same</h3>
+  <p>The two expressions in the last <code>cout</code> look alike. What does the program print?</p>
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 9;
+    int b = 4;
+    cout << a / b << " " << a % b << endl;
+    cout << a / b * 2.0 << " " << a * 2.0 / b << endl;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">
+2 1
+4 4.5
+</script>
+  <div class="explain"><table class="trace"><tr><th>expression</th><th>first</th><th>then</th></tr><tr><td>a / b * 2.0</td><td>9 / 4 → 2 (int)</td><td>2 * 2.0 → 4.0 (double)</td></tr><tr><td>a * 2.0 / b</td><td>9 * 2.0 → 18.0 (double)</td><td>18.0 / 4 → 4.5 (double)</td></tr></table><p>In the first one, the decimals are lost before the <code>2.0</code> takes part. On the first line of the output, 4 fits twice in 9 and 1 is left over.</p></div>
+</div>
+</section>
+
+<!-- ============================ 8. SHORTCUTS ============================ -->
+<section>
+<h2 id="shortcuts" data-toc="Shortcuts: += and ++"><span class="num">8</span>Shortcuts: <code>+=</code>, <code>++</code> and <code>--</code></h2>
+<p>Changing a variable using its own value, as in <code>x = x + 5</code>, is so common that C++ has shortcuts:</p>
+<table class="nice">
+  <tr><th>Shortcut</th><th>Means</th><th>Read it as</th></tr>
+  <tr><td><code>x += 5;</code></td><td><code>x = x + 5;</code></td><td>add 5 to x</td></tr>
+  <tr><td><code>x -= 5;</code></td><td><code>x = x - 5;</code></td><td>subtract 5 from x</td></tr>
+  <tr><td><code>x++;</code></td><td><code>x = x + 1;</code></td><td>add 1 to x</td></tr>
+  <tr><td><code>x--;</code></td><td><code>x = x - 1;</code></td><td>subtract 1 from x</td></tr>
+</table>
+<p>There are also <code>*=</code>, <code>/=</code> and <code>%=</code>. In all of them, the <b>whole right side</b> is computed first: <code>x *= 2 + 1</code> means <code>x = x * (2 + 1)</code>.</p>
+<p>In this course, <code>x++;</code> and <code>x--;</code> always go alone, as a statement of their own.</p>
+<div class="exercise predict" data-activity="p-shortcuts">
+  <h3>Follow the points</h3>
+  <p>Write the value of <code>points</code> after each line. What does the program print?</p>
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int points = 5;
+    points += 3;
+    points *= 2 + 1;
+    points--;
+    points /= 2;
+    cout << points << endl;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">
+11
+</script>
+  <div class="explain"><table class="trace"><tr><th>after line</th><th>points</th></tr><tr><td>int points = 5;</td><td>5</td></tr><tr><td>points += 3;</td><td>8</td></tr><tr><td>points *= 2 + 1;</td><td>24</td></tr><tr><td>points--;</td><td>23</td></tr><tr><td>points /= 2;</td><td>11</td></tr></table><p>The third line multiplies by 3, not by 2. The last one is an integer division: 23 / 2 is 11.</p></div>
+</div>
+</section>
+
+<!-- ============================ 9. FUNCTIONS ============================ -->
+<section>
+<h2 id="functions" data-toc="Math functions"><span class="num">9</span>Using math functions</h2>
+<p>There is no operator for a square root. C++ has a <b>function</b> for it: a piece of code with a name, already written, that does one job. Using it is <b>calling</b> it. Click on each part:</p>
+<div class="figure">
+  <div class="anatomy" data-parts='[
+    ["double side =", "store", "#7c3aed", "The result is stored in a variable, as always."],
+    ["sqrt", "name", "#db2777", "<b>The name</b> of the function. <code>sqrt</code> comes from <i>square root</i>."],
+    ["(25)", "argument", "#ea580c", "<b>The argument</b> is the value you give to the function. It goes between parentheses, and it can be any expression: <code>sqrt(a + b)</code>. The function gives back a <b>result</b>, 5, which takes the place of the call."],
+    [";", "end", "#64748b", "<b>The semicolon</b> ends the statement."]
+  ]'></div>
+</div>
+<p>These four need <code>#include &lt;cmath&gt;</code> at the top of the program:</p>
+<table class="nice">
+  <tr><th>Call</th><th>Gives</th><th>Result</th></tr>
+  <tr><td><code>sqrt(16)</code></td><td>the square root</td><td>4</td></tr>
+  <tr><td><code>pow(2, 3)</code></td><td>a power: 2³. Two arguments, separated by a comma</td><td>8</td></tr>
+  <tr><td><code>abs(-7)</code></td><td>the absolute value: without the minus sign</td><td>7</td></tr>
+  <tr><td><code>round(2.6)</code></td><td>the nearest whole number</td><td>3</td></tr>
+</table>
+<p><code>sqrt</code>, <code>pow</code> and <code>round</code> give a <code>double</code>, even when the result has no decimals. Run it, and then change the arguments:</p>
+<div class="runnable" data-id="math" data-title="Math functions">
+<script type="text/x-c++">
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double area = 30.25;
+    double side = sqrt(area);
+    cout << "Side: " << side << endl;
+    cout << "Rounded: " << round(side) << endl;
+    cout << "Volume: " << pow(side, 3) << endl;
+    return 0;
+}
+</script>
+</div>
+<div class="quiz" data-activity="q-call">
+  <div class="q-tag">🤔 Predict</div>
+  <div class="q">What does this code print?</div>
+  <pre class="code">
+double x = 25;
+sqrt(x);
+cout &lt;&lt; x &lt;&lt; endl;
+</pre>
+  <div class="opts grid2">
+    <button class="opt" data-fb="The function computes 5, but nobody stores it. The box <code>x</code> doesn't change.">5</button>
+    <button class="opt" data-ok>25</button>
+    <button class="opt" data-fb="It compiles. The compiler may only warn you that the result is not used.">Compile error</button>
+    <button class="opt" data-fb="625 is 25 * 25, the square. And in any case, <code>x</code> never gets a new value.">625</button>
+  </div>
+  <div class="explain"><p><code>sqrt(x)</code> receives the value of <code>x</code> and gives back a result, but it doesn’t change <code>x</code>. Here the 5 is lost. To keep it, store it: <code>x = sqrt(x);</code>.</p></div>
+</div>
+<div class="exercise" data-activity="ex-hypotenuse">
+  <h3>How long is the ladder?</h3>
+  <p>A ladder leans against a wall. Read the <b>height</b> it reaches on the wall and the <b>distance</b> from its foot to the wall, in meters. Print its length, √(height² + distance²). For <code>4 3</code>, print <code>Length: 5</code>.</p>
+  <script type="application/json" class="ex-tests">[{"stdin": "4 3\n", "out": "Length: 5"}, {"stdin": "2.4 0.7\n", "out": "Length: 2.5"}, {"stdin": "12 5\n", "out": "Length: 13"}]</script>
+  <div class="runnable" data-id="ex-hypotenuse" data-title="Your turn" data-stdin="4 3">
+<script type="text/x-c++">
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double height, distance;
+    cin >> height >> distance;
+
+    double length = 0;   // replace the 0
+    cout << "Length: " << length << endl;
+    return 0;
+}
+</script>
+  </div>
+  <details class="hint"><summary>💡 Hint</summary><p>The square of <code>height</code> is <code>height * height</code>. The whole sum is the argument of <code>sqrt</code>.</p></details>
+  <div class="solution">
+<script type="text/x-c++">
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double height, distance;
+    cin >> height >> distance;
+
+    double length = sqrt(height * height + distance * distance);
+    cout << "Length: " << length << endl;
+    return 0;
+}
+</script>
+    <div class="explain"><p>First the argument is computed, 16 + 9 = 25, and then <code>sqrt</code> receives it. Adding two roots, <code>sqrt(height * height) + sqrt(distance * distance)</code>, gives 7: the ladder would be as long as the height plus the distance.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================ 10. LIMITS ============================ -->
+<section>
+<h2 id="limits" data-toc="Limits and mistakes"><span class="num">10</span>When numbers don’t fit</h2>
+<p>A box has a fixed size, so it can’t hold just any number. On this page, as on most computers, the largest <code>int</code> is <b>2147483647</b>, a bit more than 2 billion. Try to add 1 to it:</p>
+<div class="figure">
+  <div class="boxlab" data-activity="boxlab-limit" data-name="big" data-init="2147483647" data-presets='["big + 1", "big - 1", "big / 2"]'></div>
+</div>
+
+<h3>Overflow</h3>
+<p>If the result of a calculation doesn’t fit in an <code>int</code>, there is an <b>overflow</b>. It is an error, and C++ doesn’t say what happens next.</p>
+<div class="callout bug"><div class="ico">🐞</div><div><strong class="t">An area of 2500 million</strong><p>A square piece of land has sides of 50000 meters. The program compiles, and you may get no warning at all. Run it:</p></div></div>
+<div class="runnable" data-varies data-id="overflow" data-title="Overflow">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int side = 50000;
+    int area = side * side;
+    cout << "Area: " << area << endl;
+    return 0;
+}
+</script>
+</div>
+<p>Don’t try to explain or predict that number: another computer may give a different one. Before you choose <code>int</code>, ask how big the <b>result</b> can be.</p>
+<p>If you need bigger whole numbers, there is another type:</p>
+<div class="callout idea"><div class="ico">📏</div><div><strong class="t">Optional: a bigger box</strong><p><code>long long</code> also holds whole numbers, and it reaches at least 9 × 10¹⁸. Here <code>side</code> must be a <code>long long</code> too: if both operands are <code>int</code>, the product is computed as an <code>int</code> and it overflows before it is stored.</p></div></div>
+
+<h3>A <code>double</code> is not exact</h3>
+<p>A <code>double</code> keeps about 15 digits, and it can’t store most decimal numbers exactly: on practically every computer, 0.29 is stored as a tiny bit less. You rarely notice, until you drop the decimals:</p>
+<div class="runnable" data-id="cents" data-title="Where is the missing cent?">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    double price = 0.29;
+    int cents = price * 100;
+    cout << price * 100 << endl;
+    cout << cents << endl;
+    return 0;
+}
+</script>
+</div>
+<p>The product is 28.99999… <code>cout</code> rounds what it shows, but the <code>int</code> drops the decimals.</p>
+<div class="quiz" data-activity="q-cents">
+  <div class="q-tag">🎯 Choose</div>
+  <div class="q">With <code>price</code> equal to 0.29, which line stores 29 in <code>cents</code>?</div>
+  <div class="opts">
+    <button class="opt" data-fb="This also drops the decimals of 28.99999…: it stores 28. It only says that you do it on purpose."><code>int cents = static_cast&lt;int&gt;(price * 100);</code></button>
+    <button class="opt" data-ok><code>int cents = round(price * 100);</code></button>
+    <button class="opt" data-fb="First <code>price</code> loses its decimals and becomes 0. Then 0 * 100 is 0."><code>int cents = static_cast&lt;int&gt;(price) * 100;</code></button>
+    <button class="opt" data-fb="<code>price</code> is already a <code>double</code>, so nothing changes: it stores 28."><code>int cents = price * 100.0;</code></button>
+  </div>
+  <div class="explain"><p><code>round</code> goes to the <b>nearest</b> whole number, 29, before the value is stored. Remember to include <code>&lt;cmath&gt;</code>.</p></div>
+</div>
+
+<h3>Other common mistakes</h3>
+<table class="nice">
+  <tr><th>You wrote</th><th>What’s wrong</th></tr>
+  <tr><td><code>total / people</code>, and <code>people</code> is 0</td><td>Dividing an <code>int</code> by zero is an error, and so is <code>total % people</code>. On this page the program stops. Another computer may print a meaningless number.</td></tr>
+  <tr><td><code>1 / 2 * base * height</code></td><td><code>1 / 2</code> is 0, so the result is always 0. Write <code>base * height / 2.0</code>.</td></tr>
+  <tr><td><code>2(a + b)</code></td><td>It doesn’t compile. The multiplication sign is never left out: <code>2 * (a + b)</code>.</td></tr>
+  <tr><td><code>3 ^ 2</code></td><td>It compiles, but <code>^</code> is not a power in C++: the result is 1. Write <code>3 * 3</code> or <code>pow(3, 2)</code>.</td></tr>
+</table>
+</section>
+
+<!-- ============================ 11. PRACTICE IN YOUR IDE ============================ -->
+<section>
+<h2 id="practice" data-toc="Practice in your IDE"><span class="num">11</span>Practice in your IDE</h2>
+<p>Work as in <a href="00-first-program.html#practice">lesson 0</a>: one project per problem, a few lines at a time, and hints before the solution. Check your program with all the <b>test cases</b>: in this lesson, a wrong division can hide behind an example with an exact result.</p>
+
+<div class="ide-group">✍️ Write the program</div>
+
+<div class="ide-ex">
+  <header><span class="pid">P1</span><h3>Hours, minutes and seconds</h3><span class="level"><i>★☆☆</i> warm-up</span></header>
+  <p>Read a time in seconds (a whole number) and print it in hours, minutes and seconds.</p>
+  <div class="io"><div><b>Example input</b><pre>7384</pre></div><div><b>Expected output</b><pre>2 h 3 min 4 s</pre></div></div>
+  <p class="uses">Uses: <code>/</code>, <code>%</code>, <code>int</code>, <code>cin</code>.</p>
+  <script type="application/json" class="ide-tests">[{"stdin":"59","out":"0 h 0 min 59 s"},{"stdin":"3600","out":"1 h 0 min 0 s"},{"stdin":"86399","out":"23 h 59 min 59 s"}]</script>
+  <div class="ide-help">
+    <div class="hint"><p>One hour has 3600 seconds. First take out the complete hours. How many seconds are left over? Work with <b>those</b> seconds to find the minutes, and then the seconds.</p></div>
+    <div class="hint"><p>Fill in the blanks:</p>
+<pre class="code">
+int hours = total / ____;
+int rest = total ____ 3600;   // what the hours leave
+int minutes = rest / ____;
+int seconds = ____ % 60;
+</pre></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int total;
+    cin >> total;
+
+    int hours = total / 3600;
+    int rest = total % 3600;   // what the hours leave
+    int minutes = rest / 60;
+    int seconds = rest % 60;
+
+    cout << hours << " h " << minutes << " min " << seconds << " s" << endl;
+    return 0;
+}
+</script>
+      <div class="explain">
+        <p><b>Why it works.</b> Each <code>/</code> counts complete groups and each <code>%</code> passes on what is left. With 7384: 2 hours are 7200 seconds and leave 184. In 184 there are 3 minutes, and 4 seconds are left.</p>
+        <p><b>Common mistakes</b></p>
+        <ul><li>Computing the minutes as <code>total / 60</code>: that gives 123, all the minutes in the total, including those of the hours.</li>
+        <li>Using <code>double</code>: <code>%</code> doesn’t compile, and the divisions keep decimals that we don’t want.</li></ul>
+        <p><b>Follow-up.</b> Add the days: with 90061 seconds, print <code>1 d 1 h 1 min 1 s</code>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ide-ex">
+  <header><span class="pid">P2</span><h3>Road trip</h3><span class="level"><i>★★☆</i> practice</span></header>
+  <p>Some friends share the cost of the fuel for a trip. Read the distance in km, how many km the car travels with one liter, the price of one liter, and the number of people in the car, <b>including the driver</b>. Only the number of people is always whole. Print the liters needed, the total cost and how much each person pays.</p>
+  <div class="io"><div><b>Example input</b><pre>450 15 1.2 3</pre></div><div><b>Expected output</b><pre>Fuel needed: 30 liters
+Total cost: 36
+Each person pays: 12</pre></div></div>
+  <p class="uses">Uses: choosing types, a variable for each step, division with decimals.</p>
+  <script type="application/json" class="ide-tests">[{"stdin":"100 20 1.5 2","out":"Fuel needed: 5 liters\nTotal cost: 7.5\nEach person pays: 3.75"},{"stdin":"300 12.5 1.1 4","out":"Fuel needed: 24 liters\nTotal cost: 26.4\nEach person pays: 6.6"},{"stdin":"90 12 1.2 2","out":"Fuel needed: 7.5 liters\nTotal cost: 9\nEach person pays: 4.5"}]</script>
+  <div class="ide-help">
+    <div class="hint"><p>Choose the type of each input: <b>can it have decimals?</b> Then compute in steps, each one in its own variable: first the liters, then the total cost, and at the end the share of each person.</p></div>
+    <div class="hint"><p>Fill in the blanks:</p>
+<pre class="code">
+double distanceKm, kmPerLiter, pricePerLiter;
+____ people;
+cin &gt;&gt; distanceKm &gt;&gt; kmPerLiter &gt;&gt; pricePerLiter &gt;&gt; people;
+
+double liters = ____ / ____;
+double totalCost = liters * ____;
+double share = ____ / people;
+</pre></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    double distanceKm, kmPerLiter, pricePerLiter;
+    int people;
+    cin >> distanceKm >> kmPerLiter >> pricePerLiter >> people;
+
+    double liters = distanceKm / kmPerLiter;
+    double totalCost = liters * pricePerLiter;
+    double share = totalCost / people;
+
+    cout << "Fuel needed: " << liters << " liters" << endl;
+    cout << "Total cost: " << totalCost << endl;
+    cout << "Each person pays: " << share << endl;
+    return 0;
+}
+</script>
+      <div class="explain">
+        <p><b>Why it works.</b> <code>people</code> is an <code>int</code>, but <code>totalCost / people</code> keeps its decimals, because <code>totalCost</code> is a <code>double</code>. No <code>static_cast</code> is needed.</p>
+        <p><b>Common mistakes</b></p>
+        <ul><li>Reading the distance and the km per liter as <code>int</code>. The example still works, because 450 / 15 is exact. The test with 90 and 12 reveals it: it prints 7 liters instead of 7.5.</li>
+        <li>Multiplying the distance by the km per liter: 6750 liters should make you suspicious.</li></ul>
+        <p><b>Follow-up.</b> The driver doesn’t pay. Divide the cost among the others. Which number of people can’t you use now?</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ide-ex">
+  <header><span class="pid">P3</span><h3>Take a date apart</h3><span class="level"><i>★★☆</i> practice</span></header>
+  <p>Some systems store a date as one whole number: four digits for the year, two for the month and two for the day. So 20270315 is March 15, 2027. Read a date like this and print its three parts. If the month or the day starts with 0, don’t print that 0.</p>
+  <div class="io"><div><b>Example input</b><pre>20270315</pre></div><div><b>Expected output</b><pre>Year: 2027
+Month: 3
+Day: 15</pre></div></div>
+  <p class="uses">Uses: <code>/</code> and <code>%</code> with 100 and 10000.</p>
+  <script type="application/json" class="ide-tests">[{"stdin":"20281231","out":"Year: 2028\nMonth: 12\nDay: 31"},{"stdin":"19990704","out":"Year: 1999\nMonth: 7\nDay: 4"},{"stdin":"20301001","out":"Year: 2030\nMonth: 10\nDay: 1"}]</script>
+  <div class="ide-help">
+    <div class="hint"><p><code>number % 10</code> gives the last digit and <code>number / 10</code> gives the rest. What gives you the last <b>two</b> digits? And how do you remove them?</p></div>
+    <div class="hint"><p>With 20270315:</p>
+      <table class="trace"><tr><th>expression</th><th>value</th></tr><tr><td>date % 100</td><td>15</td></tr><tr><td>date / 100</td><td>202703</td></tr><tr><td>date / 100 % 100</td><td>?</td></tr><tr><td>date / 10000</td><td>?</td></tr></table></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int date;
+    cin >> date;
+
+    int day = date % 100;
+    int month = date / 100 % 100;
+    int year = date / 10000;
+
+    cout << "Year: " << year << endl;
+    cout << "Month: " << month << endl;
+    cout << "Day: " << day << endl;
+    return 0;
+}
+</script>
+      <div class="explain">
+        <p><b>Why it works.</b> Dividing by 100 removes the last two digits, and the remainder of 100 keeps only them. For the month, <code>/</code> and <code>%</code> go from left to right: first the day is removed (202703), and then the last two digits are kept (03, which is 3).</p>
+        <p><b>Common mistakes</b></p>
+        <ul><li>Writing <code>date % 10000</code> for the month: that gives 315, the month and the day together.</li>
+        <li>Expecting <code>03</code>: an <code>int</code> stores the number 3, not the way it was written.</li></ul>
+        <p><b>Follow-up.</b> Do the opposite: read a year, a month and a day, and build the number.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ide-ex">
+  <header><span class="pid">P4</span><h3>Paying with coins</h3><span class="level"><i>★★★</i> challenge</span></header>
+  <p>Read an amount in dollars, with at most two decimals. Pay it with coins of 1 dollar and of 25, 10, 5 and 1 cents. Use as many 1-dollar coins as possible, then as many 25-cent coins as possible, and so on. Print how many coins of each kind you need.</p>
+  <div class="io"><div><b>Example input</b><pre>4.35</pre></div><div><b>Expected output</b><pre>1 dollar: 4
+25 cents: 1
+10 cents: 1
+5 cents: 0
+1 cent: 0</pre></div></div>
+  <p class="uses">Uses: <code>round</code>, <code>/</code>, <code>%=</code>, <code>double</code> to <code>int</code>.</p>
+  <script type="application/json" class="ide-tests">[{"stdin":"0.41","out":"1 dollar: 0\n25 cents: 1\n10 cents: 1\n5 cents: 1\n1 cent: 1"},{"stdin":"2.9","out":"1 dollar: 2\n25 cents: 3\n10 cents: 1\n5 cents: 1\n1 cent: 0"},{"stdin":"0.29","out":"1 dollar: 0\n25 cents: 1\n10 cents: 0\n5 cents: 0\n1 cent: 4"}]</script>
+  <div class="ide-help">
+    <div class="hint"><p>Decimals make this problem hard, so remove them at the start: work with the total in <b>cents</b>, as an <code>int</code>. Remember what happened to 0.29 in section 10. Then, for each coin: how many fit, and how many cents are left?</p></div>
+    <div class="hint"><p>Every coin uses the same two steps. Fill in the blanks:</p>
+<pre class="code">
+double amount;
+cin &gt;&gt; amount;
+int cents = ____(amount * 100);
+
+int dollars = cents / 100;
+cents %= 100;                // what is left to pay
+int quarters = cents / ____;
+cents %= ____;
+// … the same for 10 and 5
+</pre></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double amount;
+    cin >> amount;
+    int cents = round(amount * 100);
+
+    int dollars = cents / 100;
+    cents %= 100;
+    int quarters = cents / 25;
+    cents %= 25;
+    int dimes = cents / 10;
+    cents %= 10;
+    int nickels = cents / 5;
+    cents %= 5;
+
+    cout << "1 dollar: " << dollars << endl;
+    cout << "25 cents: " << quarters << endl;
+    cout << "10 cents: " << dimes << endl;
+    cout << "5 cents: " << nickels << endl;
+    cout << "1 cent: " << cents << endl;
+    return 0;
+}
+</script>
+      <div class="explain">
+        <p><b>Why it works.</b> <code>/</code> counts the coins that fit and <code>%=</code> leaves in <code>cents</code> only what is still to be paid. What is left at the end is paid with 1-cent coins.</p>
+        <table class="trace"><tr><th>after the line</th><th>coins</th><th>cents</th></tr>
+          <tr><td>int cents = round(amount * 100);</td><td>–</td><td>435</td></tr>
+          <tr><td>dollars, cents %= 100;</td><td>4</td><td>35</td></tr>
+          <tr><td>quarters, cents %= 25;</td><td>1</td><td>10</td></tr>
+          <tr><td>dimes, cents %= 10;</td><td>1</td><td>0</td></tr></table>
+        <p><b>Common mistakes</b></p>
+        <ul><li>Forgetting <code>round</code>: 4.35 * 100 is a little less than 435, so the <code>int</code> stores 434 and one cent disappears.</li>
+        <li>Forgetting <code>cents %= 100;</code>: the money already paid with dollars is paid again with the other coins.</li></ul>
+        <p><b>Follow-up.</b> Add a 50-cent coin. Where do the two new lines go?</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ide-group">🔍 Read the program</div>
+
+<div class="ide-ex reading">
+  <header><span class="pid">R1</span><h3>Where did the decimals go?</h3><span class="level"><i>★★☆</i> practice</span></header>
+  <pre class="code">
+double x = 10 / 4;
+double y = 10 / 4.0;
+int z = y * 2;
+double w = z / 4;
+cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; " " &lt;&lt; z &lt;&lt; " " &lt;&lt; w &lt;&lt; endl;
+</pre>
+  <ul class="qs">
+    <li>What are the four values printed?</li>
+    <li>How would you change the first and the fourth line so that <code>x</code> and <code>w</code> keep their decimals?</li>
+  </ul>
+  <div class="ide-help">
+    <div class="hint"><p>For each line, forget the variable on the left at first. Compute the right side by looking only at the types of its operands. Then store the result.</p></div>
+    <div class="hint"><p><code>10 / 4</code> has two <code>int</code>s. <code>10 / 4.0</code> has a <code>double</code>. In the fourth line, what is the type of <code>z</code>?</p></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    double x = 10 / 4;
+    double y = 10 / 4.0;
+    int z = y * 2;
+    double w = z / 4;
+    cout << x << " " << y << " " << z << " " << w << endl;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">2 2.5 5 1</script>
+      <div class="explain">
+        <table class="trace"><tr><th>line</th><th>right side</th><th>stored</th></tr>
+          <tr><td>double x = 10 / 4;</td><td>int / int → 2</td><td>x = 2.0</td></tr>
+          <tr><td>double y = 10 / 4.0;</td><td>int / double → 2.5</td><td>y = 2.5</td></tr>
+          <tr><td>int z = y * 2;</td><td>double * int → 5.0</td><td>z = 5</td></tr>
+          <tr><td>double w = z / 4;</td><td>int / int → 1</td><td>w = 1.0</td></tr></table>
+        <p><b>The change:</b> make one operand a <code>double</code>, with <code>10 / 4.0</code> and <code>z / 4.0</code>. Now it prints <code>2.5 2.5 5 1.25</code>. For <code>w</code>, <code>static_cast&lt;double&gt;(z) / 4</code> also works.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ide-ex reading">
+  <header><span class="pid">R2</span><h3>What does it do to a number?</h3><span class="level"><i>★★☆</i> practice</span></header>
+  <pre class="code">
+int n = 472;
+int a = n % 10;
+n /= 10;
+int b = n % 10;
+n /= 10;
+cout &lt;&lt; a &lt;&lt; b &lt;&lt; n &lt;&lt; endl;
+n += a + b;
+cout &lt;&lt; n &lt;&lt; endl;
+</pre>
+  <ul class="qs">
+    <li>Make a table with <code>n</code>, <code>a</code> and <code>b</code>. What are the two lines printed?</li>
+    <li>What does the program do with any number of three digits?</li>
+    <li>Now start with 120. Is the first line the number 21?</li>
+  </ul>
+  <div class="ide-help">
+    <div class="hint"><p>Remember: <code>% 10</code> gives the last digit and <code>/ 10</code> removes it. Write a new row in the table each time a variable changes.</p></div>
+    <div class="hint"><p>The first three rows:</p>
+      <table class="trace"><tr><th>after the line</th><th>n</th><th>a</th><th>b</th></tr><tr><td>int n = 472;</td><td>472</td><td>–</td><td>–</td></tr><tr><td>int a = n % 10;</td><td>472</td><td>2</td><td>–</td></tr><tr><td>n /= 10;</td><td>47</td><td>2</td><td>–</td></tr></table></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n = 472;
+    int a = n % 10;
+    n /= 10;
+    int b = n % 10;
+    n /= 10;
+    cout << a << b << n << endl;
+    n += a + b;
+    cout << n << endl;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">
+274
+13
+</script>
+      <div class="explain">
+        <table class="trace"><tr><th>after the line</th><th>n</th><th>a</th><th>b</th></tr>
+          <tr><td>int n = 472;</td><td>472</td><td>–</td><td>–</td></tr>
+          <tr><td>int a = n % 10;</td><td>472</td><td>2</td><td>–</td></tr>
+          <tr><td>n /= 10;</td><td>47</td><td>2</td><td>–</td></tr>
+          <tr><td>int b = n % 10;</td><td>47</td><td>2</td><td>7</td></tr>
+          <tr><td>n /= 10;</td><td>4</td><td>2</td><td>7</td></tr>
+          <tr><td>n += a + b;</td><td>13</td><td>2</td><td>7</td></tr></table>
+        <ul><li><b>What it does:</b> it prints the digits in reverse order, and then the sum of the digits.</li>
+        <li><b>With 120</b> it prints <code>021</code>. It is not the number 21, but three digits printed one after another: 0, 2 and 1. The second line is 3.</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ide-ex reading">
+  <header><span class="pid">R3</span><h3>It compiles, but it’s wrong</h3><span class="level"><i>★★★</i> challenge</span></header>
+  <p>This program should convert 98.6 °F to Celsius (37 °C) and compute the average of two grades (8.5).</p>
+  <pre class="code">
+double fahrenheit = 98.6;
+double celsius = 5 / 9 * (fahrenheit - 32);
+int grade1 = 8;
+int grade2 = 9;
+double average = grade1 + grade2 / 2;
+cout &lt;&lt; celsius &lt;&lt; " " &lt;&lt; average &lt;&lt; endl;
+</pre>
+  <ul class="qs">
+    <li>What does it really print?</li>
+    <li>Two lines are wrong. One of them has <b>two</b> mistakes. Explain them.</li>
+    <li>Repair them. In the original program, does the first result change with other temperatures above 32 °F?</li>
+  </ul>
+  <div class="ide-help">
+    <div class="hint"><p>Solve each expression one operation at a time. Which operation goes first in each line, and which types do its operands have?</p></div>
+    <div class="hint"><p>In <code>5 / 9 * (fahrenheit - 32)</code>, the parentheses give 66.6. Then, from left to right, comes <code>5 / 9</code>, with two <code>int</code>s. In the average, what is divided by 2?</p></div>
+    <div class="answer">
+<script type="text/x-c++">
+#include <iostream>
+using namespace std;
+
+int main() {
+    double fahrenheit = 98.6;
+    double celsius = 5 / 9 * (fahrenheit - 32);
+    int grade1 = 8;
+    int grade2 = 9;
+    double average = grade1 + grade2 / 2;
+    cout << celsius << " " << average << endl;
+    return 0;
+}
+</script>
+<script type="text/plain" class="expected">0 12</script>
+      <div class="explain">
+        <table class="trace"><tr><th>expression</th><th>first</th><th>then</th></tr>
+          <tr><td>5 / 9 * 66.6</td><td>5 / 9 → 0</td><td>0 * 66.6 → 0.0</td></tr>
+          <tr><td>grade1 + grade2 / 2</td><td>9 / 2 → 4</td><td>8 + 4 → 12</td></tr></table>
+        <ul><li><b>celsius</b>: <code>5 / 9</code> is an integer division and gives 0, so the result is 0 for <b>any</b> temperature above 32 °F. (Below 32 you may even see <code>-0</code>: zero times a negative number.) Write <code>5.0 / 9 * (fahrenheit - 32)</code>.</li>
+        <li><b>average</b> has two mistakes. The parentheses are missing, so only <code>grade2</code> is divided. And the division has two <code>int</code>s. Write <code>(grade1 + grade2) / 2.0</code>.</li></ul>
+        <p>Now it prints <code>37 8.5</code>. An average of 12 for two grades below 10 is impossible: always compare the output with what you expect.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============================ 12. SUMMARY ============================ -->
+<section>
+<h2 id="summary" data-toc="Summary"><span class="num">12</span>Summary</h2>
+<div class="summary-grid">
+  <div><b>🎯 Expression</b>It has a value and a type. The operands decide the type.</div>
+  <div><b>➗ Division</b><code>7 / 2</code> is 3. <code>7.0 / 2</code> is 3.5. The variable that receives it doesn’t matter.</div>
+  <div><b>🍪 Remainder</b><code>17 % 5</code> is 2: what is left over. Only for whole numbers.</div>
+  <div><b>🔢 Order</b><code>( )</code>, then <code>* / %</code>, then <code>+ -</code>. In a tie, from left to right.</div>
+  <div><b>🔄 Convert</b><code>static_cast&lt;double&gt;(total) / count</code>: convert <b>before</b> you divide.</div>
+  <div><b>⚡ Shortcuts</b><code>x += 5;</code> adds 5 to x. <code>x++;</code> adds 1.</div>
+  <div><b>🧮 Functions</b><code>sqrt</code>, <code>pow</code>, <code>abs</code> and <code>round</code>, with <code>#include &lt;cmath&gt;</code>. Store the result.</div>
+  <div><b>⚠️ Careful</b>An overflow and an integer division by zero are errors: their result can’t be predicted.</div>
+</div>
+<div class="next-lesson">
+  <div><small>Next lesson</small><b>3 · Text, input and output</b><br><small>Joining and reading text, and presenting results neatly.</small></div>
+  <span class="soon">Coming soon</span>
+</div>
+</section>
+
+</article>
+</div>
+
+<footer class="foot">C++ from Scratch · Structured programming · Your progress is saved only in this browser.</footer>
+</body>
+</html>

@@ -51,8 +51,14 @@ const RULES = [
     `With braces <code>{ }</code>, C++ won't let you store a value that would lose information (for example, <code>3.7</code> in an <code>int</code>). It's a useful safety net!`],
   [/implicit conversion from '(\w+)' to '(\w+)' changes value from (\S+) to (\S+)/, m =>
     `You store <code>${m[3]}</code> (a <code>${m[1]}</code>) in an <code>${m[2]}</code>, and the value changes to <code>${m[4]}</code>. Information is lost.`],
-  [/overflow in conversion|overflow in expression|implicit conversion from '(\w+)' to '(\w+)' changes value|integer overflow/, () =>
-    `The value doesn't fit in the variable's type: it <b>overflows</b> and a different number gets stored.`],
+  [/overflow in expression|integer overflow/, () =>
+    `The result of this calculation doesn't fit in its type: it <b>overflows</b>. That is an error, and the result is <b>unpredictable</b>.`],
+  [/overflow in conversion|implicit conversion from '[\w ]+' to '[\w ]+' changes value/, () =>
+    `The variable's type <b>can't hold this exact value</b>, so a different number gets stored.`],
+  [/invalid operands to binary expression \('(?:int|double)' and '(?:int|double)'\)|invalid operands of types ['‘](?:int|double)['’] and ['‘](?:int|double)['’] to binary ['‘]operator[%^]['’]/, () =>
+    `This operator doesn't work with a <code>double</code>. The remainder <code>%</code> is only for <b>whole numbers</b>, and <code>^</code> is not a power: use <code>pow</code>.`],
+  [/division by zero is undefined|remainder by zero is undefined|division by zero/, () =>
+    `Here the number after <code>/</code> or <code>%</code> is <b>zero</b>. With whole numbers that is an error, and the result is <b>unpredictable</b>.`],
   [/invalid digit|invalid suffix .* on (integer|floating) constant|unable to find numeric literal operator/, () =>
     `There's a number stuck to letters. If it's a variable name, remember that names <b>cannot start with a digit</b>.`],
   [/expected unqualified-id|expected primary-expression|expected identifier/, () =>

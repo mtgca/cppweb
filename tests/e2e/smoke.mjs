@@ -199,9 +199,33 @@ try {
   const state = await evaluate(`document.querySelector('a.mod[href*="01-variables"] .state').textContent`);
   check("home: activities removed from a lesson don't count", now.count > 0 && now.count < now.total && state === `${now.count} of ${now.total} activities`, state + JSON.stringify(now));
 
+  // Lesson 2
+  await open("/lessons/01-variables.html");
+  await evaluate(`document.querySelector(".next-lesson a").click()`); await sleep(1500);
+  check("lesson 2: opens from the end of lesson 1", await evaluate(`document.body.dataset.lesson === "02-operators" && document.querySelectorAll(".toc li").length === 12`));
+  check("lesson 2: every component rendered", await evaluate(`["runnable:.rn-head", "stepper:.sp-body", "quiz:.fb", "boxlab:.token", "anatomy:.part", "exercise:.ex-tag", "ide-ex:.ih-steps"]
+    .every(p => { const [c, inner] = p.split(":"), all = [...document.querySelectorAll("." + c)]; return all.length > 0 && all.every(e => e.querySelector(inner)); })`));
+  const limit = `document.querySelector('[data-activity="boxlab-limit"]')`;
+  await evaluate(`[...${limit}.querySelectorAll(".presets button")].find(b => b.textContent === "big + 1").click()`);
+  check("lesson 2: the largest int plus 1 is rejected, not wrapped around", await evaluate(`/doesn't fit/.test(${limit}.querySelector(".say").textContent) && ${limit}.querySelector(".hist").textContent.endsWith(": 2147483647")`));
+  check("lesson 2: an overflow in a middle step is rejected too", await evaluate(`(() => { const e = ${limit}, i = e.querySelector("input");
+    return ["big + 1 - 1", "0.0 / 0.0", "big / 0.0"].every(x => { i.value = x; e.querySelector(".btn").click(); return e.querySelector(".say").classList.contains("bad"); }) &&
+      e.querySelector(".hist").textContent.endsWith(": 2147483647"); })()`));
+  const l2 = `document.querySelector('[data-activity="ex-average"]')`;
+  const l2code = code => evaluate(`(() => { const ta = ${l2}.querySelector("textarea"); ta.value = ta.value.replace(/double average = .*;/, ${JSON.stringify("double average = ")} + ${JSON.stringify(code)} + ";"); ta.dispatchEvent(new Event("input")); ${l2}.querySelector(".check").click(); })()`);
+  await l2code("sum % 2.0");
+  check("lesson 2: % with a double is explained", await waitFor(`/only for whole numbers/.test(${l2}.querySelector(".rn-help").textContent)`, 90000), await evaluate(`${l2}.querySelector(".rn-help").textContent`));
+  await l2code("static_cast<double>(sum) / count");
+  check("lesson 2: static_cast passes the average exercise", await waitFor(`${l2}.classList.contains("done")`, 60000), await evaluate(`${l2}.querySelector(".rn-help").textContent`));
+  await evaluate(`scrollTo(0, 0); document.querySelector(".pv-toggle").click()`);
+  check("lesson 2: works as slides", await evaluate(`(() => { const n = +document.querySelector(".pv-count").textContent.split("/")[1];
+    for (let i = 1; i < n; i++) document.querySelector(".pv-next").click(); return n > 30 && document.querySelector(".next-lesson").checkVisibility(); })()`));
+  await evaluate(`document.querySelector(".pv-toggle").click()`);
+  check("lesson 2: no JS errors", errors.length === 0, errors.join(" | "));
+
   // Phones: nothing sticks out sideways
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
-  for (const path of ["/", "/lessons/00-first-program.html", "/lessons/01-variables.html"]) {
+  for (const path of ["/", "/lessons/00-first-program.html", "/lessons/01-variables.html", "/lessons/02-operators.html"]) {
     await open(path);
     const w = await evaluate(`document.documentElement.scrollWidth`);
     check(`phone: ${path} fits in 390 px`, w <= 390, `${w} px`);
