@@ -214,9 +214,20 @@ int main() {
 <ul>
   <li>Only letters, digits and the underscore <code>_</code>. No spaces, no accents, and no symbols such as <code>-</code> or <code>$</code>. (Some compilers accept accents and others don’t, so we never use them.)</li>
   <li>It <b>cannot</b> start with a digit.</li>
-  <li>It <b>cannot</b> be a word that C++ reserves for itself, such as <code>int</code> or <code>return</code>.</li>
+  <li>It <b>cannot</b> be a <b>reserved word</b>: a word that already has a meaning in C++, such as <code>int</code> or <code>return</code>.</li>
   <li>Upper and lower case are different: <code>age</code> and <code>Age</code> are two variables.</li>
 </ul>
+<div class="figure">
+  <div class="kwords">
+    <div class="kw int"><b>Types</b><div><code>int</code><code>double</code><code>char</code><code>bool</code><code>float</code><code>void</code></div></div>
+    <div class="kw bool"><b>Fixed values</b><div><code>true</code><code>false</code><code>const</code></div></div>
+    <div class="kw double"><b>Decisions</b><div><code>if</code><code>else</code><code>switch</code><code>case</code><code>default</code></div></div>
+    <div class="kw char"><b>Repetition</b><div><code>for</code><code>while</code><code>do</code><code>break</code><code>continue</code></div></div>
+    <div class="kw string"><b>Bigger programs</b><div><code>return</code><code>class</code><code>public</code><code>private</code><code>new</code><code>delete</code></div></div>
+    <div class="kw other"><b>And more…</b><div><code>using</code><code>namespace</code><code>this</code><code>static</code><code>try</code><code>long</code></div></div>
+  </div>
+  <div class="cap">🔒 Some of the <b>reserved words</b> of C++. Don’t memorize them: you’ll learn most of them during the course.</div>
+</div>
 <p>There is also a good habit: choose names that <b>explain</b> the data. <code>totalPrice</code> says much more than <code>tp</code>. In a name with several words, start each new word with a capital letter.</p>
 <p>Valid or invalid? Decide for each name:</p>
 <div class="namer" data-activity="namer">
@@ -226,6 +237,8 @@ int main() {
   <div class="nm" data-valid="1" data-why="Each new word starts with a capital letter: easy to read.">totalPrice</div>
   <div class="nm" data-valid="0" data-why="The <code>-</code> is a subtraction: total minus price.">total-price</div>
   <div class="nm" data-valid="1" data-why="Digits are fine, but not at the start.">grade2</div>
+  <div class="nm" data-valid="0" data-why="<code>class</code> is a reserved word. Use <code>className</code> or <code>course</code>.">class</div>
+  <div class="nm" data-valid="1" data-why="<code>new</code> alone is a reserved word, but <code>newPrice</code> is a different word.">newPrice</div>
 </div>
 
 <div class="exercise" data-activity="ex-square">
@@ -339,7 +352,7 @@ int main() {
 <!-- ============================ 3. MEMORY ============================ -->
 <section>
 <h2 id="memory" data-toc="Memory"><span class="num">3</span>Where do variables live?</h2>
-<p>While a program runs, its data is kept in the computer’s <b>memory</b> (RAM). Picture a very long row of small cells. Each cell holds 1 <b>byte</b>, a small amount of data, and has a number: its <b>address</b>. With this course’s compiler, an <code>int</code> takes 4 cells in a row.</p>
+<p>While a program runs, its data is kept in the computer’s <b>memory</b> (RAM). Picture a very long row of small cells. Each cell holds 1 <b>byte</b>, a small amount of data, and has a number: its <b>address</b>. Here an <code>int</code> takes 4 cells in a row, as on most computers. The number can change with the compiler and the hardware.</p>
 <div class="figure wide">
   <svg viewBox="0 0 700 148" width="100%" role="img" aria-label="A row of twelve memory cells: age takes cells 1000 to 1003, siblings takes 1004 to 1007, and the rest are free">
     <g font-family="ui-monospace,Menlo,monospace">
@@ -532,7 +545,7 @@ int main() {
 <!-- ============================ 7. TYPES ============================ -->
 <section class="wide">
 <h2 id="types" data-toc="Data types"><span class="num">7</span>Data types</h2>
-<p>Not all data is whole numbers. The <b>type</b> of a variable says what it can hold and how much memory it takes. You’ll use these five all the time (in this course, each type always has the same color). The sizes are the ones of this course’s compiler:</p>
+<p>Not all data is whole numbers. The <b>type</b> of a variable says what it can hold and how much memory it takes. You’ll use these five all the time (in this course, each type always has the same color). The sizes are the most common ones:</p>
 <table class="nice">
   <thead><tr><th>Type</th><th>Holds</th><th>Examples</th><th>Size</th></tr></thead>
   <tbody>
@@ -543,6 +556,7 @@ int main() {
     <tr><td><span class="ty bool">bool</span></td><td><b>True or false</b>: the answer to a yes-or-no question</td><td><code>true</code>, <code>false</code></td><td>1 byte</td></tr>
   </tbody>
 </table>
+<div class="callout idea"><div class="ico">📏</div><div><strong class="t">Sizes can change</strong><p>The size of a type depends on the <b>compiler</b> and the <b>hardware</b>. For example, on some small devices an <code>int</code> takes 2 bytes. Only <code>char</code> always takes exactly 1.</p><p>You may also see <code>float</code> in other people’s code. It holds decimals too, but it usually takes 4 bytes instead of 8, so it keeps fewer digits. In this course we always use <code>double</code>.</p></div></div>
 
 <div class="quiz" data-activity="q-type">
   <div class="q-tag">🎯 Choose</div>
@@ -672,7 +686,7 @@ int main() {
 </div>
 
 <h3>Extra: all the types in memory</h3>
-<p>Each type takes a different number of cells. Notice also what is in <code>freeShipping</code> before it gets a value:</p>
+<p>Some types take more cells than others. Notice also what is in <code>freeShipping</code> before it gets a value:</p>
 <div class="stepper" data-activity="step-purchase">
 <script type="text/x-c++">
 #include <iostream>

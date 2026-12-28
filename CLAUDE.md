@@ -174,6 +174,7 @@ Activated by class; anything with `data-activity="unique-id"` counts toward prog
 | `<div class="stepper" data-activity="…">` + `text/x-c++` script + `application/json` script `{title, steps:[…]}` | Step fields: `line` (1-based, the line that *just ran*), `new: [name, type, value\|null, isConst?]` (or a list of them), `set: {name: value}`, `out`, `in` (typed input), `msg` (HTML). `null` value = uninitialized garbage. Next to `title`, `"ram": false` and `"vars": false` hide the memory strip and the variable boxes. |
 | `<div class="quiz" data-activity="…">` with `.q`, `button.opt[data-ok]` / `button.opt[data-fb="why it's wrong"]`, `.explain` | Explain every wrong option. |
 | `.namer` with `.nm[data-valid="1\|0"][data-why]` | Valid/invalid identifier sorter. |
+| `.kwords` with `.kw[.int\|double\|char\|bool\|string]` > `<b>Group</b><div><code>word</code>…</div>` | Colored groups of reserved words (static; inside a `.figure`). |
 | `.anatomy[data-parts='[[token, label, color, html], …]']` | Use typographic ’ inside the single-quoted attribute. |
 | `.boxlab[data-name][data-init][data-presets]`, `.typex[data-start]` | Assignment lab (lesson 1) and type explorer (no lesson uses it now; planned for lessons 2 and 3). |
 | `pre.code` | Static highlighted code; escape `<` as `&lt;`. |

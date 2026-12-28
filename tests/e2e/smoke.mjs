@@ -89,7 +89,7 @@ try {
     solutions: document.querySelectorAll(".solution .sol-show").length,
     codeExercises: document.querySelectorAll(".exercise:not(.predict)").length })`));
   check("lesson: every component rendered", counts.runnable > 0 && counts.stepper === 3 && counts.quiz === 4 &&
-    counts.namer === 6 && counts.boxlab > 0 && counts.toc > 0, JSON.stringify(counts));
+    counts.namer === 8 && counts.boxlab > 0 && counts.toc > 0, JSON.stringify(counts));
   check("lesson: every exercise is numbered", counts.exercises > 0 && counts.labelled === counts.exercises, JSON.stringify(counts));
   check("lesson: every write-code exercise has a solution", counts.solutions === counts.codeExercises, JSON.stringify(counts));
   check("lesson: read-the-code exercises rendered", counts.predict > 0, JSON.stringify(counts));

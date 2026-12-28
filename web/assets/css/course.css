@@ -401,6 +401,14 @@ table.nice tr:last-child td { border-bottom: 0; }
 .tx-note.bad { background: var(--bad-soft); color: #5c1d1d; }
 
 /* Name sorter */
+/* Reserved words, in groups (static) */
+.kwords { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.kw { --c: var(--muted); border: 1px solid color-mix(in srgb, var(--c) 35%, white); border-top: 4px solid var(--c); border-radius: 12px; padding: 10px 12px 12px; background: color-mix(in srgb, var(--c) 6%, white); }
+.kw.int { --c: var(--t-int); } .kw.double { --c: var(--t-double); } .kw.char { --c: var(--t-char); } .kw.bool { --c: var(--t-bool); } .kw.string { --c: var(--t-string); }
+.kw > b { display: block; font-size: 14px; margin-bottom: 8px; }
+.kw > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.kw code { background: #fff; border: 1px solid color-mix(in srgb, var(--c) 30%, white); color: var(--ink); font-weight: 600; }
+
 .namer { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
 .nm { border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; display: flex; flex-direction: column; gap: 8px; transition: border-color .2s, background .2s; }
 .nm .w { font-family: var(--mono); font-size: 17px; font-weight: 700; }
