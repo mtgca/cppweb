@@ -65,14 +65,16 @@ The plan for the whole course: agree on it here first, then build it lesson by l
 | Who | Course instructor | Another instructor |
 | Purpose | Teach each idea, try it on the site and in the IDE, workshops, final project | Reinforcement and practice, **graded** |
 
-**The class must stand on its own.** Students also program in the IDE there. The sessions add practice; nothing in Core
-depends on them.
+**The class must stand on its own.** The sessions add practice; nothing in Core depends on them.
+
+**The IDE practice is flexible, in every lesson.** It is done in class if there is time; if not, it is homework. So each lesson's
+Minimum must be practiced on the site, inside its sections, and no lesson has to rush to reach the IDE.
 
 ### How the 48 class hours are used
 
 | Use | Hours |
 |---|---|
-| Lessons 0–14, with short IDE practice and workshops 2 and 3 | 39 |
+| Lessons 0–14, with IDE practice if there is time, and workshops 2 and 3 | 39 |
 | Workshop 1 and review (also the only slack: the first thing to drop) | 1 |
 | Three tests, 1.5 h each | 4.5 |
 | Final project: launch (0.5 h) and defenses (3 h) | 3.5 |
@@ -143,7 +145,7 @@ Longer guided problems in the IDE, in pairs, that join several lessons. Workshop
 ### What this asks of the site
 
 - Each lesson's IDE section offers a warm-up, two or three problems and a challenge. The instructor chooses what is done in
-  class; the rest is for students to practice on their own.
+  class, if anything; the rest is homework.
 - Solutions on the site are public, so **graded work needs different problems**: sessions, workshops, homework and tests. Keep
   them out of this public repo.
 - Sessions use only what has been taught by that week.
@@ -162,16 +164,15 @@ Each card is the brief for building that lesson.
 - **Students can:** describe a solution as ordered steps, trace it by hand, and write, compile and run a program.
 - **Core:** algorithm (precise, unambiguous, finite); input → process → output; pseudocode; basic flowchart symbols;
   source code, compiler, executable; `#include`, `main`, `cout`, `;`, comments; compile errors vs. logic errors; desk
-  check (trace table); first program in the IDE. Students install it before class, with the site as a backup.
+  check (trace table); first program in the IDE. Students install it that week, with the site as a backup.
 - **Optional:** what CPU, memory and input/output devices do.
 - **Misconceptions:** the computer guesses what I meant; if it compiles, it is correct.
 - **Reuse:** drawing a square step by step; pass/fail algorithm.
 - **Later:** `using namespace std` is a fixed line for now.
-- **Class route (110 min of 120, an estimate):** run and edit the greeting (5) → square, pass/fail plan and the limit 7 (20) → compiler,
-  skeleton and stepper (15) → three lines, *Countdown* and *With and without quotes* (20) → missing `;` and the wrong area (15) → P1 guided
-  in the IDE (25) → P1 again, alone, from an empty file (10). **Protect the last 35 minutes:** they are the Minimum. If time runs short,
-  point at the flowchart shapes without reading them. At home: the water and change quizzes, "One mistake, many messages",
-  *Three mistakes*, P2–P4, R1 and R2.
+- **Class route (an estimate):** run and edit the greeting (5) → square, pass/fail plan and the limit 7 (20) → compiler, skeleton and
+  stepper (15) → three lines, *Countdown* and *With and without quotes* (25) → missing `;` and the wrong area (20): 85 min, and the
+  Minimum is done on the site. With the time left: P1 in the IDE, or the water and change quizzes, "One mistake, many messages" and
+  *Three mistakes*. Homework: whatever is left, starting with P1.
 
 ### 1. Variables and data types
 - **Needs:** 0. **Minimum:** declare, read and print variables of the right type, and trace an assignment.
